@@ -4,7 +4,7 @@
 
 Of the two Lean proofs compared here, **@ksepehr’s submission is first in the documented chronology**. [GitHub recorded the exact proof commit on December 15](https://api.github.com/repos/lefttosolve2/open-math-agents/actions/runs/49591792993). The [Leo Gao revision](https://github.com/Leo66Gao/solved-conjectures/commit/46901c328b59c6b9a35af777ed603137c5d5496d) reviewed by [Erdős Problem a Day](https://erdosproblemaday.com/submission/ffvz79) is dated December 16. [Compare the timestamps and their limits](#priority-evidence-for-the-public-lean-submission).
 
-Lean development by OpenAI Codex (GPT-6.3 Astra) under the submitter’s direction. The [source](original/proofs/Erdos509.erdos_509.lean) credits reused lemmas in place. The [original package](original/README.md) is preserved under its [Apache 2.0 license](original/LICENSE).
+Lean development by OpenAI Codex (GPT-6.3 Astra) under the submitter’s direction. The [source](original/proofs/Erdos509.erdos_509.lean) credits reused lemmas in place. See [NOTICE](NOTICE) for upstream copyrights and attribution. The [original package](original/README.md) is preserved under its [Apache 2.0 license](original/LICENSE).
 
 For every nonconstant monic complex polynomial, the closed set on which its absolute value is at most one can be covered by closed disks of positive radii whose sum is at most two. The proof includes disconnected sets. This is the [full catalogued question](https://www.erdosproblems.com/509), expressed by the [pinned Formal Conjectures theorem](https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/ErdosProblems/509.lean#L79-L86).
 
