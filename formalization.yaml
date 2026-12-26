@@ -1,0 +1,97 @@
+version: "v0.4"
+project:
+  name: "Tang’s fixed-degree conjecture on polynomial lemniscates (Erdős 1044)"
+  description: >-
+    Fix a positive integer n. For each monic complex polynomial of degree n with all
+    zeros in the closed unit disk, take the supremum of the boundary lengths of the
+    connected components of the open set where its modulus is less than one.
+    Length means one-dimensional Hausdorff measure. The polynomial Xⁿ − 1 attains
+    the minimum of this quantity. The proof treats degrees through seven directly
+    and uses an inverse branch on a component whose closure contains zero in
+    higher degrees. It gives no classification of minimizers.
+  authors: ["Sepehr Karimi"]
+  responsible_maintainers: ["ksepehr"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["math.CV"]
+  msc2020: ["30C10"]
+sources:
+  - title: "On Erdős Problem 1044, fixed-degree question"
+    authors: ["Quanyu Tang"]
+    location: "https://github.com/QuanyuTang/erdos-problem-1044/blob/0ed8c1394b71ef728abd2c801c833a913029a8d0/On_Erd%C5%91s_Problem_1044.tex#L379-L386"
+    relationship: formalizes
+    note: "Tang established the infimum over all degrees and treated degrees one and two. This project proves the proposed minimum for each positive degree."
+  - title: "Tang’s fixed-degree conjecture in Lean 4"
+    contributors:
+      - name: "@ksepehr"
+        role: "Project director and responsible maintainer"
+    id: "https://github.com/ksepehr/open-math-agents/blob/faac1126d69d07ae6342d493a09f70e4404939dc/research/tang-fixed-degree/Root.lean"
+    relationship: adapts
+    license: Apache-2.0
+    note: "Full proof by OpenAI Codex (GPT-6.3 Astra) under the direction of @ksepehr. The modules here port that development. Inline references and NOTICE identify reused material."
+  - title: "Erdős Problem 1044"
+    id: "https://www.erdosproblems.com/1044"
+    relationship: background
+    note: "The problem of Erdős, Herzog and Piranian concerns the infimum over all degrees. The catalogue also records Tang’s fixed-degree question."
+  - title: "Formal Conjectures, the fixed-degree variant of Erdős 1044"
+    authors: ["The Formal Conjectures Authors"]
+    id: "https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/ErdosProblems/1044.lean#L85-L93"
+    relationship: adapts
+    license: Apache-2.0
+    note: "Source of the precise formulation. The theorem type and the three mathematical definitions are preserved."
+related_formalizations:
+  - id: "https://github.com/ksepehr/open-math-agents/commit/faac1126d69d07ae6342d493a09f70e4404939dc"
+    relationship: adapts
+    note: "Earlier single-file proof of this statement from the same project."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/ErdosProblems/1044.lean#L85-L93"
+    relationship: adapts
+    note: "The Challenge extracts the statement and definitions, including Erdos1041.length from the same revision, under Apache-2.0."
+  - id: "https://github.com/itzGreatL/erdos-1044-cubic/tree/71da558bf814529f29d713d9d1f5242702d74d32"
+    relationship: other
+    note: "GreatL’s work on degrees three and four and the separated-root argument."
+  - id: "https://github.com/lefttosolve2/open-math-agents/pull/263572"
+    relationship: other
+    note: "The proof credits the separated-root comparison by @RiverMint78."
+  - id: "https://github.com/lefttosolve2/open-math-agents"
+    relationship: adapts
+    note: "Individual lemmas are reused from proofs and reductions. See the pinned line links in the Lean sources and credits in NOTICE."
+status:
+  scope: "Minimum at every positive degree. No uniqueness claim and no assertion about the all-degrees infimum."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "Erdos1044.erdos_1044.variants.fixed_degree"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator-erdos1044.json"
+      literature_dependencies: []
+automation:
+  methods:
+    - method: agent
+      models: ["OpenAI GPT-6.3 Astra"]
+      framework: "OpenAI Codex"
+      tool_setup: "Developed the mathematical argument and Lean formalization, including kernel-checked numerical certificates."
+      prompting_notes: "The human director set the research objective and directed verification and publication."
+    - method: agent
+      models: ["OpenAI GPT-6"]
+      framework: "OpenAI Codex"
+      tool_setup: "Ported the earlier proof to Lean 4.37.1, prepared the Challenge and ran local checks."
+  spend_usd: "not tracked"
+  notes: "@ksepehr directed the project and is responsible for maintenance. OpenAI Codex (GPT-6.3 Astra) supplied the mathematical argument and Lean formalization."
+fidelity:
+  divergences: "The three definitions and theorem statement retain their Formal Conjectures bodies and types. Project attributes and unrelated declarations are omitted."
+review:
+  status: self-assessed
+  reviewers: []
+  notes: "Local Lean replay and an equality check against the pinned Formal Conjectures statement. Novelty is unknown. No external human review or priority determination is claimed."
+alignment:
+  namespace: "Erdos1044"
+  statements:
+    - source: "Formal Conjectures 9097e2f90e66, problem 1044, fixed_degree"
+      lean: "Erdos1044.erdos_1044.variants.fixed_degree"
+      module: "Solution"
+      status: proved
+      note: "Same theorem name, binders, admissibility, degree constraint, length functional and IsLeast conclusion."
+acknowledgements: "Quanyu Tang, the Formal Conjectures and Mathlib contributors, and the authors of the cited helper results. See NOTICE and the source comments."

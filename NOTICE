@@ -1,0 +1,76 @@
+Tang’s fixed-degree conjecture on polynomial lemniscates
+=========================================================
+
+@ksepehr directed this project and is the responsible maintainer.
+OpenAI Codex (GPT-6.3 Astra) developed the argument and Lean formalization.
+The source of the adapted proof is
+https://github.com/ksepehr/open-math-agents/blob/faac1126d69d07ae6342d493a09f70e4404939dc/research/tang-fixed-degree/Root.lean
+
+This version uses Mathlib alone, includes the definitions in the statement and
+proof, splits the single file into modules, updates Lean and Mathlib calls,
+and gives the final theorem its Formal Conjectures name. Source comments in
+the proof modules retain the original links to the reused Lean material.
+The Apache License, Version 2.0, is in LICENSE.
+
+Formal Conjectures
+------------------
+Copyright 2025 The Formal Conjectures Authors.
+Copyright 2026 The Formal Conjectures Authors.
+
+Challenge.lean, Tang/Geometry.lean and Solution.lean use the definitions
+or statement from the following sources, omitting unrelated theorems and
+project-specific attributes.
+https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/ErdosProblems/1041.lean
+https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/ErdosProblems/1044.lean
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+
+Left to Solve
+-------------
+Left to Solve (https://lefttosolve.com)
+Copyright 2026 Guillaume Baud and the Left to Solve contributors.
+The Lean proofs and reductions are licensed under Apache License 2.0.
+Each Lean proof remains credited to the GitHub account named in its header.
+https://github.com/ksepehr/open-math-agents/blob/faac1126d69d07ae6342d493a09f70e4404939dc/NOTICE
+
+The following credits concern the files cited inline. They identify source
+contributions and do not imply endorsement of this project.
+
+* Erdős 1044, degrees one and two. The file credits @koolkao. The
+  shortened version is from @gabrielmontufar.
+* Erdős 1041. The cited version is from @Asynonymous and credits
+  G. Szegő for the critical-value argument.
+* Erdős 114. Ports and reductions from @bigdegenenergy, drawing on
+  Zhang's EHP development (arXiv:2611.12830), including CircleParseval.
+* Bloch. The file from @Genbox credits Wikström (arXiv:2610.34580)
+  for the complex-analytic method.
+* MeanValueProblem. The version from @ppleskov credits the OpenAI authors
+  for the area-theorem route to the Koebe quarter theorem.
+  Copyright the OpenAI authors, Apache-2.0.
+  https://github.com/openai/math/tree/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Analysis/StrictMeans
+* Erdős 699. The derivative-product lemma is drawn from the file by
+  @YevhenDiachenko0 reusing @csjune's parent proof. The upstream header
+  also credits Adhiraj Chhoda (Zenodo 23217290, CC-BY-4.0), W. van Doorn,
+  S. Rocca, @anywheredoor, and Paul Lee (Paulee314/erdos699-lean,
+  Apache-2.0, Copyright 2026 Paul Lee) for parts of that development.
+* The Euler beta integral is from the reduction by @Cameron-Lyons,
+  whose header also credits @LordMike and OMAGammaHalf.
+* The Firoozbakht reduction is from @yus100.
+* For the Lean sources indexed by MathOverflow question numbers,
+  the cited files are from @shubhamphal (97040 and 235589),
+  @RiverMint78 (235589 reduction), @bigdegenenergy (245082 reduction),
+  @CydeWeys (379467) and @jh005479-sudo (453030).
+
+The separated-root discussion also points to GreatL (@itzGreatL) and
+@RiverMint78. Quanyu Tang posed the fixed-degree question. See README.md
+for links to their work.
