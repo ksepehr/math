@@ -1,0 +1,72 @@
+\section{An exact inverse test}\label{sec:inverse}
+
+We next ask for a set realizing a \emph{specified} sequence at every index. Uniqueness of the input from all its counts is already known in greater generality, including normalized multisets, by Kiss and S\'andor~\cite[Thm.~1.6 and Cor.~1.7]{KSI}. We give the short argument for this case along with the decision procedure.
+
+\begin{theorem}\label{thm:inverse}
+For $h\ge2$ and positive weights $b_1,\ldots,b_h$, given an initial block and a nonempty repeating block of nonnegative integers, it is decidable whether the sequence is $r_{A,b}$ for an infinite set $A\subseteq\nn$. In the affirmative case the set is unique. With the base $q$ produced in Section~\ref{sec:base} after division by the gcd, every such set is $q$-automatic, and a recognizing automaton can be computed.
+\end{theorem}
+
+Here $q$-automatic means that a finite automaton, reading the base-$q$ digits of an integer, can decide membership in the set. We use the least significant digit first.
+
+For a single weight $b$ the test simply requires zeros off multiples of $b$, binary values on the multiples, and infinitely many ones. The recovered set is ultimately periodic in that case.
+
+\subsection{A polynomial recursion}
+
+Suppose for the moment that a witness exists. Use normalized weights and shift the set to minimum zero. In Section~\ref{sec:base} the base is $q=\prod p^{u_p}$ for a primitive $u$. Set $Y=X^u$. Every factor of $M$ depends only on $Y$. Indeed $M\mid B=\sum_{e\in E}Y^e$, and $Y$ can be made the first Laurent coordinate by a unimodular change of variables. The irreducible factors of this univariate polynomial remain irreducible after adjoining the other independent Laurent variables. The only Laurent units are monomials times constants. Since the cyclotomic factors of $M$ have nonzero constant terms, no different direction in~\eqref{eq:factors} is possible.
+
+By Section~\ref{sec:rays}, $M$ is a product of distinct cyclotomic polynomials in $Y$. Thus $M\mid 1-Y^L$ for some $L\ge1$. The series $(1-Y^L)C$ is a polynomial over $\Z$. For $r=q^L$ its coefficients are exactly the Euler exponents of
+\begin{equation}\label{eq:firstorder}
+                      \frac{G(z)}{G(z^r)}=H(z)
+\end{equation}
+by~\eqref{eq:euler}. In particular $H$ is a finite product of factors $1-z^n$ to integer powers.
+
+Equation~\eqref{eq:firstorder} already makes $F=QG$ an $r$-Mahler function. Automaticity for finite-valued coefficients follows from Adamczewski, Bell and Smertnig~\cite[Thm.~1.2(a)]{ABS}. For the inverse test we give a direct, effective reduction to polynomials.
+
+Suppose $\zeta$ has order $n$ coprime to $r$. The rational function $H$ has the same order $a$ at every $\zeta^{r^j}$, since these are primitive roots of the same order. Iterate~\eqref{eq:firstorder} $k$ times starting at $z=\zeta\exp(-r^{-k})$. The logarithm of the modulus of $G$ is $O(k)$ by~\eqref{eq:fixedray}. The final argument has radius $e^{-1}$, at which $G$ is bounded and bounded away from zero. But the sum of the logarithms of the moduli of the $H$ factors is
+\[
+            \sum_{j=0}^{k-1} \big(a(j-k)\log r+O(1)\big)
+                       =-\tfrac12 a(\log r)k(k+1)+O(k).
+\]
+The constants are uniform since the phases form a finite set. Thus $a=0$.
+
+For each order $n$ giving a pole of $H$ at primitive roots, let $a_n>0$ be its multiplicity. Then $m_n=n/\gcd(n,r)$ satisfies $n\mid r m_n$ and $n\nmid m_n$. Form
+\[
+   J(z)=\prod_n(1-z^{m_n})^{a_n},\qquad
+   V(z)=H(z)J(z^r)/J(z).
+\]
+The product runs only over pole orders. The added quotient is a product of finite geometric sums, with enough zeros to cancel all the poles. Thus $V\in\Z[z]$, using monicity up to sign of the cyclotomic factors. With $G_0=G/J$ and $U=QJ$ we have
+\begin{equation}\label{eq:Mahler}
+               G_0(z)=V(z)G_0(z^r),\quad G_0(0)=1,
+               \qquad F(z)=U(z)G_0(z).
+\end{equation}
+Any translation back to the original input can be included by multiplying $U$ by a power of $z$.
+
+\subsection{Testing the coefficients}
+
+For $0\le s<r$ put
+\[
+            \Lambda_s\Big(\sum_{j\ge0} a_j z^j\Big)
+                        =\sum_{j\ge0} a_{rj+s} z^j .
+\]
+For a polynomial $W$, equation~\eqref{eq:Mahler} gives
+\[
+               \Lambda_s(WG_0)=\Lambda_s(WV)G_0.
+\]
+Choose $d=\max(\deg U,\deg V)$. All maps $W\mapsto\Lambda_s(WV)$ preserve the degree bound $d$ since $r\ge2$. The first $d+1$ coefficients of $WG_0$ determine $W$ by triangular inversion, since $G_0(0)=1$. Hence at most $2^{d+1}$ such polynomials have those initial coefficients all in $\{0,1\}$.
+
+Explore the states $W$ reachable from $U$ under the $r$ maps. Reject if one of those first coefficients at any visited state is outside $\{0,1\}$. They are computable from~\eqref{eq:Mahler}, which determines $G_0=\prod_{j\ge0}V(z^{r^j})$ coefficient by coefficient. Otherwise the exploration terminates after finitely many states by the bound just given. Reading the digits of any index in base $r$ and taking the final constant term gives the corresponding coefficient of $F$. Thus passing the test guarantees that the entire series is binary. Conversely all reachable states of a binary series read subsequences, so the test never rejects a witness. Reading base-$q$ digits in blocks of $L$, with the final block padded by zeros on the high side, requires only finite extra memory.
+
+\subsection{Constructing the test from the prescribed counts}
+
+We spell out the preceding steps as an algorithm that does not require a witness to start with.
+\begin{enumerate}
+\item Reject an eventually zero sequence. Check the zero classes away from multiples of the common divisor $g$ of the weights. These are finite tests using the given prefix and the least common multiple of $g$ and the period. Divide the weights by $g$ and sample the sequence on multiples of $g$. The first nonzero term must be one and its index must be $(\min A)\sum_i b_i$ in the normalized list. This determines the input shift. Remove it by shifting the output to its first nonzero term, and compute $R=P/(1-z^m)$ from the given data.
+
+\item Check the power and tiling conditions of Corollary~\ref{cor:periodic}. Reject repeated weights, factor the weights, take a primitive direction on their exponent line and use the finite graph in Section~\ref{sec:constants}. For a passing list the smallest weight is one, once only. Thus the identity~\eqref{eq:product} forces the coefficients of $F$ with $F(0)=1$ successively. At each positive degree only the single factor of weight one involves the new coefficient. This proves uniqueness.
+
+\item Enumerate the integral divisors $Q$ with constant term one of the noncyclotomic part of $P$, normalized to have constant term one. This is a finite list. The actual $Q$ of Lemma~\ref{lem:remove} is among them since one weight equals one. Require $P/\prod_i Q(z^{b_i})$ to be a polynomial consisting only of cyclotomic factors. Compute $D,B,C=D/B$ as in~\eqref{eq:bcd} and reduce the fraction. Require $M$ to divide $1-Y^L$ for some positive $L$. This is just the test for distinct cyclotomic factors in $Y$ above. Cyclotomic testing can be done by ordinary polynomial arithmetic, for example using $\varphi(n)\ge\sqrt{n/2}$ to bound the indices at a given degree. This inequality follows by multiplying the prime power factors of $\varphi(n)^2/n$.
+
+\item For each surviving $Q$ compute $H,J,U,V$ as above, requiring the stated pole and polynomial properties. Apply the binary test. Accept if and only if at least one candidate passes.
+\end{enumerate}
+
+All the necessary conditions were proved for an actual witness. Conversely, a passing candidate satisfies the product identity as formal series. Indeed the exponents of $H$ are given by $(1-Y^L)C$, hence those of $\prod_{j\ge0}H(z^{r^j})$ telescope to $C$. This product equals $JG_0$ by the definition of $V$. Equation $BC=D$ gives the required product for $G=JG_0$, and restoring $Q$ gives~\eqref{eq:product}. The binary coefficient test gives an actual set, infinite because the prescribed counts are not eventually zero. Restoring the translation and common factor finishes the proof of Theorem~\ref{thm:inverse}.

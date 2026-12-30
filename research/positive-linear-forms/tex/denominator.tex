@@ -1,0 +1,29 @@
+\section{The denominator}\label{sec:den}
+Cancel the common factor of $D$ and $B$ in the integer polynomial ring, writing
+\[
+                   C=N/M,\qquad D=HN,\qquad B=HM.
+\]
+We take $N,M$ coprime. Here $M$ is nonzero and $H$ denotes just this common factor. Since $D(\one)=-1$, we have
+\begin{equation}\label{eq:values}
+             |N(\one)|=1,\qquad |M(\one)|=h.
+\end{equation}
+We give the argument for the structure of $M$ in detail. Compare the stable-factor argument of Johnson~\cite{J1}.
+
+\begin{lemma}\label{lem:factor}
+After choice of sign, $M(0)=1$ and
+\begin{equation}\label{eq:factors}
+                   M(X)=\prod \Phi_m(X^u)
+\end{equation}
+with $m\ge2$ and $u$ a primitive nonzero vector in $\nn^S$. Here $\Phi_m$ is the $m$-th cyclotomic polynomial and primitive means that the coordinates have gcd one.
+\end{lemma}
+\begin{proof}
+First $M$ has no zero in the open unit polydisk. In fact $MC=N$ holds throughout that polydisk by the analytic identity~\eqref{eq:BC}. A zero would give an open patch of a hypersurface common to $M$ and $N$. To see the divisibility implication directly, choose a rational direction in which the top homogeneous part of $M$ is nonzero and take it as last coordinate direction. On all nearby parallel lines a root remains near the given interior root by continuity of polynomial roots. Each such root is common to $M,N$. Their resultant in the last variable would then vanish on an open set of transverse parameters and thus identically, contradicting coprimality by Gauss's lemma. In one variable use the root itself.
+
+In particular $M(0)\ne0$. Order monomials lexicographically. The coefficient of the least term in $B$ is one by Lemma~\ref{lem:distinct}. It is the product of the least coefficients of $H,M$. Since the least term of $M$ is constant, $M(0)=\pm1$. Choose the positive sign.
+
+For each tuple $\xi$ of complex numbers of modulus one, $M(z\xi)$ has constant term one and no zero inside the unit circle. Its mean log modulus on the circle is zero by Jensen's formula, including the case of boundary zeros. Average over $\xi$. The positive part is uniformly bounded, hence the negative part is integrable as well. Rotation invariance gives logarithmic Mahler measure zero for $M$.
+
+By the several-variable Kronecker theorem of Boyd, in the form of Smyth~\cite[Cor.~1]{Smyth}, $M$ is a product of cyclotomic polynomials in Laurent monomials up to a monomial unit. Split any nonprimitive exponent by factoring $\Phi_m(t^a)$ into ordinary cyclotomic factors. A direction involving both positive and negative entries would give a zero in the open polydisk with all coordinates nonzero. Indeed choose strictly positive $x_p$ with $u\cdot x=0$, use moduli $\exp(-x_p)$ and choose the phases to hit the required root of unity. Orient the remaining directions nonnegatively by taking reciprocal polynomials if needed. The value at $\one$ excludes $m=1$, and the constant term fixes the residual monomial and sign.
+\end{proof}
+
+Call a factor in~\eqref{eq:factors} a \emph{prime-power factor} if $m=\ell^a$ for a prime $\ell$ and $a\ge1$. Its value at $\one$ is $\ell$. All other factors have value one there. These evaluations follow inductively from $\prod_{j\mid n,\,j>1}\Phi_j(1)=n$, obtained by evaluating $(z^n-1)/(z-1)$ at one. In particular there is at least one prime-power factor and their values multiply to $h$.

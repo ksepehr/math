@@ -1,0 +1,79 @@
+\section{A direct sum on a periodic set}\label{sec:gaps}
+
+\subsection{Recovering uniqueness by taking sections}
+
+Put
+\[
+       \delta=\frac{\deg W}{r-1}
+             =\frac{\deg B}{\sum_e q^e}>0,\qquad
+       W_k(z)=G(z)/G(z^{r^k}).
+\]
+The degree identity follows from~\eqref{eq:simpleB}. Here $W_k$ is a polynomial of degree $\delta(r^k-1)$.
+
+Take the section $\Lambda_{m,0}F$. By~\eqref{eq:afterrotation} this is a binary series $PG$ with $P$ polynomial of constant term one. Its further section at residue $s$ modulo $r^k$ is $P'G$, where
+\[
+                  P'=\Lambda_{r^k,s}(PW_k).
+\]
+For $s=0$ and large $k$ the new degree is at most $\delta$, since it is integral and bounded by $\delta+(\deg P-\delta)/r^k$. If equality holds, take one more nonzero section of positive residue at some further depth. This is possible because $G$ cannot be rational. Otherwise the order of its weighted product at one would be divisible by $h$, contradicting the simple pole. The positive residue makes the degree strictly less than $\delta$. Divide out the initial monomial if necessary to restore constant term one, using $G(0)=1$.
+
+We have reached a binary series $PG$ with $\deg P<\delta$, $P(0)=1$. Its weighted product is
+\[
+             \frac{\prod_e P(z^{q^e})}{B(z)}.
+\]
+This is proper by the degree bound, so the coefficients are periodic from zero with period $r$, since $B\mid1-z^r$. They are one at all multiples of $r$. Take the zero section modulo $r$ of $PG$ once more. The degree remains strictly below $\delta$ by the same computation. Every representation of $n$ by this section lifts to a representation of $rn$ before sectioning. Thus the new weighted product is both purely periodic and binary.
+
+Write the resulting section as $S=PG$, updating $P$. Then $P(1)>0$, since the new product has a pole at one and $G$ is positive on $[0,1)$. Define $X,Y$ by their series
+\[
+              S,\qquad S_Y(z)=\prod_{e\in E,\ e>0} S(z^{q^e}).
+\]
+The latter is binary since zero can be used in the omitted position. Both sets are infinite and contain zero. For a set $J\subseteq\{0,\dots,r-1\}$ containing zero we have
+\begin{equation}\label{eq:periodicdirect}
+                   X\oplus Y=J+r\nn.
+\end{equation}
+The assertion concerns these auxiliary sets. The counts for the original $A$ can have any of the multiplicities allowed by the hypotheses.
+
+\subsection{Uniform control of residues}
+
+\begin{lemma}\label{lem:boundedclass}
+There is a positive integer $K$ such that, for every $b\in Y$ and every residue modulo $r$ occupied by $Y$, that residue contains a member of $Y$ at distance less than $K$ from $b$.
+\end{lemma}
+\begin{proof}
+Every interval of length $N$ contains $o(N)$ members of $Y$, uniformly. Indeed translate these members by any fixed $k$ distinct elements of $X$. The translates are disjoint by~\eqref{eq:periodicdirect} and lie in an interval of length $N+O_k(1)$. Let $k$ tend to infinity after $N$.
+
+The equation for $G$ in~\eqref{eq:afterrotation} shows that each residue series
+\[
+          H_v=\Lambda_{r,v}S_Y=P_v(z)\prod_{e>0}G(z^{q^e})
+\]
+has the same series factor and a polynomial multiplier. In particular $P_v H_u=P_u H_v$ for any two occupied residues $u,v$, with both polynomials nonzero.
+
+If the lemma failed, there would be such fixed $u,v$ and members $rn+u$ arbitrarily far from the $v$ class. Center the coefficient sequences at those $n$, extending by zeros to the left. Take a local limit on $\Z$ by diagonal extraction. The limit for $H_v$ is zero and the limit for $H_u$ has a one at zero. The polynomial identity forces the latter limit to satisfy the homogeneous recurrence with polynomial $P_v$. Removing any initial monomial, a finite block determines both neighbors. A bi-infinite binary solution is therefore periodic, and in the case of a constant polynomial it is zero. A nonzero periodic limit would give intervals of arbitrarily large lengths with a fixed positive density of members of $Y$, contradicting the uniform bound.
+\end{proof}
+
+\subsection{Cutting at record gaps}
+
+We give the gap count adapted from~\cite[\S\S1,4]{Davis}. We need to separate, up to a fixed error, the sums below and above an increasing sequence of cutoffs.
+
+\begin{lemma}\label{lem:cut}
+For an unbounded sequence of integers $y$,
+\begin{equation}\label{eq:cut}
+             (X\cap[0,y))+(Y\cap[0,y))\subset[0,y+K).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Take consecutive members $x<y$ of $Y$ and set $g=y-x$. For any integer $0\le s<g$ in a residue occupied by $X$, and each $c\in Y$ with $c\le x$, the number $s+c$ belongs to the right side of~\eqref{eq:periodicdirect}. Thus there is one representation
+\[
+                 a+b=s+c,\qquad a\in X,\quad b\in Y,\quad b\le x,
+\]
+where the last inequality follows from $s+c<y$. Conversely a fixed $b$ can occur for at most one pair $(a,c)$, even allowing all $c\in Y$, since $a-c=s-b$ determines the pair by directness. All $b\in Y$ with $b\le x$ have therefore been used. None works with $c=y$.
+
+It follows that there is no solution of
+\[
+                  a+b=y+t,\quad K\le t\le g-K,
+       \qquad a\in X,\quad b\in Y,\quad b\le x .
+\]
+For otherwise Lemma~\ref{lem:boundedclass} gives a member $b'$ of $Y$ at distance $<K$ from $b$ in the residue of $y$. We have $b'\le x$ since $g\ge2K$. Then $s=a+b'-y$ lies in $[0,g)$ in the residue of $a$, contradicting the conclusion for $c=y$.
+
+Taking $b=x$ shows that $X$ misses $[g+K,2g-K]$. By uniform sparsity the gaps of $Y$ are unbounded. Infinitely many record gaps exceed the previous record $g_0$ by more than $2K$. Otherwise the forbidden intervals for consecutive records would eventually overlap and cover a tail, impossible since $X$ is infinite.
+
+For such a record, every $a\in X$ below $y$ satisfies $a<g+K$. Otherwise $a+x\ge y+K$. The first $b\in Y$ with $a+b\ge y+K$ is then positive and at most $x$. The gap before $b$ is at most $g_0$, giving $a+b<y+K+g_0<y+g-K$, a contradiction. Adding any member of $Y$ below $y$, hence at most $x$, proves~\eqref{eq:cut}.
+\end{proof}

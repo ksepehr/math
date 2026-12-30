@@ -1,0 +1,51 @@
+\section{How dilation forces periodic digits}\label{sec:recover}
+
+The interval factorization need not in general be periodic. Here the scaling of the full half-line measures forces the sequence of radices to repeat. We use the first gap of each length to recover the scale of the digits.
+
+\subsection{Gaps of the limiting support}
+
+Apply Lemma~\ref{lem:interval} to the normalized restrictions of $\gamma,\beta$ from Section~\ref{sec:limits} after changing scale by $1/T$. In the original scale the normalized restriction of $\gamma$ to $[0,T]$ is the law of
+\[
+            \sum_{j\ge1} u_j d_j,\qquad
+               u_j/u_{j+1}=\ell_j b_{j+1}.
+\]
+Here $d_j$ are independent, uniform on $\{0,\ldots,b_j-1\}$, the $u_j$ are positive and the integers $b_j,\ell_j$ are at least two. The $\ell_j$ are the intervening factors allotted to $\beta$. Either measure may have the first digit. We index these places from most significant to least significant.
+
+Set $R_j=\sum_{i>j}(b_i-1)u_i$ for $j\ge0$. The full support width $R_0$ is strictly less than $T$ since the other factor is nonatomic. For $j\ge1$,
+\[
+                    0<R_j\le u_j/\ell_j\le u_j/2.
+\]
+Indeed even allowing all the digits after the next intervening place gives width $u_j/\ell_j$. The support inside $[0,R_0]$ consists of all the allowed digit sums, by compactness and positivity of the probabilities of finite digit choices. Its complementary open intervals have exactly the lengths
+\[
+               L_j=u_j-R_j,\qquad j\ge1,
+\]
+the leftmost of each being $(R_j,u_j)$. At each digit choice one obtains copies of the tail separated by these gaps, and the widths of the nested pieces shrink to zero. Also $L_j$ decreases strictly, since $u_{j+1}\le u_j/4$.
+
+The support of $\gamma$ is invariant under multiplication by $r$ and by $1/r$. For all sufficiently large $j$, the first gap of length $L_j$ scales down to the first gap of length $L_j/r$. Any earlier one would scale back to an earlier gap of length $L_j$. Likewise the first gap of length $L_j$ scales up to the first gap of length $rL_j$ for large $j$, since $r u_j<R_0$. Thus scaling down induces a strictly increasing map on the indices that is onto a tail. This map is eventually a shift $j\mapsto j+p$ for some fixed $p\ge1$. Reading the endpoints gives
+\[
+                    u_{j+p}=u_j/r,\qquad R_{j+p}=R_j/r
+                              \quad(j\text{ large}).
+\]
+Since $R_{j-1}-R_j=(b_j-1)u_j$, the $b_j$ and consequently the $\ell_j$ are eventually periodic with period $p$.
+
+\subsection{A periodic law on the half-line}
+
+Fix $j$ large enough for the preceding relations, put $\alpha=u_j$ and let $\rho$ be the probability law of the sum of digits with indices $>j$. Its support has width $R_j<\alpha$ and minimum zero. The next $p$ digits, scaled by $r/\alpha$, have the uniform law on the alphabet $\mathcal U$ corresponding to the ordered pairs
+\[
+                (b_i,\ell_{i-1})\qquad
+                    (i=j+p,j+p-1,\ldots,j+1),
+\]
+now listed from least significant to most significant. Indeed $u_{j+p}=\alpha/r$, the ratios $u_{i-1}/u_i=\ell_{i-1} b_i$ give the successive place values and their product is $r$. Periodicity of the remaining digits gives
+\begin{equation}\label{eq:rholaw}
+           (r)_*\rho=\frac{1}{|\mathcal U|}\sum_{u\in\mathcal U}
+                                              \tau_{\alpha u}\rho.
+\end{equation}
+On $[0,\alpha)$ we have $\gamma=M\rho$ for a positive constant $M$, since exactly the digits through $j$ must be zero. On $[0,r\alpha)$ the scaling $\gamma(rU)=c\gamma(U)$ now gives $\gamma=cM(r)_*\rho$. Comparing on the first interval yields $|\mathcal U|=c$. Iterating~\eqref{eq:rholaw} to $[0,r^k\alpha)$ proves
+\begin{equation}\label{eq:realD}
+                    \gamma=M\sum_{n\in\mathcal D}\tau_{\alpha n}\rho ,
+\end{equation}
+where $\mathcal D$ is the base-$r$ digit set of Section~\ref{sec:structure}. The gap between successive copies is at least $\alpha-R_j>0$.
+
+\subsection{The scale is rational}
+
+By~\eqref{eq:gammalimit}, the translates to $[0,1)$ of the unit-cell restrictions of $\gamma$ form a finite family. By~\eqref{eq:realD}, every $\alpha n$ with $n\in\mathcal D$ is a support point with mass arbitrarily close on its right and a gap of length at least $\alpha-R_j$ on its left. Within a fixed unit cell there are only finitely many interior points with these properties, since any two are separated by at least that length. The same argument works within each translated profile, requiring the gap only up to the left cell boundary if it is nearer. Cell boundaries contribute only fractional part zero. Thus the fractional parts of the $\alpha n$ form a finite set. As $\mathcal D$ is infinite, $\alpha=a/b$ with $a,b$ positive integers.

@@ -1,0 +1,114 @@
+\section{Which constants occur?}\label{sec:constants}
+
+Fix $q\ge2$ and a finite $E\subseteq\nn$ of size $h\ge2$ with $\min E=0$. The base need not be primitive. Use weights $q^e$ for $e\in E$. Let
+\[
+       \Lset(E)=\{L(D):D\text{ is a cover for }E\}
+\]
+with covers and excess as in Section~\ref{sec:digits}. This set is nonempty exactly when $E$ tiles $\Z$. One direction follows from the construction there. In the other direction shift the indicator of a cover to infinity and take the same diagonal limit as in Section~\ref{sec:base}.
+
+\begin{theorem}\label{thm:constants}
+A positive integer $K$ occurs as the eventual constant for these weights if and only if it meets the following conditions at all primes $p$.
+\begin{enumerate}
+\item If $p\mid q$, then $v_p(K)$ is a sum of $v_p(q)$ elements of $\Lset(E)$ with repetitions allowed.
+\item If $p\nmid q$, then $v_p(K)\in (h-1)\nn+h\nn$.
+\end{enumerate}
+In particular, if $E$ tiles $\Z$, the smallest constant is $q^{\min\Lset(E)}$ and it divides every attainable constant.
+\end{theorem}
+
+The proof for this prescribed list uses only Lemmas~\ref{lem:remove} and~\ref{lem:deficit} from the necessity argument. In particular no conclusion about the directions of poles is needed for this theorem.
+
+\subsection{The necessary prime exponents}
+
+A cover omits infinitely many positions, since otherwise its multiplicities would be $h$ on a tail. Adding one omitted position increases the excess by $h$. Thus
+\begin{equation}\label{eq:closure}
+                   \Lset(E)+h\nn\subseteq\Lset(E).
+\end{equation}
+Also $\{0\}\cup(1+D)$ is a cover of excess $L(D)+h-1$, since the new translate accounts for zero and contributes $h-1$ further incidences.
+
+Suppose $K$ is attained and use~\eqref{eq:product} with $m=1$. For $n>1$ let $\nu_n$ be the multiplicity of a primitive $n$-th root in $P$. It is nonnegative and vanishes apart from finitely many $n$. Lemma~\ref{lem:remove} and the values of cyclotomic polynomials at one give
+\begin{equation}\label{eq:K}
+          v_p(K)=h\,v_p(|Q(1)|)+\sum_{j\ge1}\nu_{p^j}.
+\end{equation}
+The deficit lemma applies on any finite list of primes containing the coefficient primes, by exactly the same averaging argument. We may therefore include the prime under consideration even if it is absent from $S$.
+
+First let $p\mid q$, $u=v_p(q)>0$. On its axis equation~\eqref{eq:deficit} reads
+\[
+               \sum_{e\in E}s_{j-ue}=1+\nu_{p^j}\qquad(j\ge1),
+                    \qquad s_j=0\quad(j\le0).
+\]
+Since $0\in E$ occurs once, induction gives $s_j\in\nn$ for every $j$. For $r=1,\ldots,u$, set $w_t=s_{r+tu}$, extending by zero when $t<0$. Then
+\[
+               \sum_{e\in E}w_{t-e}=1+\nu_{p^{r+tu}}
+                              \qquad(t\ge0).
+\]
+Thus $w_t$ is eventually binary and $D_r=\{t\ge0:w_t>0\}$ is a cover. Replacing each positive entry by one removes $h$ incidences per discarded copy, all in nonnegative positions. Hence
+\[
+            \sum_{t\ge0}\nu_{p^{r+tu}}
+              =L(D_r)+h\sum_{t\ge0}(w_t-\ind_{D_r}(t)).
+\]
+This proves the first condition on summing over $r$ and using~\eqref{eq:K} and~\eqref{eq:closure}.
+
+Now let $p\nmid q$. Choose a prime $\ell\mid q$, put $u=v_\ell(q)$ and fix $a\ge1$. Write $x_j=s(a\mathbf e_p+j\mathbf e_\ell)$ for $j\ge0$. We have
+\[
+     h x_0=1+\nu_{p^a},\qquad
+     \sum_{e\in E}x_{\max(0,j-ue)}=1+\nu_{p^a\ell^j}\quad(j\ge1).
+\]
+Subtract $hx_0$ from the second equation. The single term with $e=0$ again gives induction, this time proving that $x_j-x_0$ is integral. If $x_0$ is integral, then $\nu_{p^a}\equiv -1\bmod h$. Otherwise the tail bound $0\le x_j\le1$ forces $x_j$ to equal the fractional part of $x_0$ there. Substitution on that tail gives $\{x_0\}=1/h$, so $\nu_{p^a}\equiv0\bmod h$. In both cases $\nu_{p^a}$ belongs to $(h-1)\nn+h\nn$, since it is nonnegative. Summing in~\eqref{eq:K} proves necessity.
+
+\subsection{Independent choices within a digit}
+
+Factor $q=p_1\cdots p_m$ into primes with repetitions in any fixed order. Set $c_i=\prod_{j<i}p_j$. Each base-$q$ digit has a unique mixed-radix expansion $\sum_i c_i d_i$, $0\le d_i<p_i$. Choose a separate cover $D_i$ for each occurrence of a prime, realizing the sums in the first condition. Let $A_0$ consist of the nonnegative integers for which component $d_i$ is allowed to be nonzero only in positions belonging to $D_i$. Its series is
+\[
+             F_0(z)=\prod_{i=1}^m\prod_{j\in D_i}U_{ij}(z),
+   \qquad U_{ij}(z)=\sum_{d=0}^{p_i-1} z^{d c_i q^j}.
+\]
+Every choice of these digit components gives a distinct integer when all but finitely many components are zero. As in~\eqref{eq:digits},
+\[
+ \prod_{e\in E} F_0(z^{q^e})=\frac{1}{1-z}
+                                 \prod_{i,j}U_{ij}(z)^{m_j(D_i)-1}.
+\]
+The eventual constant is $K_0=\prod_i p_i^{L(D_i)}$. By the second condition there are positive integers $k,d$ with $K=K_0 k^h d^{h-1}$.
+
+To supply $k^h$, take a finite set $B$ of $k$ integers supported entirely on unused digit components. There are infinitely many available. Addition in $A_1=A_0+B$ involves no carries and every decomposition is unique. Thus the series $F_1$ for $A_1$ is $F_0(z)\sum_{b\in B}z^b$. This multiplies the eventual constant by $k^h$.
+
+Finally put $A=dA_1+\{0,\ldots,d-1\}$. Again the decomposition is unique, now by division with remainder. With $U_d(z)=\sum_{j=0}^{d-1}z^j$ and $\prod_e F_1(z^{q^e})=P_1(z)/(1-z)$, the series $F$ for $A$ satisfies
+\[
+ \prod_e F(z^{q^e})
+  =\frac{P_1(z^d)}{1-z^d}\prod_e U_d(z^{q^e})
+  =\frac{P_1(z^d)}{1-z}\prod_{e>0,\ e\in E}U_d(z^{q^e}).
+\]
+Here the factor for $e=0$ cancels the extra denominator. The count is eventually $K_0 k^h d^{h-1}$. Choosing all covers of least excess and taking $k=d=1$ realizes the claimed minimum. The first condition forces this number to divide every attainable constant. This proves Theorem~\ref{thm:constants}.
+
+\subsection{A finite test and two examples}
+
+Let $m=\max E$. Use the $2^m$ binary strings of length $m$ as vertices of a directed graph. The initial vertex is all zero. Immediately before time $j$ the state stores the last $m$ indicators of a prospective $D$, taking zeros at negative indices. Append $d_j\in\{0,1\}$ and drop the oldest bit, allowing this move when
+\[
+                c=\sum_{e\in E}d_{j-e}\ge1.
+\]
+Give the edge cost $c-1$. A path from the initial state has finite total cost exactly when it gives a cover, provided the path is infinite. Such a path eventually takes only zero-cost edges and hence reaches a vertex on a zero-cost directed cycle. Conversely one may follow any such cycle indefinitely.
+
+Thus the minimum excess is the shortest distance to these cycles. To decide all excesses, record the accumulated cost modulo $h$ as an extra state and compute the shortest such distance in each residue class. By~\eqref{eq:closure} each finite minimum gives precisely its entire upward progression of step $h$. Sums of a fixed number of excesses are tested by adding their residue minima. This procedure also detects existence of a tiling.
+
+Two examples can also be checked by hand. Write $D(z)=\sum_{j\in D}z^j$ and $H(z)=\sum_{j\ge0}(m_j(D)-1)z^j$. Thus $H$ is a polynomial with nonnegative integer coefficients, $H(1)=L(D)$ and
+\begin{equation}\label{eq:coverpoly}
+            \bigg(\sum_{e\in E}z^e\bigg) D(z)=\frac1{1-z}+H(z).
+\end{equation}
+
+\named{Weights $1,2,32$}
+For $E=\{0,1,5\}$ use $1+z+z^5=(1+z+z^2)(1-z^2+z^3)$. The last factor has a real root $\alpha$ strictly between $-1$ and 0. Equation~\eqref{eq:coverpoly} gives $H(\alpha)=-1/(1-\alpha)=-\alpha^2$. Thus $L(D)>0$. Were it one, $H=z^j$ and absolute values would give $j=2$, with the wrong sign. Section~\ref{sec:digits} gives excess 2. For excess 3 use $(2+3\nn)\cup\{0,4\}$. Indeed the translates through $2+3\nn$ miss exactly $0,1,4$ and have no overlaps. Closure under adding two now gives all excesses at least two. Thus $K$ occurs exactly when it is even and every prime divisor occurs to exponent at least two.
+
+\named{Weights $1,4,32,128$}
+For $E=\{0,2,5,7\}$, write $d_j=\ind_D(j)$ and $x_j=d_j+d_{j-5}$ with zeros at negative indices. Then $x_j+x_{j-2}=1$ on a tail. Thus $x_j$ there has period four with ones on two adjacent classes $c,c+1$. Each sufficiently late $d_j=1$ forces $x_j=x_{j+5}=1$, hence $j\equiv c\bmod4$. Conversely for late $j$ in class $c$, $x_j=1$ and $d_{j-5}=0$ force $d_j=1$. Thus $D(z)$ in~\eqref{eq:coverpoly} has denominator dividing $1-z^4$.
+
+Take $\zeta=e^{\pi\ii/5}$. The series $D(z)$ is regular there as a rational function. Since $(1+\zeta^2)(1+\zeta^5)=0$ and $(1-\zeta)(\zeta+\zeta^3)=1$,
+\[
+               H(\zeta)=-\zeta-\zeta^3,\qquad
+               L(D)\ge |H(\zeta)|=2\cos(\pi/5)>1.
+\]
+If $L(D)=3$, the equality is a vanishing sum of five tenth roots. Let $n_i$ count their exponents modulo ten. Then $\sum_{i=0}^4(n_i-n_{i+5})z^i$ is an integral multiple of $\Phi_{10}(z)=1-z+z^2-z^3+z^4$. The multiple is nonzero by oddness of the total number of roots. The sum of absolute coefficients is at most five, so the multiplier is $\pm1$ and no opposite terms cancel. Consequently all five exponents have the same parity, necessarily odd since $\zeta$ occurs.
+
+But $d_0=d_1=1$ by coverage. Covering 4 requires $d_2=1$ or $d_4=1$. The former causes excess at 2, the latter at 6. Each is even, a contradiction. Finally $4\nn\cup\{1\}$ has excess 2 and $(2+4\nn)\cup\{0,1\}$ has excess 4. Closure under adding three and four gives
+\[
+                   \Lset(E)=\{2\}\cup\{4,5,6,\ldots\}.
+\]
+The constants 4 and 16 are attainable, while 8 is impossible.

@@ -1,0 +1,45 @@
+\section{Factoring the interval}\label{sec:interval}
+
+Here is the nonatomic case of the interval theorem of Lewis~\cite{Lewis} and Gabardo and Lai~\cite[Thm.~2.2]{GL}. To make the dependence explicit we give a short proof. We use the cutoff and sine-integral idea of~\cite[Lemmas 2.4--2.5]{GL}, with a quadratic form for the support estimate and a cut at the right endpoint for both parities.
+
+\begin{lemma}\label{lem:interval}
+Let two nonatomic probabilities supported on $[0,1]$ have convolution equal to uniform measure on $[0,1]$. Then for some integers $n_j\ge2$ the two measures, in either order, are the laws of
+\[
+      \sum_{j\ \mathrm{odd}}\frac{D_j}{n_1\cdots n_j},
+       \qquad
+      \sum_{j\ \mathrm{even}}\frac{D_j}{n_1\cdots n_j},
+\]
+where the $D_j$ are independent, each uniform on $\{0,\ldots,n_j-1\}$.
+\end{lemma}
+\begin{proof}
+Call the probabilities $\sigma,\nu$ with support maxima $a,b$. The minima are zero and $a+b=1$ by the support of the convolution. Nonatomicity gives $0<a,b<1$. With $\widehat\sigma(t)=\int\exp(2\pi\ii t x)\,\dd\sigma(x)$, the product $\widehat\sigma\widehat\nu$ has simple zeros precisely at the nonzero integers. Arrange the names so $\widehat\nu(1)=0$. Let $n$ be the first positive integer with $\widehat\sigma(n)=0$. Such a zero exists since otherwise $\nu$ modulo one would be uniform by Fourier uniqueness, contrary to $b<1$. Then $n\ge2$ and $\widehat\nu(1)=\cdots=\widehat\nu(n-1)=0$.
+
+We first show $a\le 1/n$. Translate $\nu$ by $-b/2$ to $\lambda$ and set
+\[
+ v_j=(-1)^j\sin\frac{(j+1)\pi}{n},\qquad
+          Q(x)=\sum_{j=0}^{n-2}v_j\exp(2\pi\ii j x).
+\]
+Orthogonality through frequency $n-1$ gives
+\[
+ \int |Q|^2\dd\lambda=\sum_{j=0}^{n-2}v_j^2>0,\quad
+ \int\cos(2\pi x)|Q|^2\dd\lambda
+      =\sum_{j=0}^{n-3}v_jv_{j+1}
+      =-\cos(\pi/n)\sum_{j=0}^{n-2}v_j^2 .
+\]
+For the last equality multiply $v_{j-1}+v_{j+1}=-2\cos(\pi/n)v_j$ by $v_j$ and sum, using $v_{-1}=v_{n-1}=0$. If $b<1-1/n$, then $\cos(2\pi x)>-\cos(\pi/n)$ throughout $[-b/2,b/2]$, a contradiction.
+
+Set $t=1-1/(2n)$ and $s=t-a=b-1/(2n)$. The convolution of $\sigma$ with the restriction of $\nu$ to $[s,b]$ is dominated by uniform measure. Its density $g$ lies between zero and one, is supported in $[s,1]$, and is one almost everywhere on $[t,1]$ since the omitted part can only contribute through $s+a=t$. Its transform vanishes at $n$. Integrating against $\sin(2\pi n(t-x))$ therefore gives
+\[
+          \int_0^a g(t-x)\sin(2\pi n x)\,\dd x
+              =\frac1{\pi n}
+              =\int_0^{1/(2n)}\sin(2\pi n x)\,\dd x.
+\]
+Since $a\le1/n$, this attains the integral of the entire positive part of the sine on $[0,1/n]$. Thus $a\ge1/(2n)$, and $g$ is almost everywhere the indicator of $[1-1/n,1]$. Every zero of $\widehat\sigma$ is a zero of the transform of $g$, so belongs to $n\Z$.
+
+It follows that $\widehat\nu(k)=0$ for integers $k$ outside $n\Z$. Fourier uniqueness makes $\nu$ modulo one invariant under translation by $1/n$. Since there are no endpoint atoms,
+\[
+             \nu=\left(\frac1n\sum_{j=0}^{n-1}\delta_{j/n}\right)*\nu',
+       \qquad \nu'=n\,\nu|_{[0,1/n)}.
+\]
+The probability $\sigma*\nu'$ agrees with $n\,\dd x$ on $[0,1/n)$ since only the zero digit can contribute there. This accounts for its entire mass. After dilating by $n$ we obtain another such pair of nonatomic laws, now with the dilate of $\sigma$ having transform zero at one. Thus the next digit belongs to $\sigma$. Repetition gives alternating digits, and the residual measures in the original scale are supported on $[0,1/(n_1\cdots n_j)]$ after $j$ steps. This proves the assertion.
+\end{proof}

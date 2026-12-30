@@ -1,0 +1,41 @@
+\section{All sets with eventually periodic counts}\label{sec:structure}
+
+We have described which lists of weights work and given a decision procedure when all the counts are specified. We now classify the sets themselves. Normalize to $\min A=0$ and divide the weights by their gcd. By Corollary~\ref{cor:periodic}, only lists $(q^e)_{e\in E}$ need be considered, with $q\ge2$, $\min E=0$, $h=|E|\ge2$. The base may be a perfect power.
+
+\subsection{Digit rules}
+
+Fix $L\ge1$ and $r=q^L$. Take an ordered factorization
+\[
+          r=b_1\ell_1 b_2\ell_2\cdots b_s\ell_s,\qquad
+                     s\ge1,\quad b_i,\ell_i\ge2,
+\]
+listed from the least significant to the most significant place. With $u_i=\prod_{j<i} b_j\ell_j$, put
+\[
+  \mathcal U=\Big\{\sum_{i=1}^s u_i a_i: 0\le a_i<b_i,\ a_i\in\Z\Big\},
+ \qquad
+  \mathcal D=\{n\in\nn:\text{each base-$r$ digit of $n$ lies in }\mathcal U\}.
+\]
+In this section $b_i$ denotes a radix factor, and the weights are written as $q^e$. In the mixed-radix expansion the $b_i$ places are free and the $\ell_i$ places are zero. In particular $0,1\in\mathcal U$ and $\max\mathcal U<r-1$. Call the rule \emph{admissible} if the following half-open intervals tile $\R$ exactly once.
+\begin{equation}\label{eq:logtile}
+ [\log_q u_i,\log_q(u_i b_i))+e+Lk,\quad
+    1\le i\le s,\quad e\in E,\quad k\in\Z .
+\end{equation}
+This condition can be checked by sorting finitely many rational endpoints after exponentiation. Work on $[0,L)$, keeping just the intervals that meet it.
+
+\begin{theorem}\label{thm:structure}
+For the normalized set and weights, the count is eventually periodic if and only if
+\begin{equation}\label{eq:allA}
+               A=C\oplus d\,\mathcal D
+\end{equation}
+for some integer $d\ge1$, $0\in C\subseteq\{0,\ldots,d-1\}$, and an admissible digit rule. One may take the same $L$ for every such set with these weights. It is computable from $E$. The eventual constant case is selected by the finite divisibility test~\eqref{eq:Ctest} below.
+\end{theorem}
+
+For a prime-power base one can split all the factors into powers of a single prime, and then into individual prime digits. For a general base, the ordering of different primes inside each block matters. Section~\ref{sec:return} gives an example.
+
+\subsection{Road map and earlier work}
+
+The recursion~\eqref{eq:Mahler} has a polynomial multiplier that can have negative coefficients. Even when the series is binary, it is unsafe to regard this multiplier as a digit polynomial. Instead, we first normalize by taking common polynomial factors of sections and then remove primes outside the base. We compare a finite family of polynomials at roots of unity. Equality in a triangle inequality yields rational identities under rotation. The proof also uses the cell decomposition, polynomial gcd and variation ideas of Johnson~\cite[\S\S3.1--3.4]{J2}. Here the common factors come from arithmetic subsequences of one infinite set.
+
+A further section now has a direct-sum property on a periodic set of residues. We adapt the gap argument in Davis~\cite[\S\S1,4]{Davis}, using a local recurrence to handle the missing residues. Large record gaps lead to a factorization of uniform measure on an interval. The use of weak limits and uniform convolution in additive complement problems goes back here to van Doorn, Liu and Tang~\cite{vDLT}. See also Zhang~\cite{Zhang} for a discrete gap argument. We use the interval theorem of Lewis~\cite{Lewis}, in the form of Gabardo and Lai~\cite[Thm.~2.2]{GL}, and include a proof for our setting. Scaling the gaps of the resulting compact set forces a periodic digit rule. We recover an \emph{exact} formula for the integers from the limiting distribution using finite cell profiles and long zero runs.
+
+For comparison, in the special case of eventual count one, separating one summand from the others gives two sets with unique sums on a tail. Indeed a repeated sum in the remaining positions could be extended to arbitrarily large collisions. Combining the announced results of Davis~\cite{Davis} and sadougu~\cite{sadougu} with de Bruijn's theorem~\cite[Thm.~3]{Nath} would already give a finite prefix and a mixed-radix tail for one summand. With further argument this also leads to a classification in the count-one case. We claim no priority for that special case and do not rely on these announcements. Our goal includes periodic outputs with zeros or repeated representations and a finite list of rules depending only on the weights.

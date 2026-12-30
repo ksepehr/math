@@ -1,0 +1,25 @@
+\section{A digit construction}\label{sec:digits}
+The digit allocation on a periodic tiling already occurs in T\'afula~\cite[Lemma~3.1]{Ta} for multiples of a prime power. Johnson~\cite[\S5]{J1} uses finite truncations in an integer base. We allow finitely many overlaps near the first digit and count exactly what they contribute.
+
+Suppose the two conditions of Theorem~\ref{thm:main} hold. Write $m=\max E$ and let $T$ be a tiling complement. We call $D\subseteq\nn$ a \emph{cover} for $E$ if the multiplicities
+\[
+           m_j(D)=\#\{e\in E:j-e\in D\},\qquad j\ge0,
+\]
+are all at least one and eventually one. For instance,
+$D=(T\cap\nn)\cup\{0,\ldots,m\}$ works. The added interval covers the initial positions because $0\in E$. At $j>m$ the original translate is still present, and at $j>2m$ it is the only one. Define the excess
+\[
+                    L(D)=\sum_{j\ge0}(m_j(D)-1).
+\]
+Let $A$ be the set of nonnegative integers whose nonzero base-$q$ digits are confined to positions in $D$. It is infinite. Set
+\[
+ F(z)=\sum_{a\in A}z^a,\qquad
+ U_j(z)=\sum_{d=0}^{q-1}z^{d q^j}.
+\]
+By uniqueness of base-$q$ expansions, $F=\prod_{j\in D}U_j$. Each factor at position $j$ moves to position $j+e$ under $z\mapsto z^{q^e}$. Hence
+\begin{equation}\label{eq:digits}
+ \prod_{e\in E}F(z^{q^e})=\prod_{j\ge0}U_j(z)^{m_j(D)}
+                 =\frac{1}{1-z}\prod_{j\ge0}U_j(z)^{m_j(D)-1}.
+\end{equation}
+The last product is finite. The coefficient of $z^n$ on the left counts ordered representations. Past the degree of the finite polynomial, it equals the value of that polynomial at one, namely $q^{L(D)}$. This proves sufficiency.
+
+For $E=\{0,1,5\}$, the smaller patch $D=3\nn\cup\{2\}$ suffices. Only positions 3 and 7 are covered twice. At $q=2$ the numerator in~\eqref{eq:digits} is $(1+z^8)(1+z^{128})$, so four representations occur from $136$ onwards. The distinction between tiling the integers and tiling an initial interval for these exponents also occurs in~\cite{J1}.

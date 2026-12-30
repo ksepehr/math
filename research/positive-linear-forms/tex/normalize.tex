@@ -1,0 +1,47 @@
+\section{A common series for the sections}\label{sec:normalize}
+
+We assume throughout the necessity proof that $A$ has eventually periodic counts. Its series is $F(z)=\sum_{a\in A}z^a$. We reuse letters for the polynomials in this part. For $0\le s<t$ write
+\[
+    \Lambda_{t,s}\Big(\sum_{n\ge0}a_n z^n\Big)=\sum_{n\ge0}a_{tn+s}z^n .
+\]
+By~\eqref{eq:Mahler} we start with
+\[
+ F=U_0G_0,\qquad G_0(z)=V_0(z)G_0(z^r),\qquad r=q^L,
+\]
+with $U_0,V_0$ integral polynomials. All three series $U_0,V_0,G_0$ have constant term one. If $q$ is a power of the primitive base in Section~\ref{sec:inverse}, first iterate the recursion to take $r$ a power of $q$.
+
+\subsection{A greatest common divisor}
+
+By Section~\ref{sec:inverse} the family of all $S=\Lambda_{r^k,s}F$, including $F$, is finite, and $S=P_{S,0}G_0$ with $P_{S,0}\in\Z[z]$. Let $J$ be the gcd of these polynomials, normalized to $J(0)=1$ since one of them is $U_0$. Every one-digit section of $S$ is in the family. Thus $J$ divides each $\Lambda_{r,s}(P_{S,0}V_0)$, and recombining gives
+\[
+       J(z^r)\mid P_{S,0}(z)V_0(z) \quad\text{for every }S.
+\]
+Taking the gcd gives a polynomial $W=JV_0/J(z^r)$. With $G=JG_0$ we have
+\begin{equation}\label{eq:normalized}
+   S=P_S G,\qquad \gcd_S P_S=1,\qquad G(z)=W(z)G(z^r).
+\end{equation}
+All coefficients are integral, and $G(0)=W(0)=1$.
+
+The coefficients $g_n$ of $G$ are bounded, and
+\begin{equation}\label{eq:Gabssum}
+                    \sum_{n\le x}|g_n|\ll (1+x)^{1/h}.
+\end{equation}
+Indeed $|A\cap[0,x]|^h\ll 1+x$ by counting tuples with all entries at most $x$ and using bounded output. Each $S$ has the corresponding upper bound since we may fix one depth representing it. By B\'ezout over $\Q[z]$, $G$ is a finite sum of polynomial multiples of these binary series. This proves both assertions and implies $|G(z)|\ll (1-|z|)^{-1/h}$ by partial summation.
+
+\subsection{Only simple poles remain}
+
+The rationality of the output and $F=P_FG$ imply the rationality of
+\[
+                 T(z)=\prod_{e\in E} G(z^{q^e}).
+\]
+Since $T(z)=T(z^r)\prod_e W(z^{q^e})$, every nonzero finite zero would give infinitely many zeros by taking successive $r$th roots. Likewise the forward orbit of a pole consists of poles, so every pole is a root of unity. Each pole is simple by the bound $|T(z)|\ll (1-|z|)^{-1}$. The original output has a pole at one, hence so does $T$, and $P_F(1)\ne0$. Thus
+\begin{equation}\label{eq:simpleB}
+           T=1/B,\qquad \prod_{e\in E} W(z^{q^e})=B(z^r)/B(z),
+\end{equation}
+where $B(0)=1$, $B(1)=0$, and $B$ divides $1-z^a$ for some $a\ge1$. Indeed the Taylor coefficients of $1/T$ are integral. In particular $W$ has only roots of unity as zeros. It is positive on $[0,1)$, and at one the quotient in~\eqref{eq:simpleB} gives $W(1)=c=r^{1/h}$.
+
+Let $m$ be the lcm of the prime-to-$r$ parts of the orders of the roots of $B$. By forward invariance each such part is itself a root order. Replacing $r$ by a power and $W$ by the corresponding iterated multiplier, we can arrange
+\begin{equation}\label{eq:normalizeOrder}
+               r\equiv1\pmod m,\qquad B\mid 1-z^{mr}.
+\end{equation}
+Update $c$ whenever $r$ changes. We \emph{retain} the family $S,P_S$ from~\eqref{eq:normalized}. The family is still closed under sections in the larger radix, since the new sections are compositions of the old ones. In particular we still have both nonnegative series $S$ and relatively prime polynomials $P_S$.

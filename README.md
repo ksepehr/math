@@ -9,6 +9,16 @@ A collection of mathematical proofs and verification notes maintained by [@ksepe
 | [Erdős 509](erdos/509/) | The closed unit sublevel set of every nonconstant monic complex polynomial admits a finite disk cover with total radius at most two. | [Original Lean proof](erdos/509/original/proofs/Erdos509.erdos_509.lean) · [December 15 submission](https://github.com/lefttosolve2/open-math-agents/pull/298833) · [Verification record](erdos/509/#verification) |
 | [Erdős 1044, Tang’s fixed-degree variant](https://github.com/ksepehr/open-math-agents/tree/faac1126d69d07ae6342d493a09f70e4404939dc/research/tang-fixed-degree) | Among monic degree-$n$ polynomials with all roots in the closed unit disk, $z^n-1$ minimizes the largest component boundary length of the open unit sublevel set. | [Standalone Lean proof](https://github.com/ksepehr/open-math-agents/blob/faac1126d69d07ae6342d493a09f70e4404939dc/research/tang-fixed-degree/Root.lean) · [Local verification](https://github.com/ksepehr/open-math-agents/blob/faac1126d69d07ae6342d493a09f70e4404939dc/research/tang-fixed-degree/Evidence.json) |
 
+## Research preprints
+
+**Version 1 · 30 December 2026** · Proposed proofs for independent review. The Lean files check selected parts of each argument. No human peer review, complete formalization or priority determination is claimed.
+
+[@ksepehr](https://github.com/ksepehr) directed the research. OpenAI Codex (GPT-6.3 Astra) developed the mathematics, wrote the preprints and partial formalizations, and carried out the internal AI reviews.
+
+| Subject | Question and scope | Read and verify |
+| --- | --- | --- |
+| [Positive linear forms](research/positive-linear-forms/) | Positive-coefficient Sárközy–Sós 7.1. A proposed criterion for eventual constancy, with classifications of counts and sets. | [PDF](research/positive-linear-forms/manuscript.pdf) · [Overview](research/positive-linear-forms/OVERVIEW.md) · [Checks](research/positive-linear-forms/VERIFICATION.md) |
+
 ## Reading the record
 
 The original submission dates refer to the linked artifacts. Later ports may use different Lean versions or make the mathematical statement more explicit. Verification establishes what follows from the formal hypotheses. It does not determine publication priority or replace expert review.

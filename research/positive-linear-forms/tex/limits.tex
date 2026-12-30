@@ -1,0 +1,42 @@
+\section{From record gaps to a uniform interval}\label{sec:limits}
+
+Write $\delta_x$ for unit mass at $x$, $\tau_x$ for translation by $x$, and $(t)_*$ for pushforward by multiplication by $t$. We need precise limits of the counting measures as the scale grows through $r^k$.
+
+\subsection{The limit and its unit cells}
+
+The polynomial $W_k$ from Section~\ref{sec:gaps} satisfies
+\[
+                     \sum_n\abs{[z^n]W_k(z)}\ll c^k .
+\]
+Indeed $W_k=G(z)/G(z^{r^k})$ and $\deg W_k=\delta(r^k-1)$, so only coefficients of $1/G$ up to index $\lfloor\delta\rfloor$ enter this quotient through that degree. Apply~\eqref{eq:Gabssum} to the finitely many shifted copies of the coefficients of $G$. The real signed measures
+\[
+                   \mu_k=c^{-k}\sum_n [z^n]W_k(z)\,\delta_{n/r^k}
+\]
+have mass one, support in $[0,\delta]$ and uniformly bounded variation. They converge weakly to a measure $\mu$. In fact their transforms converge pointwise to
+\[
+          \int \exp(2\pi\ii t x)\,\dd\mu(x)
+                    =\prod_{j\ge1}\frac{W(\exp(2\pi\ii t/r^j))}{c}.
+\]
+The finite transforms give the initial products, whose factors differ from one by $O_t(r^{-j})$. Weak compactness and Fourier uniqueness suffice.
+
+Write $G=\sum_{n\ge0}g_nz^n$. Expanding $S=P W_k G(z^{r^k})$ now gives vague convergence
+\begin{equation}\label{eq:gammalimit}
+     \gamma_k=c^{-k}\sum_{x\in X}\delta_{x/r^k}
+         \longrightarrow \gamma=P(1)\sum_{n\ge0}g_n\tau_n\mu.
+\end{equation}
+Only finitely many $n$ enter for any compactly supported test function, uniformly in $k$, and the shifts from $P$ tend to zero. The measure $\gamma$ is positive since the approximants are. We record two consequences.
+\begin{enumerate}
+\item For every Borel set $U$, $\gamma(rU)=c\gamma(U)$ by comparing successive scales.
+\item The restrictions of $\gamma$ to $[j,j+1)$, translated back to $[0,1)$, take only finitely many values as measures. Indeed $\mu$ has compact support and the $g_n$ are bounded integers.
+\end{enumerate}
+
+\subsection{The cut in the limit}
+
+The measures $\beta_k=c^{-(h-1)k}\sum_{y\in Y}\delta_{y/r^k}$ converge vaguely to
+$\beta=*_{e>0}(q^e)_*\gamma$ by the definition of $Y$. Convolution is continuous here by nonnegative supports and the local mass bounds. Indeed for a test function supported below $M$ it suffices to consider inputs in $[0,M]$, using continuous cutoffs. Since $c^h=r$, periodicity in~\eqref{eq:periodicdirect} gives
+\begin{equation}\label{eq:halfline}
+                  \gamma*\beta=\frac{|J|}{r}\ind_{[0,\infty)}\,\dd x .
+\end{equation}
+Both measures have zero in their support. An atom of $\gamma$ would give an atom in the full convolution, so $\gamma$ is nonatomic. Then $\beta$ is nonatomic too.
+
+Choose cutoffs $y_j\to\infty$ in Lemma~\ref{lem:cut}. Taking $k_j=\lfloor\log_r y_j\rfloor$ and a subsequence gives $y_j/r^{k_j}\to T\in[1,r]$. Restrict the sums defining $\gamma_{k_j},\beta_{k_j}$ to terms with $x,y<y_j$. By absence of atoms the resulting measures converge weakly to $\gamma,\beta$ restricted to $[0,T]$. Their convolution agrees with~\eqref{eq:halfline} below $T$. By~\eqref{eq:cut} the approximating convolutions have no support above $(y_j+K)/r^{k_j}$, so the limit is supported on $[0,T]$. There are no atoms. Upon normalizing the two restricted measures individually to probabilities, we have therefore obtained a factorization of uniform measure on $[0,T]$.

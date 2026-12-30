@@ -1,0 +1,61 @@
+\section{Radial deficits and the prime axes}\label{sec:axes}
+
+The Euler coefficients give information about directions. For a bound on the available oscillation we return to the nonnegative coefficients of $F$.
+
+Put $e_i=\vp(b_i)$, and for $a\in\nn^S$ let $n(a)=\prod_{p\in S}p^{a_p}$. For $a\ne0$ write $\nu(a)$ for the order of $R$ at any primitive $n(a)$-th root of unity, with poles counted negatively. The order is well defined by rationality over $\Q$ and is zero apart from finitely many $a$. By~\eqref{eq:reduced},
+\begin{equation}\label{eq:nu}
+                       \nu(a)=\sum_{n(a)\mid n}d_n .
+\end{equation}
+The same formula holds at $a=0$ with $\nu(0)=-1$. We write $(a-e)_+$ for coordinatewise subtraction truncated at zero.
+
+\begin{lemma}\label{lem:deficit}
+There are numbers $s(a)\ge0$, $s(0)=0$, such that
+\begin{equation}\label{eq:deficit}
+                  \sum_{i=1}^h s((a-e_i)_+)=1+\nu(a)
+                            \qquad(a\in\nn^S).
+\end{equation}
+\end{lemma}
+\begin{proof}
+For $t=e^{-y}$ let $g_a(y)$ be the average over primitive $n(a)$-th roots $\omega$ of
+\[
+             \log F(e^{-t})-\log|F(e^{-t}\omega)|.
+\]
+Use a common lower cutoff $y_0$ beyond the last possible interior zero, which exists by Lemma~\ref{lem:remove}. These differences are nonnegative by the triangle inequality and $O_a(1+y)$ by~\eqref{eq:fixedray} and the corresponding elementary bounds for $Q$.
+
+Raising $\omega$ to $b_i$ maps the uniform distribution to the uniform distribution on the primitive roots of order $n((a-e_i)_+)$. Indeed for $d=\gcd(b_i,n(a))$ the exponents are reduced modulo $n(a)/d$ and multiplied by the unit $b_i/d$. Reduction of the unit groups is surjective. From~\eqref{eq:product} we obtain
+\[
+             \sum_i g_{(a-e_i)_+}(y-\log b_i)
+                         =(1+\nu(a))y+O_a(1).
+\]
+The positive real radius gives $y+O(1)$, and the primitive roots give $-\nu(a)y+O_a(1)$. This includes the possible order $-1$ at other roots when the output is eventually periodic.
+
+Choose a common diagonal subsequence of $Y\to\infty$ on which
+\[
+                    2Y^{-2}\int_{y_0}^Y g_a(y)\dd y
+\]
+converges for every $a$. This is possible by boundedness and countability. Call the limits $s(a)$. Integrate the shifted identity starting at $y_0+\max_i\log b_i$. Changing each integral endpoint by a bounded amount costs $O_a(Y)$ before normalization. This proves~\eqref{eq:deficit}, and $s(0)=0$ holds identically before taking limits.
+\end{proof}
+
+\subsection{The one-prime recurrence}
+
+Fix a prime $p$ dividing some $b_i$. Use $B_p,D_p,C_p,N_p,M_p$ to denote the specializations leaving $X_p=T$ and setting the other variables to one. Write $s_j=s(j\mathbf e_p)$, with $\mathbf e_p$ the coordinate unit vector, and extend by zero at negative indices. For $u_i=v_p(b_i)$ equations~\eqref{eq:nu} and~\eqref{eq:deficit} give
+\begin{equation}\label{eq:axis}
+           \sum_i s_{j-u_i}=-\sum_{k<j}[T^k]D_p(T)
+                          \qquad(j\ge0).
+\end{equation}
+In fact $D_p(1)=-1$, so the right side equals $1+\sum_{p^j\mid n}d_n$. As $B_p(0)>0$ by the gcd hypothesis, taking series and dividing gives
+\begin{equation}\label{eq:axisprefix}
+     (1-T)\sum_{j\ge0}s_jT^j=-T C_p(T),\qquad
+                s_j=-\sum_{k<j}[T^k]C_p(T).
+\end{equation}
+
+\begin{lemma}\label{lem:binary}
+For every coefficient prime $p$, the $s_j$ on its axis are eventually zero or one and take both values infinitely often. The exponents $v_p(b_i)$ are all distinct.
+\end{lemma}
+\begin{proof}
+By Corollary~\ref{cor:rays} the coefficients of $C_p$ are eventually integral. When a direction has zero $p$-coordinate the specialization can contribute a noninteger coefficient only at a single index. Thus all sufficiently late $s_j$ have the same fractional part. Equation~\eqref{eq:axis} has right side one on the tail. Some $u_i$ is zero, so $0\le s_j\le1$ there.
+
+A constant tail would make $C_p$ a polynomial by~\eqref{eq:axisprefix}. Then the primitive part of $B_p$ would divide $D_p$ in $\Z[T]$ by Gauss's lemma. It has value at least two at one, since at least two exponents occur with positive coefficients. But $D_p(1)=-1$. This excludes a constant tail. A nonzero common fractional part would allow only one value in $[0,1]$, so the tail is binary and both values recur. At a sufficiently late $j$ with $s_j=1$, use~\eqref{eq:axis} at $j+u_i$. Two occurrences of $u_i$ would already give at least two on the left.
+\end{proof}
+
+It follows that every prime-power factor of $M$ involves \emph{every} coefficient prime. Otherwise the factor $\Phi_{\ell^a}(X^u)$ would specialize to the constant $\ell$ on a missing prime axis, forcing all coefficients of $B_p$ to be divisible by $\ell$. They are zero or one. Also no factor of $M$ involves a prime absent from all $b_i$, by $M\mid B$ and additivity of degree in that variable.

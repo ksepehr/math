@@ -1,0 +1,24 @@
+[
+  {
+    "title": "Digit construction",
+    "sources": {
+      "weighted/Expansion.lean": "8a5d6866ebff1a8ec8b7ae5d877d5a93c3aa453414a73b93850382f141c635c0",
+      "weighted/Example.lean": "9eaea776c726d5a64178788843caed9cc6b01fe61bffbda7f04a7d05543f2158",
+      "supplement/TilingStatement.lean": "95b57f83c115eeef5e2c7f63cf00bde3843aac552c44bce5e3dc8c591dcc06f9",
+      "supplement/Excess.lean": "398a9dd3466f2d893715f41325bbddcaaf4db9d0f05278c349fed08abe2ad8bc"
+    },
+    "counts": {
+      "abbrev": 3,
+      "def": 14,
+      "theorem": 30
+    },
+    "endpoints": [
+      "PositiveForms.rep_stable",
+      "PositiveForms.patch",
+      "PositiveForms.sufficiency",
+      "PositiveForms.Example.four",
+      "PositiveReview.from_tiling",
+      "PositiveReview.count_by_excess"
+    ]
+  }
+]

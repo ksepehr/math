@@ -1,0 +1,94 @@
+\section{Rotation and change of scale}\label{sec:rotation}
+
+We remove the part $m$ of the root orders in~\eqref{eq:normalizeOrder}. For brevity write $S_i=P_iG$ for the family in~\eqref{eq:normalized}. For every nonzero $S_i$ we have $P_i(1)>0$. Indeed $G$ is positive on $[0,1)$ by~\eqref{eq:simpleB} and $G(0)=1$. A zero of $P_i$ at one would give $S_i(x)\to0$ as $x\uparrow1$ by~\eqref{eq:Gabssum} and $h\ge2$, impossible for a nonzero binary series.
+
+\subsection{An extremal section}
+
+\begin{lemma}\label{lem:rotquot}
+For $\xi^m=1$ the quotient $T_\xi(z)=G(\xi z)/G(z)$ is rational. Its finite zeros and poles are roots of unity of orders dividing $mr$.
+\end{lemma}
+\begin{proof}
+Fix $\eta^m=1$, so $\eta^r=\eta$. Among nonzero sections choose one that maximizes $|P_i(\eta)|/P_i(1)$. Write $P=P_i$ for its polynomial. The maximum is positive by the gcd. For $k\ge1$ put
+\[
+ W_k(z)=\prod_{j=0}^{k-1}W(z^{r^j}),\qquad N=r^k .
+\]
+Recombining the $N$ sections of $PG$ and cancelling $G(z^N)$ gives
+\begin{equation}\label{eq:regroup}
+           P(z)W_k(z)=\sum_{s=0}^{N-1} z^s P_{i(s)}(z^N),
+\end{equation}
+where some of the polynomials may be zero. At $1$ the sum equals $P(1)c^k$. At $\eta$ the modulus is at most
+\[
+              \sum_s |P_{i(s)}(\eta)|
+                  \le \frac{|P(\eta)|}{P(1)}\sum_s P_{i(s)}(1)
+                  = |P(\eta)|c^k.
+\]
+As the left side of~\eqref{eq:regroup} there is $P(\eta)W(\eta)^k$, we get $|W(\eta)|\le c$.
+
+Now suppose $\eta$ is a root of $B$ of order prime to $r$. At the simple root $\eta$, the right side of~\eqref{eq:simpleB} for the product of multipliers is $r$. Every $\eta^{q^e}$ is an $m$th root of unity, so all factors have modulus $c$. In particular $|W(\eta)|=c$. Write $\lambda=W(\eta)/c$. Equality in the two bounds forces
+\[
+        \eta^sP_{i(s)}(\eta)=
+           \lambda^k\frac{P(\eta)}{P(1)}P_{i(s)}(1)
+                              \qquad(0\le s<N).
+\]
+Thus for \emph{each} $z^N=1$,
+\begin{equation}\label{eq:rfinite}
+        P(\eta z)W_k(\eta z)=
+        \lambda^k \frac{P(\eta)}{P(1)} P(z)W_k(z).
+\end{equation}
+
+At least $N/(P(1)c^k)$ of these roots give nonzero values. Indeed $P(z)W_k(z)$ there is the finite Fourier transform of the nonnegative integers $P_{i(s)}(1)$. Its maximum modulus is $P(1)c^k$. By Fourier inversion at an index with $P_{i(s)}(1)\ge1$ the asserted bound follows. The bound tends to infinity since $h\ge2$.
+
+Compare~\eqref{eq:rfinite} at $(k,z)$ and $(k-1,z^r)$, using $W_k(z)=W(z)W_{k-1}(z^r)$. Multiply the first identity by $P(\eta z^r)$ and substitute the second, using $\eta^r=\eta$. At the roots just counted, $P(z)W_k(z)\ne0$, so we can cancel $W_{k-1}(z^r)$ and the known nonzero scalars. No division by $P(\eta z^r)$ is needed. We obtain
+\[
+          P(\eta z)W(\eta z)P(z^r)
+              =\lambda P(z) W(z)P(\eta z^r).
+\]
+This is a polynomial identity since its degree is independent of $k$. If $a$ is the order of $P$ at zero, comparison of the leading terms there gives $\lambda=1$. Iterating the resulting rational identity and using $G(0)=1$ yields
+\[
+        T_\eta(z)=\eta^a\, P(z)/P(\eta z).
+\]
+The roots $\eta$ considered generate all $m$th roots by the definition of $m$. The relation $T_{\xi\eta}(z)=T_\xi(z)T_\eta(\xi z)$ proves rationality for the whole group.
+
+Finally $T_\xi(z)/T_\xi(z^r)=W(\xi z)/W(z)$ and $W\mid B(z^r)\mid 1-z^{mr^2}$. If a finite zero or pole $\alpha$ of $T_\xi$ satisfied $\alpha^{mr}\ne1$, then every $r$th root of $\alpha$ would be neither a zero nor a pole of this last quotient. Thus every such root would be a zero or pole of $T_\xi$ of the same order as $\alpha$. Iteration contradicts rationality. This proves the lemma.
+\end{proof}
+
+\subsection{Extracting the scale}
+
+For $z_0\ne0$ define
+\[
+         b(z_0)=-\min_{\xi^m=1}\ord_{z_0}T_\xi .
+\]
+These are nonnegative integers of finite support since $T_1=1$. The rotation relation gives
+\begin{equation}\label{eq:cocycle}
+             b(\eta z_0)-b(z_0)=\ord_{z_0}T_\eta
+                          \qquad(\eta^m=1).
+\end{equation}
+The rational functions have algebraic coefficients by the proof of Lemma~\ref{lem:rotquot}. Galois conjugation permutes them as it permutes their indices, by the defining series and rationality of the coefficients of $G$. Hence $b$ is Galois invariant. The polynomial $D_0$ with those zero multiplicities and $D_0(0)=1$ is a product of cyclotomic polynomials up to sign and is integral. In each orbit some $b$ is zero by~\eqref{eq:cocycle}, taking a minimizing rotation. Thus the polynomials $D_0(\xi z)$ have gcd one.
+
+By~\eqref{eq:cocycle} and the value at zero we have $T_\eta(z)=D_0(\eta z)/D_0(z)$. Thus $G(z)/D_0(z)$ is rotation invariant. Write
+\[
+             G(z)=D_0(z)G_*(z^m),\qquad G_*(0)=1.
+\]
+The coefficients of $G_*$ are integral. B\'ezout over $\C[z]$ applied to the rotations of $D_0$ expresses $G_*(z^m)$ as a finite sum of polynomial multiples of $G(\xi z)$. Hence its coefficients remain bounded and satisfy~\eqref{eq:Gabssum}.
+
+The rotationally invariant quotient
+\[
+      \frac{G_*(z^m)}{G_*(z^{mr})}
+                      = W(z)\frac{D_0(z^r)}{D_0(z)}
+\]
+has no poles. Any pole would force all the rotations of $D_0$ to vanish at that point. It is thus $W_*(z^m)$ for an integral polynomial $W_*$. Also
+\begin{equation}\label{eq:bstar}
+    \prod_e G_*(z^{q^e})=1/B_*(z),\qquad
+           B_*(z^m)=B(z)\prod_e D_0(z^{q^e}).
+\end{equation}
+The first identity defines the reciprocal series, and substitution gives the second. It follows that $B_*$ is an integral polynomial. All roots on the right have orders with prime-to-$q$ parts dividing $m$, so the roots of $B_*$ have orders supported on primes dividing $q$. They are simple by the radial bound from~\eqref{eq:Gabssum} as before, and $B_*(1)=0$.
+
+Replace $r$ by a power and iterate $W_*$ so that $B_*\mid1-z^r$. From this point drop the stars and use $U_0=P_F D_0$ to denote the new prefix polynomial. We have obtained
+\begin{equation}\label{eq:afterrotation}
+ \begin{gathered}
+     F(z)=U_0(z)G(z^m),\qquad G(z)=W(z)G(z^r),\\
+     \prod_e G(z^{q^e})=1/B(z),\qquad
+     B\mid 1-z^r,\qquad B(1)=0.
+ \end{gathered}
+\end{equation}
+The polynomials and series in~\eqref{eq:afterrotation} have constant term one. Again $W(1)=c=r^{1/h}$ and~\eqref{eq:simpleB} holds. We stress that $W$ is an integral polynomial whose coefficients have not been assumed nonnegative.

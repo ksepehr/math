@@ -1,0 +1,118 @@
+\section{Back to the integers}\label{sec:return}
+
+\subsection{Removing the rational prefactor}
+
+Write $D(z)=\sum_{n\in\mathcal D}z^n$. Consider the series with coefficients $\gamma([i/b,(i+1)/b))$ for $i\ge0$. By~\eqref{eq:gammalimit} and~\eqref{eq:realD} its two expressions are
+\[
+                      H_1(z)G(z^b)=H_2(z)D(z^a),
+\]
+where $H_1,H_2$ are polynomials obtained by taking the same cell masses of $P(1)\mu$ and $M\rho$ respectively. This works even for signed $\mu$ by using the same half-open convention in every cell. The common constant term is positive since $\gamma$ has zero in its support. Substituting $z^m$ and using~\eqref{eq:afterrotation} gives
+\begin{equation}\label{eq:nearD}
+                  Q(z)F(z^b)=N(z)D(z^{ma})
+\end{equation}
+for polynomials $N,Q$ of constant term one.
+
+For a large integer $i$ put $H=ma r^i$ and let $D_{<i}$ be the digit polynomial for the first $i$ places from the right. In~\eqref{eq:nearD} the right side is $Z(z)D(z^H)$, where
+\[
+          Z=N(z)D_{<i}(z^{ma}),\qquad
+          \deg Z\le\deg N+ma(r^i-1)\frac{\max\mathcal U}{r-1}.
+\]
+Since $\max\mathcal U<r-1$, between $\deg Z$ and $H$ there is a gap of length proportional to $H$. Up to $H$ the series $F(z^b)$ has $O(H^{1/h})$ ones by bounded output. Thus this gap contains a run of at least $\deg Q$ consecutive zero coefficients of $F(z^b)$. Truncate $F(z^b)$ just before that run to a binary polynomial $V$. Through the run $QV$ agrees with $QF(z^b)$, hence with $Z$, and the product $QV$ ends there. For constant $Q$, simply truncate below $H$. Thus $QV=Z$ with $\deg V<H$, so
+\[
+                         F(z^b)=V(z)D(z^H).
+\]
+Since $1\in\mathcal D$ and $V(0)=1$, the left side has a term of degree $H$ and $b\mid H$. All exponents in $V$ are multiples of $b$. Taking $d=H/b$ and writing $V(z)=\sum_{a'\in C}z^{ba'}$ proves~\eqref{eq:allA}.
+
+\subsection{The tiling condition and the converse}
+
+Put $R(z)=\prod_e D(z^{q^e})$. By~\eqref{eq:allA} the series $R(z^d)$ is rational. So is $R$, by taking the zero section modulo $d$. Its coefficients are bounded since we may take zero in each prefix. A bounded integer sequence satisfying a linear recurrence on a tail is eventually periodic. Moreover $R(z)/R(z^r)=\prod_e\sum_{u\in\mathcal U}z^{uq^e}$ is a polynomial. Hence $R$ has no nonzero finite zeros by the same backward propagation as in Section~\ref{sec:normalize}. Thus $R=1/K$ with $K(0)=1$ a product of distinct cyclotomic factors up to sign.
+
+On the other hand, the digit expansion gives
+\begin{equation}\label{eq:Dlog}
+             R(z)=\prod_{i,e,\ k\ge0}
+                  \frac{1-z^{u_i b_i q^e r^k}}{1-z^{u_i q^e r^k}},
+\end{equation}
+where $1\le i\le s$ and $e\in E$. By uniqueness of the formal Euler exponents, the net exponent of $1-z^n$ is zero for every sufficiently large $n$, since $1/K$ has a finite such expression. These exponents are the number of ends minus the number of starts of the intervals in~\eqref{eq:logtile} with $k\ge0$ at $\log_q n$. Hence the covering multiplicity is constant sufficiently far to the right. There the family coincides with the one using every integer $k$, which is $L$-periodic. Its mean multiplicity is
+\[
+               \frac{h\sum_i \log_q b_i}{L}
+                       =\frac{h\log_q|\mathcal U|}{L}=1.
+\]
+This proves admissibility.
+
+Conversely, start with any admissible rule. Zero is a left endpoint in~\eqref{eq:logtile} since $u_1=1$ and $0\in E$. After exponentiating base $q$, the part of the partition on the nonnegative logarithmic half-line starts at 1. Each successive endpoint is obtained from the preceding one by multiplication by some $b_i$. In particular all these endpoints are integers. Only finitely many intervals in this part have $k<0$. For each such omitted interval write $v,vb_i$ for its exponentiated endpoints. Restoring those intervals in~\eqref{eq:Dlog} gives the telescoping product $1/(1-z)$, so
+\begin{equation}\label{eq:omitted}
+              R=1/K,\qquad K(z)=(1-z)
+                    \prod_{\rm omitted}\frac{1-z^{vb_i}}{1-z^v}.
+\end{equation}
+This $K$ divides $1-z^{r^t}$ for all sufficiently large $t$, since $r^t$ is itself an endpoint past the omissions and the product through that endpoint telescopes.
+
+For $P_C(z)=\sum_{a\in C} z^a$ the weighted product for $A$ is
+\[
+                       \frac{\prod_e P_C(z^{q^e})}{K(z^d)}.
+\]
+It has eventually periodic coefficients. They are eventually constant precisely when
+\begin{equation}\label{eq:Ctest}
+                 \frac{K(z^d)}{1-z}\ \Big|\ \prod_e P_C(z^{q^e}),
+\end{equation}
+since the denominator is squarefree and the pole at one survives.
+
+\subsection{A finite list of alphabets}
+
+Write $f$ for the indicator of the union in~\eqref{eq:logtile} with $e=0$ and arbitrary integral $k$. For each real $x$ the bi-infinite binary string $a_j=f(x+j)$ satisfies $\sum_{e\in E}a_{j-e}=1$. With $w=\max E$, the last $w$ bits force the next one and the following $w$ bits force the preceding one, since $0,w\in E$. Thus each such string is periodic and its period divides the lcm $L_E$ of the cycle lengths in this finite transition graph. The common period $L_E$ works for every $x$, so $f$ has period $L_E$. Since zero is a genuine transition from a forbidden to a free digit, $L_E$ is one too. The ratios of exponentiated consecutive endpoints in $[0,L_E]$ are integers, giving the required ordered factorization of $q^{L_E}$. This rule produces the same set $\mathcal D$, as is seen by expanding both rules through a common multiple of $L$ and $L_E$. This proves Theorem~\ref{thm:structure}.
+
+There is a second explicit common period, by Johnson~\cite[Lemma~3]{J2}.
+Take the least common multiple of all $m$ such that $\Phi_m$ divides
+$\sum_{e\in E}t^e$. Indeed expand each periodic binary string above in
+characters. If $\zeta^j$ occurs with nonzero coefficient and $\zeta\ne1$,
+the recurrence gives $\sum_e\zeta^{-e}=0$. Thus the order of $\zeta$
+divides this second period. The same endpoint argument works with it.
+The two common periods need not be equal. In Johnson's example
+$E=\{0,2,3,4,6\}$ the polynomial is $\Phi_5\Phi_6$, so this prescription
+gives $30$. A binary tiling word has mean $1/5$ and by Fourier expansion
+is a sum of two real functions of periods $5$ and $6$. Every pair of
+phases occurs. If both functions varied there would be at least three
+distinct sums, which is impossible. Thus each tiling word has least period
+$5$ by its mean. These words exist since $E$ is complete modulo $5$.
+
+In particular, in the affirmative case of Theorem~\ref{thm:inverse}, the description can be recovered effectively. Enumerate the finite list of admissible rules, and try increasing $d$ and all $C$ below $d$ containing zero. Compare the resulting rational products with the normalized input data. Existence and uniqueness guarantee termination and recovery of the set. We require the full prescribed sequence in this assertion, including its initial terms.
+
+\subsection{Initial exceptions}
+
+\begin{corollary}\label{cor:spike}
+If the representation count of an infinite set for $h\ge2$ positive weights is eventually periodic, then some positive period $M$ satisfies
+\[
+                 r_{A,b}(n+M)\ge r_{A,b}(n)\qquad(n\ge0).
+\]
+Consequently no value exceeds the eventual value in its own residue class. In particular, an eventual constant is a global maximum.
+\end{corollary}
+\begin{proof}
+In the normalized setting take $M=d r^t$ with $t$ as in~\eqref{eq:omitted}. The polynomial $(1-z^{r^t})/K(z)$ is a product of the geometric sums for the intervals through $r^t$ that were retained. It has nonnegative coefficients. Thus multiplication of the weighted generating function by $1-z^M$ gives a nonnegative polynomial. A shift of the input multiplies that polynomial by a monomial. Restoring the common divisor $g$ substitutes $z^g$ and changes the period to $gM$. Iterating gives the bound by the eventual value, also for a smaller eventual period by passing to a common multiple. For a single weight a shift through a multiple of the period need not have this property if there are isolated ones on an eventually zero residue. The assumption $h\ge2$ is essential.
+\end{proof}
+
+\subsection{A composite base}
+
+Consider $A+30A$, with $r=900$ and the ordered factors
+\[
+                      2,\ 3,\ 5,\ 2,\ 3,\ 5 .
+\]
+In an exponentiated period $[1,900)$ the active intervals are $[1,2)$, $[6,30)$ and $[60,180)$. Multiplication by $30$, wrapping by $900$, gives precisely their complement. Thus the rule is admissible. The only omitted interval in~\eqref{eq:omitted} has endpoints $2,6$. Taking $d=3$ and $C=\{0,1,2\}$ gives
+\[
+       F(z)F(z^{30})=\frac{1}{1-z}\frac{1+z^{30}+z^{60}}{1+z^6+z^{12}}
+               =\frac{1-z^6+z^{18}-z^{24}+z^{30}-z^{42}+z^{48}}{1-z}.
+\]
+Here $A$ is obtained by taking all base-$900$ digits in
+$\{a+6b+60c:0\le a<2,\ 0\le b<5,\ 0\le c<3\}$, multiplying the resulting integers by three and adding a free residue modulo three. Every integer from $48$ onward has exactly one representation. There are three initial intervals of missing values, and no repeated values.
+
+\named{Contributions and verification}
+Sepehr Karimi directed this research.
+OpenAI Codex (GPT-6.3 Astra) developed the mathematical argument, wrote the Lean files,
+drafted the manuscript and conducted the internal AI reviews and literature searches.
+Local Lean checks cover the sufficient direction of Theorem~\ref{thm:main},
+one example and Proposition~\ref{prop:planegrowth} in full, including the
+construction of the rows, the uniform truncation and coefficient recovery.
+The formal proof uses spacing above two, projection depth of order
+$\sqrt T$ at fixed truncation, a bounded exponential in place of stopping
+and L\'evy's continuity theorem for the limit. Applying the proposition to
+the product, completing the necessity proof and establishing the later
+classifications still require paper arguments.
+These checks do not establish priority or substitute for independent review.

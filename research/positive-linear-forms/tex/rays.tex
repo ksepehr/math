@@ -1,0 +1,90 @@
+\section{One-dimensional series in the exponent lattice}\label{sec:rays}
+
+Work in the Laurent polynomial ring over $\overline{\Q}$, on the torus of tuples with all coordinates nonzero. Each factor in~\eqref{eq:factors} splits into binomials
+\[
+                     H_i=X^{u_i}-\eta_i,\qquad \eta_i\ne1
+\]
+with $\eta_i$ a root of unity and $u_i$ primitive and nonnegative. Each $H_i$ is prime. Indeed one can use $X^{u_i}$ as the first coordinate in an invertible integral monomial change of coordinates. The quotient by $H_i$ is then a Laurent polynomial ring in one fewer variable. No such $H_i$ divides $N$, since otherwise its conjugates would also divide $N$.
+
+Let $J$ be any product of whole cyclotomic factors of $M$, taken with at most their original multiplicities. Write
+\[
+   V=M/J,\qquad f_J=N/J=VC=\sum_{a\in\nn^S} f_{J,a}X^a,
+              \qquad n(a)=\prod_{p\in S}p^{a_p}.
+\]
+The bound~\eqref{eq:fixedray} holds uniformly in the angle. Indeed, for $|z|<1$ take $w^{b_1}=z$ in~\eqref{eq:reduced}. The modulus of the right side is at least $(1-|w|)^{\deg P_0}/2$, since every zero of $P_0$ has modulus one. Use the uniform upper bound on the other factors and $1-|w|\ge (1-|z|)/b_1$. Thus the logarithmic series
+\[
+      \sum_a f_{J,a}\log(1-z^{n(a)})
+         =\sum_\beta [X^\beta]V\,\log G(z^{n(\beta)})
+\]
+has real part bounded in absolute value by $O_J(\log(2/(1-|z|)))$. The series converge in the disk by the bound on $c_n$ in Section~\ref{sec:zeros}.
+
+On $|z|=\exp(-\exp(-T))$ Parseval bounds the sum of squares of the Taylor coefficients through index $\exp T$ by $O_J(T^2)$ for $T\ge1$. Each radial weight there is at least $\exp(-1)$. Equation~\eqref{eq:mobiusplane} therefore gives
+\[
+             \sum_{|a|_1\le T}|f_{J,a}|^2=O_J(T^2),
+\]
+since $|a|_1=\sum_p a_p$ is comparable to $\log n(a)$. No boundedness of individual coefficients is needed here.
+
+If the corresponding sum of absolute values is $o(T^2)$, then
+\[
+                 f_J((\xi_p\exp(-t y_p))_{p\in S})=o_y(t^{-2})
+                    \qquad(t\downarrow0)
+\]
+whenever $|\xi_p|=1$ and $y_p>0$ for each $p$. This radial estimate follows by partial summation with weight $\exp(-t(\min_p y_p)|a|_1)$.
+
+No $H_i$ can repeat. Otherwise take $J=\Phi_m(X^{u_i})^2$ for the corresponding cyclotomic factor. The series $f_J$ is supported on finitely many translates of a line, with $O_J(T)$ indices in $|a|_1\le T$. Cauchy--Schwarz and the square sum bound give an absolute sum $O_J(T^{3/2})$. At every unit-modulus tuple $\xi$ with $H_i(\xi)=0$, $J$ vanishes to order two along the displayed path, since $u_i\cdot y>0$. Thus $N(\xi)=0$. This forces $H_i\mid N$ by using $X^{u_i}$ as one coordinate and letting the others vary on their unit circles, a contradiction.
+
+\begin{lemma}\label{lem:partial}
+There exist Laurent polynomials $R_0,R_i$ over $\overline{\Q}$ such that
+\begin{equation}\label{eq:partial}
+                  C=R_0+\sum_i\frac{R_i}{H_i}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Group the binomials of $M$ by their primitive direction. For each product $J$ of entire groups we prove the corresponding decomposition of $f_J$ by induction on the number of groups. The empty product is immediate.
+
+Take one group with product $U$. The induction hypothesis gives a decomposition of $N/(J/U)$ with at most one binomial in each denominator. Ordinary partial fractions give $1/U$ as a sum of constants divided by the distinct binomials of its direction. Multiplying the two expressions shows that $f_J$ has bounded coefficients. Indeed, expand each reciprocal binomial geometrically, as a Laurent series bounded below in every coordinate. A numerator monomial times two such series with independent directions contributes at most one term to any given exponent, of bounded magnitude. The case of one series is immediate.
+
+Consider any two nonparallel binomials in $J$ and let $\Pi$ be the rational span of their directions. A basis of $\Pi\cap\Z^S$ extends to a basis of $\Z^S$ by saturation. In the corresponding monomial coordinates $Y_1,Y_2,Z$, their intersection splits into components
+\[
+                W=\{Y_1=\omega_1,\ Y_2=\omega_2\}
+\]
+where $\omega_1,\omega_2$ are roots of unity. This follows by eliminating each variable with the determinant of the two exponent rows. The remaining coordinates $Z$ are free.
+
+Suppose $k$ binomials of $J$ vanish identically on $W$. We show that
+\begin{equation}\label{eq:ideal}
+           N\in I(W)^{k-1},\qquad I(W)=(Y_1-\omega_1,Y_2-\omega_2).
+\end{equation}
+Let $J_\Pi$ be the product of the groups in $J$ with directions in $\Pi$. This retains whole cyclotomic factors, so $f_{J_\Pi}=(M/J_\Pi)C$ has real coefficients and the logarithmic bound above. Multiplying $f_J$ by the polynomial $J/J_\Pi$ preserves boundedness of the coefficients. Expanding the reciprocal binomials of $N/J_\Pi$ at zero places the support in $\supp N+(\Pi\cap\Z^S)$. Give $n(a)$ the coefficient $f_{J_\Pi,a}$ and put zero elsewhere. For $|a|_1\le T$ we have $n(a)\le\exp(T\max_{p\in S}\log p)$. Proposition~\ref{prop:planegrowth} therefore gives
+\[
+              \sum_{|a|_1\le T}|f_{J_\Pi,a}|^2=o(T^2).
+\]
+Projection onto two suitable coordinates is injective on each translate of $\Pi$, so only $O(T^2)$ indices contribute. Cauchy--Schwarz gives absolute sum $o(T^2)$ and hence the radial estimate for $f_{J_\Pi}$.
+
+Exactly the $k$ indicated binomials of $J_\Pi$ vanish at each point of $W$. Indeed their monomials are constant there, and any direction outside $\Pi$ uses some free coordinate. Any extra factors vanishing at special points of $W$ have already been removed from $J_\Pi$. At each unit-modulus point of $W$ these $k$ factors have simple zeros along every displayed radial approach. Hence $N$ vanishes there to order at least $k-1$. Otherwise we could choose a positive vector $y$ avoiding the zero set of the first nonzero homogeneous term in logarithmic coordinates, contradicting the radial estimate. Clear negative powers of $Y_1,Y_2$ by a monomial unit and expand in the differences $Y_j-\omega_j$. Each coefficient of total degree below $k-1$ vanishes for all unit-modulus $Z$, hence identically by Fourier uniqueness. This proves~\eqref{eq:ideal}.
+
+Fix a factor $H_i$ of $J$ and work modulo $H_i$. Every nonparallel factor $H_j$ of $J$ restricts to a unit times a product of distinct prime factors in the quotient. In one monomial coordinate this is just separability of $t^m-c$ for $m\ge1$, $c\ne0$, even if the projected exponent was not primitive. Each factor cuts out one component $W$ as above. If $k$ binomials of $J$ contain $W$, then $J/H_i$ has multiplicity $k-1$ there in the quotient. The image of $I(W)$ is the corresponding principal prime ideal. Thus~\eqref{eq:ideal} gives divisibility of the image of $N$ by this prime to at least the same multiplicity. Parallel factors give only units.
+
+Unique factorization now gives $N=R_i J/H_i$ modulo $H_i$ for a lift $R_i$ of the quotient. With $i$ ranging over the factors of $J$, $N-\sum_i R_i J/H_i$ is divisible by every $H_i$, hence by their product. Dividing by $J$ completes the induction. Taking $J=M$ proves~\eqref{eq:partial}.
+\end{proof}
+
+\begin{corollary}\label{cor:rays}
+The series $C$ is a polynomial plus a finite sum of series of the form
+\begin{equation}\label{eq:ray}
+             X^w\sum_{j\ge0}a_j(X^u)^j,
+\end{equation}
+where $w\in\nn^S$, $u$ is one of the directions in~\eqref{eq:factors} and $(a_j)$ is periodic, integral and has mean zero. Each univariate series $\sum a_j t^j$ has poles only among the $\eta_i$ for its direction.
+\end{corollary}
+\begin{proof}
+Expand the fractions geometrically as Laurent series bounded below in each coordinate. Each monomial of a numerator gives a progression whose coefficients are a constant times $\eta_i^{-j}$, periodic of mean zero. Combine progressions on the same line. Their starts differ by integer multiples of the primitive direction. Distinct lines meet at most once. After removing finitely many initial terms from each line, the progressions are therefore disjoint and the surviving coefficients are integers by~\eqref{eq:euler}. A line with a fixed negative coordinate has zero tail. Start all remaining tails in the nonnegative orthant. Discarding finite prefixes and combining terms produces no additional poles. The finite remainder is a polynomial by the support of $C$.
+\end{proof}
+
+We always specialize a periodic series to $t=1$ by evaluating its rational function there. The period sum vanishes, so this is a regular value. It can be fractional. After setting any collection of the $X_p$ to one, each term in~\eqref{eq:ray} either reduces to a monomial times such a value or still has integral coefficients. These specializations are regular at the origin in the remaining variables.
+
+\begin{lemma}\label{lem:sameprime}
+For any fixed prime $\ell$, all factors of $M$ of the form $\Phi_{\ell^a}(X^u)$ have parallel directions.
+\end{lemma}
+\begin{proof}
+If two directions were independent we could simultaneously set the corresponding monomials to primitive roots of their respective $\ell$-power orders, using only $\ell$-power roots of unity as coordinates. In arguments modulo one the equations are linear over the divisible group $\Z[1/\ell]/\Z$. Choose an invertible two-column minor, set the other arguments to zero and use the adjugate, since multiplication by the nonzero determinant is surjective on that group.
+
+At this point $N$ cannot vanish. Reduction modulo a prime ideal above $\ell$ in the field of the coordinates sends every coordinate to one, and $N(\one)=\pm1$. But clearing denominators in~\eqref{eq:partial} makes $N$ vanish at every common zero of two distinct binomials, a contradiction.
+\end{proof}

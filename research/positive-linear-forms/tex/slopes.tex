@@ -1,0 +1,75 @@
+\section{Only one direction can contribute to the arity}\label{sec:base}
+
+Let $p,r$ be distinct primes that occur in the coefficients. Retain these coordinates as $X,Y$ and set all others to one, giving $C_{pr}(X,Y)$ and likewise for the other polynomials. In this section write $s(a,b)=s(a\mathbf e_p+b\mathbf e_r)$.
+
+\begin{lemma}\label{lem:plane}
+For $a,b\ge0$,
+\begin{equation}\label{eq:plane}
+ s(a,b)=-\sum_{i<a}[X^i]C_p
+         -\sum_{j<b}[Y^j]C_r
+         +\sum_{i<a,\,j<b}[X^iY^j]C_{pr}.
+\end{equation}
+All three sums use only nonnegative subscripts.
+\end{lemma}
+\begin{proof}
+The candidate agrees on the axes by~\eqref{eq:axisprefix}. Shifting an upper limit $a$ to $(a-u)_+$ in a prefix is equivalent to multiplying its series by $X^u$ before taking the prefix. This also holds with both variables and with an empty prefix. Summing the right side over the shifts in~\eqref{eq:deficit} thus replaces each $C$ by the corresponding $D$, since $BC=D$. Inclusion-exclusion gives
+\[
+                -\sum_{n:\ p^a r^b\nmid n}d_n
+                =1+\sum_{n:\ p^a r^b\mid n}d_n ,
+\]
+as required.
+
+For uniqueness, the difference of two such solutions vanishes on the axes. Extend it by zero to negative indices. Then the truncated shifts become ordinary shifts, so its series times $B_{pr}$ is zero. The power series ring is a domain and $B_{pr}\ne0$. This argument permits $B_{pr}(0,0)=0$.
+\end{proof}
+
+\begin{proposition}\label{prop:parallel}
+All prime-power factors of $M$ have the same primitive direction.
+\end{proposition}
+\begin{proof}
+For the two primes under consideration each such direction $u$ has a finite positive slope $u_r/u_p$. Suppose two of the slopes differ. Choose a closed interval $I$ of positive length strictly between them, avoiding the finitely many slopes with $u_p,u_r>0$ in~\eqref{eq:factors}. Consider large $a,b$ with $b/a\in I$.
+
+Apply~\eqref{eq:plane} to one ray~\eqref{eq:ray} with $u_p,u_r>0$. The two one-variable prefixes have lengths
+\[
+             l_p=\max(0,\lceil(a-w_p)/u_p\rceil),\qquad
+             l_r=\max(0,\lceil(b-w_r)/u_r\rceil).
+\]
+Their intersection contributes the shorter prefix with a plus sign. The net contribution is therefore the negative sum of the first $\max(l_p,l_r)$ terms of the periodic sequence on the ray. For slope above $I$ this is a function of $a$ alone, and for slope below $I$ a function of $b$ alone. Indeed the difference of the two unrounded lengths has a fixed sign and magnitude growing at least linearly in $a$, uniformly throughout the region. Both functions are integer-valued and eventually periodic in their argument, by the zero period sum.
+
+The remaining rays contribute constants there. For example, if $u_r=0$ and $u_p>0$, once $b>w_r$ the rectangular prefix cancels the $p$-prefix, leaving the negative of the rational value of the periodic series at one. When both projections vanish, the entire contribution is constant for large $a,b$. Polynomial terms also contribute just a constant. Consequently throughout the distant part of this region
+\begin{equation}\label{eq:sector}
+                         s(a,b)=c+f(a)+g(b)
+\end{equation}
+with $f,g$ periodic and integer-valued.
+
+We show that $f$ is nonconstant. Choose a prime-power factor $\Phi_{\ell^k}(X^u)$ above $I$ and take $\zeta$ of order $\ell^{k+v_\ell(u_p)}$. Then $\zeta^{u_p}$ has order $\ell^k$, so $M_p(\zeta)=0$. But $N_p(\zeta)\ne0$ by reduction above $\ell$ and~\eqref{eq:values}. Thus $C_p$ has a genuine pole at $\zeta$.
+
+Any ray contributing to that pole must have a positive $p$-coordinate in its direction $v$, with $\zeta^{v_p}$ one of its original pole phases. This is a nontrivial root of $\ell$-power order. By Lemma~\ref{lem:sameprime} every such ray is parallel to $u$, so all lie above $I$. Their combined $p$-specialization, together with the other rays above $I$, must still have that pole. If $f$ were constant, the coefficients of this combined specialization would vanish on a tail by taking differences of prefixes. That would make it a polynomial. The same argument with the other prime and a slope below $I$ shows $g$ nonconstant.
+
+All pairs of residues modulo the two periods occur arbitrarily far out with $b/a\in I$. Choose $a$ in its prescribed class and use the interval for $b$ of length $a|I|$. Therefore~\eqref{eq:sector} has oscillation at least two, by independent maximization and minimization of two nonconstant integer-valued functions. But $0\le s(a,b)\le1$ for all sufficiently large $a,b$. To see the upper bound, use~\eqref{eq:deficit} with $(a,b)$ increased by the projection of any fixed $e_i$. Its right side is one, one term is $s(a,b)$, and all terms are nonnegative. This is the contradiction.
+
+Applying the conclusion to every pair, all prime-power factors have proportional directions, hence the same primitive direction. For a single coefficient prime this is automatic.
+\end{proof}
+
+\subsection{From a direction to a base}
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{thm:main}]
+Let $u$ be the common primitive direction. In the integral group ring of $\Z^S/\Z u$ every monomial $X^{ju}$ maps to one. The product of the prime-power factors of $M$ maps to $h$ by~\eqref{eq:values}. Since this product divides $B$ integrally, the total coefficient of $B$ on each coset of $\Z u$ is divisible by $h$. See also the group-ring projection in~\cite{J1}. All coefficients are nonnegative and their sum is $h$, so the support of $B$ lies in a single coset.
+
+Along this line the least vector in the direction $u$ is the coordinatewise minimum. This minimum is zero by $\gcd_i b_i=1$. Thus
+\[
+         b_i=q^{a_i},\qquad q=\prod_{p\in S}p^{u_p}\ge2,\qquad
+          a_i\in\nn,\quad\min_i a_i=0.
+\]
+The exponents are distinct by Lemma~\ref{lem:distinct}. For any coefficient prime $p$ set $w_t=s_{tu_p}$ on the axis of Section~\ref{sec:axes}. By~\eqref{eq:axis} and Lemma~\ref{lem:binary}, on a sufficiently late tail
+\[
+                  w_t\in\{0,1\},\qquad \sum_i w_{t-a_i}=1 .
+\]
+A pointwise limit on $\Z$ of a subsequence of translates $t\mapsto w_{t+j}$, $j\to\infty$, exists by diagonal extraction over finite windows. The limit obeys this equation everywhere. Its ones form a tiling complement for $E=\{a_i\}$. This proves necessity and completes the proof.
+\end{proof}
+
+\begin{corollary}\label{cor:periodic}
+An eventually periodic count is possible exactly when the weights divided by their gcd satisfy Theorem~\ref{thm:main}.
+\end{corollary}
+\begin{proof}
+Necessity was proved in this generality. For the converse, start with the eventually constant construction for the normalized list and restore the common divisor $g$. The count is eventually constant on multiples of $g$ and zero elsewhere.
+\end{proof}

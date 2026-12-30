@@ -1,0 +1,84 @@
+\section{From the product equation to prime valuations}\label{sec:zeros}
+We now suppose that the counts are eventually periodic and that $\gcd_i b_i=1$. These conditions hold for an eventually constant count. For a general periodic tail one can first divide out the common factor of the weights and read the old counts at multiples of that factor. Translating $A$ shifts all outputs by a fixed integer, so normalize by $\min A=0$. With $F(z)=\sum_{a\in A}z^a$ we have
+\begin{equation}\label{eq:product}
+ R(z):=\prod_{i=1}^h F(z^{b_i})=\frac{P(z)}{1-z^m},
+ \qquad P\in\Z[z],\qquad P(0)=1,\quad P(1)>0,
+\end{equation}
+where $m$ is a period. Indeed $P(1)$ is the sum over a period of the eventual counts. Both the set and the represented outputs are unbounded. When the counts are eventually constant $K$, take $m=1$ and $P(1)=K$.
+
+\begin{lemma}\label{lem:distinct}
+No two distinct subsets of positions have the same sum of weights. In particular the $b_i$ are distinct.
+\end{lemma}
+\begin{proof}
+After cancelling common indices, two such subsets would be nonempty and disjoint, with common sum $d$. At $z=re^{\ii t}$ conjugate the factors of the second subset in the product on the left of~\eqref{eq:product} and take the mean over $t$. The constant term is a sum of nonnegative quantities. Setting the entries in both subsets to the same $a\in A$ and all others to zero gives a lower bound $F(r^{2d})$. On the other hand the mean is bounded by the mean of $|R|$, which is $O(1+\log(1/(1-r)))$ by~\eqref{eq:product}. Here one may change $t$ to $mt$ modulo $2\pi$ and use $|1-r^m e^{\ii t}|\gg 1-r+|t|$ for $|t|\le\pi$, $r$ near one. But $F(s)^h\ge R(s)\gg (1-s)^{-1}$ for $s$ near one by positivity. Taking $s=r^{2d}$ gives a contradiction.
+\end{proof}
+
+\subsection{Removing noncyclotomic factors}
+
+\begin{lemma}\label{lem:remove}
+There is a polynomial $Q\in\Z[z]$ with $Q(0)=1$ and no root of unity among its zeros such that $G=F/Q$ extends analytically without zeros to $|z|<1$ and
+\begin{equation}\label{eq:reduced}
+ \prod_i G(z^{b_i})=\frac{P_0(z)}{1-z^m}
+             =\prod_{n\ge1}(1-z^n)^{d_n}.
+\end{equation}
+Here $P=P_0\prod_i Q(z^{b_i})$, $P_0$ is a product of cyclotomic polynomials with $P_0(1)\ne0$, and the integers $d_n$ have finite support and sum $-1$.
+\end{lemma}
+\begin{proof}
+Every zero of $F$ in the disk is a positive integral power of a zero of $P$. Indeed, lift the argument through $z\mapsto z^{b_1}$ in~\eqref{eq:product}. There are finitely many such zeros, all algebraic.
+
+Partition nonzero algebraic numbers that are not roots of unity into classes by
+\[
+             x\sim y\quad\Longleftrightarrow\quad
+             x^a=y^b\quad\text{for some integers } a,b>0 .
+\]
+All positive powers and all roots of a point stay in its class. On a class let a finite divisor be an integer-valued function $V$ with finite support. Put
+\[
+                       (\mathcal L V)(x)=\sum_i V(x^{b_i}).
+\]
+On any class inside the disk this map is injective. Otherwise take $y$ of least modulus in the support of a nonzero element of its kernel, and take any $b_{\min}$-th root $x$ of $y$. All indices above the minimum have $|x^{b_i}|<|y|$, so the sum cannot vanish. This also proves injectivity on every Galois conjugate of the class, by transport.
+
+On an inside class the zero orders of $F$ give a nonnegative finite divisor $V$ whose image is the divisor of $P$ there. The order is unchanged on lifting through a power map at a nonzero point. Every irreducible noncyclotomic factor of $P$ has a zero inside the disk. In fact the reciprocal of any root is an algebraic integer since $P(0)=1$. If all its conjugates had modulus at most one, it would be a root of unity by Kronecker's theorem. One sees this by forming the monic integral polynomials with roots the successive powers of the conjugates. Their coefficients stay bounded, forcing repetition among the powers.
+
+It follows that each class meeting a noncyclotomic zero of $P$ is conjugate to an inside class. Transport the inside divisor to it. All transports agree because their images are the same and $\mathcal L$ is injective there. This uses Galois invariance of the polynomial divisor alone. It makes no assumption about analytic values of $F$ outside the disk.
+
+Taking the union gives a finite Galois-invariant nonnegative divisor $V$. For each $y$ in its support, $1/y$ is an algebraic integer, since $y$ is a power of a zero of $P$. Hence
+\[
+                 Q(z)=\prod_y(1-z/y)^{V(y)}
+\]
+has rational algebraic integer coefficients. Its substituted product has exactly the noncyclotomic zeros of $P$, with the correct orders. This proves the asserted factorization, including the normalization at zero. The analytic assertion follows from the original inside divisor. Finally write each cyclotomic factor of $P_0$ using the finite M\"obius product in $1-z^n$. The order at one of the quotient in~\eqref{eq:reduced} is $-1$.
+\end{proof}
+
+\subsection{The Euler exponents}
+Since $G\in 1+z\Z[[z]]$, successively matching the first unmatched coefficient gives a unique sequence of integers $c_n$ with
+\begin{equation}\label{eq:euler}
+       G(z)=\prod_{n\ge1}(1-z^n)^{c_n},
+       \qquad d_n=\sum_{i:b_i\mid n}c_{n/b_i}.
+\end{equation}
+The second identity follows by uniqueness applied to~\eqref{eq:reduced}.
+
+Let $S$ consist of all primes dividing a coefficient $b_i$ or an index in the support of $d$. Write $\mathcal N$ for the positive integers with prime factors only in $S$, including 1. The support of $c$ is contained in $\mathcal N$. For if $n$ were the least exception, use the equation at $b_{\min} n$. All smaller subscripts there still have a prime factor outside $S$, so the minimum-weight term cannot cancel.
+
+We will use two bounds. First, for any root of unity $\omega$,
+\begin{equation}\label{eq:fixedray}
+ \big|\log|G(\omega e^{-t})|\big|\ll_\omega 1+|\log t|
+                    \qquad(0<t\le1).
+\end{equation}
+The upper bound for the logarithm holds even uniformly in the angle since $|F(z)|\le(1-|z|)^{-1}$ and close enough to the boundary $1/|Q(z)|\ll(1-|z|)^{-\deg Q}$. This allows nontorsion zeros of $Q$ on the unit circle. For the lower bound take a fixed $b_1$-th root of $\omega$ and radius $e^{-t/b_1}$ in~\eqref{eq:reduced}. Its rational right side has modulus bounded below by a positive constant times a fixed power of $t$. Bound all other factors from above. On compact subdisks $G$ is zero-free.
+
+Second, $c_n=O(\log(2n))$. Take the analytic logarithm of $G$ vanishing at zero. Its real part has mean zero on each centered circle, so its absolute mean is at most twice the uniform upper bound just used. Taking its $n$-th Fourier coefficient at radius $n/(n+1)$ gives $a_n=[z^n]\log G=O(\log(2n))$. Now
+\[
+        na_n=-\sum_{d\mid n}d c_d,\qquad
+        |c_n|\le\sum_{d\mid n}\frac{|a_{n/d}|}{d}.
+\]
+On $\mathcal N$ the sum of reciprocal divisors is at most $\prod_{p\in S}(1-1/p)^{-1}$. This proves the bound. In particular $\sum_n|c_n| n^{-s}<\infty$ for every real $s>0$, since $\sum_{n\in\mathcal N} n^{-s/2}$ is a finite product of geometric series.
+
+For $n\in\mathcal N$ write $\vp(n)=(v_p(n))_{p\in S}$ and $X^{\vp(n)}=\prod_{p\in S} X_p^{v_p(n)}$. Define
+\begin{equation}\label{eq:bcd}
+ B=\sum_i X^{\vp(b_i)},\qquad D=\sum_n d_n X^{\vp(n)},\qquad
+ C=\sum_n c_n X^{\vp(n)}.
+\end{equation}
+Only nonzero coefficients are included. The estimate just proved gives absolute convergence of $C$ in the open unit polydisk. Equation~\eqref{eq:euler} now reads
+\begin{equation}\label{eq:BC}
+             BC=D,\qquad B(\one)=h,\qquad D(\one)=-1.
+\end{equation}
+Here $\one$ denotes the tuple of ones. There is at least one coefficient prime by Lemma~\ref{lem:distinct}.

@@ -1,0 +1,83 @@
+\begin{center}
+{\small\sffamily\bfseries\color{ocean} RESEARCH PREPRINT\quad / \quad v1\quad / \quad 30 DECEMBER 2026}\\[13pt]
+{\LARGE\bfseries Eventually constant representation counts\\[4pt] for positive linear forms}\\[13pt]
+{\normalsize Research directed by \textbf{Sepehr Karimi}\quad\href{https://github.com/ksepehr}{\texttt{@ksepehr}}}\\[4pt]
+{\small Mathematics, partial Lean formalization and manuscript by OpenAI Codex (GPT-6.3 Astra)}
+\end{center}
+\begin{abstract}
+Fix at least two positive integer weights. Can one choose a single infinite set of nonnegative integers so that every sufficiently large integer has the same number of ordered weighted representations? We propose a complete answer for positive weights. They must be distinct powers of one integer, starting with 1, and their exponents must tile the integers by translation. We determine all possible constants and describe every set giving eventually periodic counts. Each is built from a finite prefix and a repeating mixed-radix digit rule. For fixed weights, a finite, computable list of rules suffices. The proof uses a normal limit theorem and orders at roots of unity to force the common base, and a factorization of uniform measure to recover the digits.
+\end{abstract}
+
+\section{Classification}\label{sec:class}
+Let $h\ge2$, let $b_1,\ldots,b_h$ be positive integers, and write $\nn=\{0,1,\ldots\}$. For one infinite $A\subseteq\nn$ put
+\[
+ r_{A,b}(n)=\#\{(a_1,\ldots,a_h)\in A^h:
+                b_1a_1+\cdots+b_ha_h=n\}.
+\]
+Entries may coincide. Every position is labelled. A finite set $E\subset\Z$ \emph{tiles} $\Z$ if there is a set $T\subseteq\Z$ such that every integer has exactly one expression $e+t$ with $e\in E$, $t\in T$. We write $E\oplus T=\Z$.
+
+\begin{theorem}\label{thm:main}
+There exists such an $A$ with $r_{A,b}$ eventually constant if and only if there are an integer $q\ge2$ and a set $E\subset\nn$ of size $h$ such that
+\begin{enumerate}
+\item $\min E=0$ and the coefficient list consists of the $q^e$, $e\in E$, each once,
+\item $E$ tiles $\Z$.
+\end{enumerate}
+\end{theorem}
+
+The constant is necessarily positive, since the diagonal tuples have unbounded sums. One can demand that every element of $A$ be positive by translating the set. For a single coefficient the answer is simply $b_1=1$.
+
+\medskip
+\noindent{\footnotesize\sffamily\color{ocean}\textbf{Scope and status}\quad
+This is a proposed proof for independent review. It treats positive coefficients throughout. The signed case in the original wording of S\'ark\"ozy and S\'os is a separate question. No external acceptance is claimed.}
+
+\bigskip
+\noindent{\footnotesize\sffamily\color{ocean}
+\hyperref[thm:main]{\textbf{Theorem \ref*{thm:main}}\quad Weights}\qquad
+\hyperref[thm:constants]{\textbf{Theorem \ref*{thm:constants}}\quad Constants}\qquad
+\hyperref[thm:inverse]{\textbf{Theorem \ref*{thm:inverse}}\quad Inverse test}\qquad
+\hyperref[thm:structure]{\textbf{Theorem \ref*{thm:structure}}\quad All sets}
+}
+\clearpage
+
+\subsection{What the criterion says}
+
+Take the example $E=\{0,1,5\}$ and $q=2$ from Johnson~\cite[p.~2]{J1}, with weights $1,2,32$. There is a set giving exactly four representations of every sufficiently large integer. No such set gives exactly one, even if arbitrarily many initial exceptions are allowed. The difference comes from a boundary in the space of digit positions. The three exponents represent different residues modulo 3, so they tile $\Z$ by translates through multiples of 3. Restrict those translates to nonnegative positions, and position 2 is missed. Inserting a new translate repairs the gap at the cost of two overlaps. The two extra binary digits give the factor four.
+
+Section~\ref{sec:constants} gives a finite rule for all attainable constants, including a smallest one dividing all the rest. Section~\ref{sec:inverse} shows that a specified eventually periodic sequence, including its initial segment, can be tested for realization. In the affirmative case one obtains an automaton that reads an integer in base $q$ and tests membership in $A$. Section~\ref{sec:structure} shows that every such $A$ has a much more specific digit structure.
+
+\subsection{The question and related results}
+
+S\'ark\"ozy and S\'os~\cite[\S7, Problem 7.1]{SS} introduce integer coefficients. We study the positive version discussed by Li and Ma~\cite[\S7]{LiMa}, Ru\'e and Spiegel~\cite[p.~1]{RS} and T\'afula~\cite[\S1]{Ta}. In particular all the products of generating functions below count finite sets of solutions coefficient by coefficient.
+
+Repeated weights are already excluded, even for eventually periodic counts, by Horv\'ath~\cite[p.~322]{Hor} or Dai and Pan~\cite[Thm.~1.2]{DP}. Indeed, translate $A$ into the positive integers. For $T(x)=\sum_{n\le x}r_{A,b}(n)$, periodicity gives $T(x)=cx+O(1)$ with $c>0$. Since
+$T(x)\le |A\cap[1,x]|^h\le T(x\sum_i b_i)$,
+each dilate $b_iA$ has counting function of order $x^{1/h}$. Put the two identical dilates first in either theorem to contradict the bounded error. Our proof also handles repetitions directly.
+
+The binary obstruction for two weights greater than one is due to Cilleruelo and Ru\'e~\cite{CR}. Li and Ma~\cite{LiMa} use a prime power separating the smallest distinct weight from the others. Ru\'e and Spiegel~\cite[Thm.~1.1]{RS} give a different obstruction covering, in particular, pairwise coprime weights greater than one. We use both the idea of removing noncyclotomic factors from the product equation, as in~\cite[\S\S4--5]{LiMa}, and the study of orders at roots of unity as in~\cite{RS}. We obtain the order relations by taking averages and deduce the integrality we need separately.
+
+Li and Ma~\cite[\S7]{LiMa} and Ru\'e and Spiegel~\cite[Conj.~5.1]{RS} conjectured that only consecutive powers work. The classification of unique representation of \emph{every} nonnegative integer by Kiss and S\'andor~\cite[Thm.~1.1]{KS} already gives counterexamples. For instance, take exponents $0,1,4,5$ and allow digits at positions congruent to $0$ or $2$ modulo $8$. The sums of the two lists of residues give $0,\ldots,7$ exactly once. T\'afula~\cite{Ta} allows the count to vary between two positive bounds. For example the weights $2,3$ can give bounded positive counts on a tail, although constancy there is impossible.
+
+The same tiling condition occurs in recent work directed by Jamar Johnson with OpenAI Codex~\cite{J1,J2}. For finite sets with nearly maximal weighted images, Johnson obtains it in particular in prime arity for approximation by boundedly many progressions of common step. His argument for compact probability laws with a step density on a grid and rational ratios of nonzero heights includes prime and semiprime arities. The reduction to cyclotomic factors and the final projection of the exponent lattice in Sections~\ref{sec:den} and~\ref{sec:base} have close counterparts in this work. Here the input is fixed and infinite. For a tail count $K>1$ let $A_N=A\cap[0,N]$. Every representation of an integer up to $N$ is already in $A_N^h$. The image therefore loses at least $(K-1)(N-O(1))$ tuples to collisions. This is a positive fraction, since bounded counts up to $N\sum_i b_i$ give $|A_N|^h=O(N)$.
+
+\subsection{Outline of the necessity proof}
+
+We prove necessity even for a primitive list with eventually periodic counts. Start with the generating function identity. Strip off its noncyclotomic zeros, then encode the exponents of the resulting Euler product by prime valuations. This gives a rational function $C$ in one variable for each relevant prime. Its denominator is built out of cyclotomic polynomials in monomials. At this point several independent monomials are possible.
+
+There are two steps to forcing a single direction.
+\begin{enumerate}
+\item Use a uniform logarithmic bound to exclude a positive density of nonzero \emph{integral} exponents on a plane. Otherwise, along a sequence of circles, the normalized real parts of the relevant logarithms would approach a nondegenerate normal law even though they are uniformly bounded. A martingale argument proves this using a single prime and a count of surviving frequencies. Applied to the factors in each plane, the estimate forces high-order vanishing at intersections. This gives a partial fraction expansion with just one binomial in each denominator. In the exponent lattice, far from the origin, the coefficients of $C$ are supported on finitely many rays and are periodic along them.
+\item Compare growth on the positive real radius with growth on radii ending at roots of unity. The resulting nonnegative quantities satisfy a recurrence with right side one outside finitely many exceptions. Restricting to one prime at a time forces values zero or one on the tail. If two essential directions were different, a two-prime restriction would contain two independently varying integer oscillations in the same region. The available range has length only one.
+\end{enumerate}
+The final projection then places all the weights on one line. The recurrence along this line gives the tiling.
+
+\medskip
+\noindent\begingroup\raggedright\textbf{Guide.}\enspace
+\hyperref[sec:digits]{Digit construction}\quad
+\hyperref[sec:zeros]{Euler product}\quad
+\hyperref[sec:den]{Denominator}\quad
+\hyperref[sec:planes]{Planes}\quad
+\hyperref[sec:rays]{Rays}\quad
+\hyperref[sec:axes]{Orders}\quad
+\hyperref[sec:base]{Common base}\quad
+\hyperref[sec:constants]{Constants}\quad
+\hyperref[sec:inverse]{Inverse test}\par\endgroup

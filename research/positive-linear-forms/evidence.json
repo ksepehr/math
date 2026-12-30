@@ -1,0 +1,131 @@
+{
+  "title": "Eventually constant representation counts for positive linear forms",
+  "version": "v1",
+  "release_date_utc": "2026-12-30",
+  "scope": "Local checks of parts of a proposed proof. No claim of human review or a fully verified manuscript.",
+  "pdf": {
+    "file": "manuscript.pdf",
+    "sha256": "2b42d60e6c9cba5cd7b5edfd8482c99cad21115cdae011e336e57cd236e754cf",
+    "pages": 36,
+    "engine": "pdfTeX 3.141592653-2.6-1.40.29 (TeX Live 2026)",
+    "two_local_builds_identical": true
+  },
+  "finite": {
+    "script": "checks/verify.py",
+    "sha256": "c1c41e28d03b55dfd26dc7710ee796f17f8075d6a076ff65d6c263ceee5cc53b",
+    "python": "3.12.16",
+    "outcome": "pass",
+    "checks": [
+      "PASS  (1,2,32) counts through 8191. First four at 136 for this example.",
+      "PASS  (1,30) counts through 50000. Holes 6–17, 24–29 and 42–47.",
+      "Finite checks only. They do not prove necessity, minimality or either tail."
+    ]
+  },
+  "lean": [
+    {
+      "directory": "lean/digits",
+      "checked_utc": "2026-12-30",
+      "toolchain": "leanprover/lean4:v4.33.1 819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+      "packages": {
+        "Cli": "6130a47896ce867c6a4a55373441e59e565bad0f",
+        "batteries": "4488d40d070b9700d4d5a6aa342f0d40c31b2a2d",
+        "Qq": "92c15be17b7caf78c2ad767ec40f89052d908d81",
+        "aesop": "3448c0bcc5ce01b2d1546e483ec3620e32df3d0e",
+        "proofwidgets": "4be2e3d5087eeb272cf5a8853b8f9dd025ef5957",
+        "importGraph": "16f02aa7642864af59f1ff0e384a015994db9118",
+        "LeanSearchClient": "5f4d51b81cbd3f6b32b156bfad9056621a040404",
+        "plausible": "b7eb3304aeae834b12dda98993a37f6a41f6f0bb",
+        "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474"
+      },
+      "source_index_sha256": "77b35dd1c83f570619798c024c449ba763fe957f2cda11c1b6ca764568b71684",
+      "script_sha256": "2f02c6639f05d725230968a9f998c97e78863f294c497fcc4464d230c2f3390d",
+      "fresh_kernel_replay": "pass",
+      "groups": [
+        {
+          "subject": "Digit construction",
+          "terminal_module": "Excess",
+          "sources": 4,
+          "theorem_declarations": 30,
+          "local_constants": 102,
+          "transitive_closure": 8915,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "checked_endpoints": [
+            "PositiveForms.rep_stable",
+            "PositiveForms.patch",
+            "PositiveForms.sufficiency",
+            "PositiveForms.Example.four",
+            "PositiveReview.from_tiling",
+            "PositiveReview.count_by_excess"
+          ]
+        }
+      ]
+    },
+    {
+      "directory": "lean/plane",
+      "checked_utc": "2026-12-29",
+      "toolchain": "leanprover/lean4:v4.33.1 819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+      "packages": {
+        "Cli": "6130a47896ce867c6a4a55373441e59e565bad0f",
+        "batteries": "4488d40d070b9700d4d5a6aa342f0d40c31b2a2d",
+        "Qq": "92c15be17b7caf78c2ad767ec40f89052d908d81",
+        "aesop": "3448c0bcc5ce01b2d1546e483ec3620e32df3d0e",
+        "proofwidgets": "4be2e3d5087eeb272cf5a8853b8f9dd025ef5957",
+        "importGraph": "16f02aa7642864af59f1ff0e384a015994db9118",
+        "LeanSearchClient": "5f4d51b81cbd3f6b32b156bfad9056621a040404",
+        "plausible": "b7eb3304aeae834b12dda98993a37f6a41f6f0bb",
+        "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474"
+      },
+      "source_index_sha256": "cec7863ffbb21a45e17124ef578d894281e5140021a12c30ee1bb0d1626bc348",
+      "script_sha256": "2f02c6639f05d725230968a9f998c97e78863f294c497fcc4464d230c2f3390d",
+      "fresh_kernel_replay": "pass",
+      "groups": [
+        {
+          "subject": "Subquadratic square mass on a valuation plane",
+          "terminal_module": "PlaneGrowth",
+          "sources": 29,
+          "theorem_declarations": 211,
+          "local_constants": 589,
+          "transitive_closure": 57313,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "checked_endpoints": [
+            "PositiveForms.Frequency.survivor_properties",
+            "PositiveForms.Frequency.pair_estimate",
+            "PositiveForms.Frequency.collision_bound",
+            "PositiveForms.Frequency.row_variance",
+            "PositiveForms.Frequency.centered_square_bound",
+            "PositiveForms.Frequency.gaussian_deterministic",
+            "PositiveForms.Frequency.Represents.centered_step",
+            "PositiveForms.Frequency.Represents.characteristic",
+            "PositiveForms.Frequency.gaussian_bound",
+            "PositiveForms.Frequency.Represents.total_eq",
+            "PositiveForms.Frequency.finite_normal",
+            "PositiveForms.Frequency.bounded_law",
+            "PositiveForms.Frequency.depth_ok",
+            "PositiveForms.Frequency.reduced_tends",
+            "PositiveForms.Frequency.scaled_normal",
+            "PositiveForms.Frequency.RowApprox",
+            "PositiveForms.Frequency.RowApprox.near_normal",
+            "PositiveForms.Frequency.RowApprox.tendsto_cf",
+            "PositiveForms.Frequency.bounded_row_energy",
+            "PositiveForms.Frequency.Truncation.profile",
+            "PositiveForms.Frequency.Truncation.FiniteRows",
+            "PositiveForms.Frequency.Truncation.plane_window_card",
+            "PositiveForms.Frequency.Truncation.plane_finite_rows",
+            "PositiveForms.Frequency.Lower.energy_bound",
+            "PositiveForms.Frequency.Lower.little_o_of_sequences",
+            "PositiveForms.Frequency.Truncation.profile_energy_of_disk",
+            "PositiveForms.Frequency.plane_growth"
+          ]
+        }
+      ]
+    }
+  ]
+}

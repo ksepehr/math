@@ -1,0 +1,220 @@
+\section{A normal limit on a plane}\label{sec:planes}
+
+Use $S$, $\mathcal N$ and $\vp(n)$ from Section~\ref{sec:zeros}.
+On a plane in the exponent lattice, a uniform logarithmic bound forces
+the sum of squared exponents to grow more slowly than the area of a disk. For related normal limits on multiplicatively generated
+frequencies see Aistleitner, Berkes and Tichy~\cite[Thm.~1]{ABT}. Here the
+coefficients may vary with the row and the truncation. We use the prime
+filtration of Fan, Queff\'elec and Queff\'elec~\cite[Lemma 4.11]{FQQ}
+and include the short martingale limit argument in the spirit of
+McLeish~\cite{McL}. The main estimate is~\eqref{eq:planesecond}.
+After conditioning farther down the filtration, most pairs of frequencies
+in a single row disappear.
+
+\begin{proposition}\label{prop:planegrowth}
+Let $f_n$ be bounded real numbers supported on the $n\in\mathcal N$ whose
+valuation vectors lie in finitely many translates of one rational
+two-dimensional subspace. Put
+\[
+          L(z)=\sum_{n\in\mathcal N} f_n\log(1-z^n)\qquad (|z|<1)
+\]
+with the logarithms vanishing at zero. If
+$|\Re L(z)|\ll \log(2/(1-|z|))$ uniformly in the disk, then
+\[
+             \sum_{n\le\exp T}|f_n|^2=o(T^2).
+\]
+\end{proposition}
+
+\subsection{Truncating the logarithms}
+
+Write $a_j=[z^j]L$. For $n\in\mathcal N$ we have
+\[
+       f_n=-\sum_{m\mid n}\frac{\mu(m)}m a_{n/m}.
+\]
+Only divisors of $\prod_{p\in S}p$ contribute. Thus
+\begin{equation}\label{eq:mobiusplane}
+             \sum_{n\le\exp T}|f_n|^2\ll_S
+                   \sum_{j\le\exp T}|a_j|^2.
+\end{equation}
+This uses only support on $\mathcal N$.
+
+Suppose the conclusion fails along a sequence $T\to\infty$ on which
+the left side is at least a positive constant times $T^2$.
+Set $R=\exp(-\exp(-T))$, take $x$ uniform on $[0,1)$ and put
+\[
+              Z_T=T^{-1}\Re L(R\exp(2\pi\ii x)).
+\]
+These variables are uniformly bounded and have mean zero. By Parseval,
+\[
+       \E Z_T^2=(2T^2)^{-1}\sum_j|a_j|^2R^{2j}.
+\]
+This is bounded away from zero by~\eqref{eq:mobiusplane}, since
+$R^j\ge\exp(-1)$ for $j\le\exp T$. Pass to a subsequence on which
+the variances tend to $\sigma^2>0$.
+
+\paragraph{A shorter argument from earlier limit theorems.}
+Levin's finite moment estimate~\cite[Lemma~3]{Levin} already gives
+the normal limit needed here. In fact this route does not require
+the plane. Write each frequency uniquely as $nu$ with $n\in\mathcal N$
+and $u$ coprime to every prime in $S$. Expanding the logarithms gives
+$a_{nu}=a_n/u$ and $|a_n|\le\|f\|_\infty\prod_{p\in S}(1-1/p)^{-1}$.
+In the Fourier series of $Z_T$ discard $u>K$. The squared norm lost
+is at most $\E Z_T^2\sum_{u>K}u^{-2}$ by Parseval and $R^{nu}\le R^n$.
+Trim the remaining series to a finite sum with further $L^2$ error $o_T(1)$.
+
+For fixed $K$ these cosines use only primes in $S$ or at most $K$.
+Index them by prime exponents, pad a box with zeros and put signs in
+the phases. Dilation of $x$ by the product of these primes preserves
+its uniform law modulo one and shifts the indices to start at one.
+On a subsequence with positive limiting variance the largest amplitude
+divided by the standard deviation is $O_K(T^{-1})$. We use the proof
+of Levin's lemma for each finite array, since the coefficients vary
+with $T$. Use scalar multipliers given by the primes, $m=1$ and
+amplitudes $|a_j|R^j$ before division by $T$. Levin's normalizer
+$A(N)$ is then $T$ times the standard deviation of the retained sum.
+For each fixed moment the error after normalization is bounded by a
+constant, depending only on the moment and primes, times the ratio above.
+Hence the moments give the
+normal limit. Zero limiting variance is immediate. The diagonal
+argument at the end of the section now applies to these truncations.
+
+See also Cohen and Conze~\cite[Theorem~4.1 and Lemma~4.2]{CC}.
+Their Definition~1.1 uses nonnegative weights. Taking absolute values
+of the weight products in the cumulant estimate gives $O_K(T^{2-r})$
+for fixed shifts at order $r\ge3$, by Cauchy--Schwarz on two factors
+and the maximum bound on the rest. Below we give a direct proof for
+the plane, with a quantitative estimate after projection onto deeper
+levels of the prime filtration.
+
+\paragraph{Truncation for the direct proof.}
+For each integer $K\ge1$ keep only the terms
+\[
+        -\frac{f_n R^{mn}}{Tm}\cos(2\pi mnx),
+             \qquad n\le \exp(2T),\quad 1\le m\le K,
+\]
+and call the result $Z_{T,K}$. We have
+\begin{equation}\label{eq:planetrunc}
+              \|Z_T-Z_{T,K}\|_2\ll K^{-1/2}+o_T(1),
+\end{equation}
+with constants independent of $K$. Indeed the entire sum over
+$n>\exp(2T)$ is absolutely negligible by the exponential cutoff.
+There are $O(T^2)$ remaining indices $n$ by the plane hypothesis,
+since projection to two suitable coordinates is injective on each translate.
+Write $m=bu$ with $b\in\mathcal N$ and $u$ coprime to every prime of $S$.
+For each fixed $b$ the frequencies $bun$ are distinct as $(u,n)$ varies.
+By Parseval the part with $bu>K$ for this $b$ has norm
+\[
+       \ll b^{-1}\left(\sum_{u>K/b}u^{-2}\right)^{1/2}
+            \ll (bK)^{-1/2}.
+\]
+Sum over $b$ using $\sum_{b\in\mathcal N}b^{-1/2}<\infty$.
+
+\subsection{Grouping by one prime}
+
+Fix $K$, allowing implicit constants to depend on it. Choose $p\in S$
+whose coordinate varies on the plane. Group the frequencies of $Z_{T,K}$
+by their $p$-valuation $k$, writing $Z_{T,K}=\sum_k X_k$.
+There are $O(T)$ rows. Within one row the positive frequencies divided
+by $p^k$ lie in a bounded number of lists
+\[
+                    A_i\lambda^j,\qquad |j|\le C T,
+\]
+where $A_i$ are integers prime to $p$, possibly depending on the row,
+and $\lambda>1$ is a fixed rational $p$-unit. Indeed fix $m$ and one
+translate. The $p$-coordinate of $\vp(n)$ is fixed, so all differences lie
+in the same rank-one lattice. For a generator $g$ the number
+$\lambda=\prod_{q\in S}q^{g_q}$ is different from one by unique factorization.
+Orient $g$ to make $\lambda>1$. Choose any member as origin in each nonempty
+list. The coordinate bounds give the range of $j$.
+
+Each signed exponential in a row has coefficient $O(T^{-1})$. Consequently
+\begin{equation}\label{eq:planemoments}
+                 \E X_k^2\ll T^{-1},\qquad
+                 \E X_k^4\ll T^{-2}.
+\end{equation}
+For the second estimate split each list by residues of $j$ modulo a fixed
+integer $a$ with $\lambda^a>3$. In any resulting sublist a signed zero sum
+of four frequencies must pair, by considering the largest frequency.
+There are $O(T^2)$ such choices. Apply the triangle inequality in $L^4$
+over the boundedly many sublists. The second moment follows as well.
+
+Let $\mathcal F_k$ be the sigma field generated by $p^k x$ modulo one.
+Conditional expectation onto it keeps exactly the frequencies divisible by
+$p^k$, by averaging over the $p^k$ translates. Thus $X_k$ is
+$\mathcal F_k$-measurable with $\E(X_k\mid\mathcal F_{k+1})=0$.
+For some integer $B=O(\log T)$ we claim uniformly in $k$ that
+\begin{equation}\label{eq:planesecond}
+         \|\E(X_k^2\mid\mathcal F_{k+B})-\E X_k^2\|_2\ll T^{-3/2}.
+\end{equation}
+
+For every nonzero integer $d$ we have
+$v_p(\lambda^d-1)\le C_0+\log_p|d|$. To see this, take the order $a_0$
+of $\lambda$ modulo $p$ for odd $p$ and modulo four for $p=2$.
+If $a_0\nmid d$ the valuation is at most one. Otherwise write
+$\lambda^{a_0}=1+w$. The binomial expansion shows that prime-to-$p$
+powers preserve the valuation of the difference from one, and taking a
+$p$th power increases it by one, using $v_2(w)\ge2$ when $p=2$.
+Inversion covers negative powers.
+
+Choose $B$ to be the least integer greater than
+$C_0+\log_p(4C T+1)$. For two fixed lists and signs, the surviving terms
+must satisfy
+\[
+         \pm A_i\lambda^j\pm A_{i'}\lambda^{j'}\equiv0\pmod{p^B}.
+\]
+Two different values of $j-j'$ would yield $\lambda^d\equiv1\pmod{p^B}$
+for $0<|d|\le4CT$, which is impossible. For a fixed difference all nonzero
+sums here are distinct as $j'$ varies, since they are a fixed nonzero
+multiple of $\lambda^{j'}$. The zero sums are subtracted
+in~\eqref{eq:planesecond}. Thus there are $O(T)$ distinct nonzero
+frequencies per list pair and signs, each with coefficient $O(T^{-2})$.
+Parseval and the triangle inequality give~\eqref{eq:planesecond}.
+
+\subsection{The characteristic functions}
+
+Pass to any subsequence on which $\E Z_{T,K}^2\to v$.
+For $l\ge k+B$ the variable $X_l^2$ is $\mathcal F_{k+B}$-measurable.
+By~\eqref{eq:planesecond} and~\eqref{eq:planemoments} the covariance of
+$X_k^2$ and $X_l^2$ is $O(T^{-5/2})$. For closer pairs it is $O(T^{-2})$.
+Hence the variance of $\sum X_k^2$ is $O(T^{-1/2}+B/T)$.
+Its mean is $\E Z_{T,K}^2$ by orthogonality.
+
+List the rows from $k=\lfloor(2T+\log K)/\log p\rfloor$ down to zero,
+including empty rows, and call them $D_1,\ldots,D_s$. Their sigma fields now increase and each row has
+conditional mean zero given the preceding field, using the trivial field
+at the start. Put $Q_0=0$ and $Q_j=\sum_{1\le i\le j}D_i^2$. Then $Q_s\to v$ in $L^2$,
+and $\max_i |D_i|\to0$ in probability by $\sum_i\E D_i^4\to0$.
+
+Stop just after crossing $v+1$, setting $D'_j=D_j\ind_{Q_{j-1}\le v+1}$.
+The indicator is measurable in the preceding field. Successive conditioning
+therefore gives for each real $t$
+\[
+             Y=\prod_j(1+\ii tD'_j),\qquad \E Y=1 .
+\]
+Before the crossing, the squared increments sum to at most $v+1$.
+Bounding the crossing square by $Q_s$ gives
+\[
+             |Y|^2\le \exp(t^2(v+1))(1+t^2Q_s),
+\]
+which bounds $Y$ in $L^2$. Stopping changes the sum with probability tending
+to zero. Taylor expansion of $\log(1+\ii tD'_j)$ now gives
+\[
+        \exp(\ii t\sum_jD'_j)-Y\exp(-t^2v/2)\longrightarrow0
+                       \quad\text{in probability}.
+\]
+Indeed the quadratic term in the logarithm is $t^2(D'_j)^2/2$ and
+the total error is $O_t(Q_s\max_j|D_j|)$ on the event where the maximum
+is sufficiently small. The $L^2$ bound gives convergence of expectations.
+Undoing the stop proves
+$\E\exp(\ii t Z_{T,K})\to\exp(-vt^2/2)$.
+
+Pass to a diagonal subsequence on which the variances have limits $v_K$
+for every fixed $K$, possible by~\eqref{eq:planetrunc}.
+That estimate gives $|\sqrt{v_K}-\sigma|\ll K^{-1/2}$ and bounds the
+difference of the two characteristic functions by $|t|\|Z_T-Z_{T,K}\|_2$.
+Thus $\E\exp(\ii t Z_T)\to\exp(-\sigma^2 t^2/2)$ for each real $t$.
+This is impossible for uniformly bounded $Z_T$. Indeed pass to a weak
+limit supported in a fixed interval $[-A,A]$. Its entire transform agrees
+with the Gaussian expression on the real line, hence everywhere.
+At $t=\ii u$ it is bounded by $\exp(A|u|)$, contradicting
+$\exp(\sigma^2u^2/2)$ for large real $u$. This proves Proposition~\ref{prop:planegrowth}.
