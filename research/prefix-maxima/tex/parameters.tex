@@ -1,0 +1,67 @@
+\major{VII\quad /\quad SIMULTANEOUS PARAMETER BOUNDS}
+\section{Finite choices before the last scale}\label{sec:parameters}
+
+We supply quantitative choices for Sections~\ref{sec:carriers}--\ref{sec:geometry}. A reason to keep track of very large constants is the number of coarse steps in \eqref{eq:growth}. A successive-limit proof with no upper bound on the last scale would leave that number uncontrolled.
+
+Write $X=10^{10}+X_{\rm old}+\ep^{-1}$, where $X_{\rm old}$ majorizes all fixed earlier scalar data, including reciprocal margins and fixed derivative demands. Say a quantity is in $\cH_j$ when its absolute value is bounded by $\exp_j(X^C)$ for some numerical $C$. The choices in each of the next three sections are finite. They can also be used with additional lower bounds of any fixed numerical height for the final scale. We include derivative bounds for the specific smooth functions we use because general smoothness alone gives no estimate as the derivative order grows.
+
+\subsection{The delays and the maximal tree}
+Use $\alpha=a/2$ in the auxiliary step, then $\alpha=\ep$ in the ordinary step. In either step take $J=\lceil30/\alpha\rceil$. Choose $2J$ distinct primes $p_i>3$, avoiding the auxiliary primes used for delays at the ordinary step. We may take
+\[
+ Q_d=100(J+J_{\rm prev}+10)^2,\qquad
+ p_i\le Q_d,\qquad
+ a_i=\tfrac12+\frac{\sqrt{p_i}}{\lceil100\sqrt{Q_d}\rceil},
+ \qquad \Delta=(1000Q_d)^{-1},
+\]
+where $J_{\rm prev}=0$ first and then the auxiliary $J$. There are enough primes since
+\[
+        4^n/(2n+1)\le\binom{2n}n\le(2n)^{\pi(2n)}.
+\]
+The upper bound follows because each prime contributes at most $2n$ by the factorial valuation formula. The independent changes of signs of distinct prime radicals prove the required rational independence. Indeed adjoining successive square roots of distinct primes doubles the degree at each step. A rational number becoming a square after adjoining $\sqrt p$ was a square or $p$ times a square in the previous field, by comparing the two coefficients in the square of an element. Induction and integer factorization give the assertion.
+
+Only degree two can approach delay one. Degree one is at most $0.51$ and degree at least three at least $1.47$. At degree two the nonzero deviations from one are sums or differences of two positive radicals divided by the common denominator, of magnitude at least $1/(202Q_d)$. This proves the required gap $\Delta$ even though long delay products may be much less separated. Every descent multiplies the center by at least $1+\Delta$. The tree depth is bounded by
+\begin{equation}\label{eq:depth}
+            R_{\max}=2+\lceil 2\Delta^{-1}\log(2/\alpha)\rceil\in\cH_0 .
+\end{equation}
+Make the maximal tree using lower center $\alpha/2$ and cutoff one, and shorten lists at the actual centers. A vertex has at most $(2J+1)^{4J}$ multiplicity vectors through degree $2J$, and each ray has at most $J$ assigned labels $h$ since $h d_v\le J$. The branching is at most $(2J+1)^{4J}2^J$, because a child uses a subset of labels on a single ray. This bound is independent of the number of vertices previously created. All tree counts, including the total number of digits and of nominal arrival factors, lie in $\cH_1$.
+
+The number of original factors in any grid convolution and all support radii in units of the original cells are bounded by
+\[
+                           F_*=(10J)^{R_{\max}+4}.
+\]
+Each descent uses at most $J$ input factors to form one child envelope, and its taper can double in radius before rescaling by at most $J$. A last product costs at most $2J$ factors. These bounds allow a further enlargement for the phase charts. All are independent of the Taylor dimension.
+
+Take $M_0$ one larger than the total individual digit count of the tree, including extra and final fields. For Section~\ref{sec:smallprim} take
+\begin{align*}
+ \omega&=\delta_0/(100 M_0),\qquad A_0=100(M_0+1),\qquad N=1000(M_0+1),\\
+ m'_R&=\lceil1000(M_0+1)/\omega\rceil,\qquad m'_r=200(m'_{r+1}+1)
+\end{align*}
+towards depth one, omitting unused orders. Then $\omega(2m'_R-1)>A_0+2M_0+10$ and $(\delta_0/3)(N-1)>3M_0+5$, sufficient for the stated tails. These orders also lie in $\cH_1$.
+
+\subsection{Cell margins}
+The auxiliary cells can use $1+\lceil 10^6(b_*-a)(10J)^{R_{\max}+6}/a\rceil$ equal parts before the half shifts, with the auxiliary parameters. This gives the required displacement bound, leaving room for the $\ep^2$ extensions. The copies, layer partition, speed ranges and $M$ in Section~\ref{sec:auxiliary} use only this earlier tree and geometry. In particular the reciprocal guards can be fixed before the choice of $w$.
+
+For the ordinary tree let $N_c$ count the possible equations $h x=1$ in Section~\ref{sec:packing}. Each $h\ge0.45$. Remove from $[\ep,1]$ its intersection with every neighborhood of radius $\ep/(100(1+N_c))$ about $1/h$, even when $1/h$ itself is outside this interval. Split at all auxiliary cell endpoints. If $N_e$ bounds the number of resulting components, omit components shorter than $\ep/(100(1+N_e))$. This costs at most another $\ep/100$. Subdivide each remaining piece into equal parts of length at most
+\begin{equation}\label{eq:cellmargin}
+              \frac{\ep}{10^5(1+N_c+N_e)(10J)^{R_{\max}+6}}
+\end{equation}
+using the ceiling of the length ratio. Their counts and the reciprocals of their lengths are in $\cH_1$. Each grid displacement is at most $2F_*\sigma_{\rm cell}$ by the projection bound of Section~\ref{sec:carriers}. Together with the taper bounds this proves all support margins, including those for discarded products, with reciprocal costs in $\cH_1$.
+
+\subsection{Powers, labels and primes}
+The recurrence \eqref{eq:exponents} bounds $1+E'_{r+1}$ by $1+E'_r$ times $10^9(J+1)(n_r+1)/\Delta$. Its length is polynomial in $X$. Thus all these exponents are in $\cH_1$. This includes the final prime exponents and all the powers in \eqref{eq:threepower}, with the needed reciprocals and rational denominators. Consequently $m,D$ in Section~\ref{sec:packing} can be taken in $\cH_1$, and $n_0$ is in $\cH_2$. The derivative bound $|b_0^{(k)}(x)|\le k!(2/\ep)^{k+1}$ for $x\ge\ep/2$ gives explicit constants for the Taylor errors. The same bound and the multinomial formula control $M_1$ and the derivatives of the high phases. All harmonic degrees prescribed there are in $\cH_2$.
+
+For \eqref{eq:assigned} eliminate one nonzero entry of $n$ to obtain the rational vector $u'$. On the remaining coordinates take an integral box with more values per side than excluded affine hyperplanes. Each hyperplane excludes at most one slice in size, so some point remains. The same argument supplies $d',e'$. Denominators divide $(2J)!$, which we use as $C_{\rm base}$ and as the common multiple in \eqref{eq:alias}. Successive two-variable Bézout identities give a vector $z'$ of size at most $(2J+1)^{2J+1}$.
+
+At depth $r$ the inherited label and the part of every combined label before the deliberately added congruence term are $O(U^{2E'_r})$ at the current fields. This holds at the root with exponent zero, including the harmonic multiplier. In \eqref{eq:alias} let $Y_0$ be one plus the old bound plus the accumulated sum of $\lceil R_1 P_i\rceil H_i'$ at the places so far. The next weight is at most $(2+(2J)!)Y_0$. Thus $Y_0$ grows by at most a factor $(3+(2J)!)(1+\lceil R_1P_i\rceil)$ per place. Through $2n_r$ places the new combined deeper labels and the inherited child labels are $O(U^{2E'_r+2n_r b'_r})$. This proves the induction and bounds the fixed prefactor by products over the places. In particular $b'_r>2E'_r+2$ gives precisely the strict upper bound on the unadjusted term in \eqref{eq:assigned}. The final prime exponent $500V-1/2-E'_R$ exceeds $2E'_R+10$. In the repeated group $q\ge L^{(1-\delta-\tau)/2}$ also beats $U^{2E'_R}$ by a power. These arguments include the enlarged root supports at every alias. Their prefactors may depend on $R_1$ while the powers do not.
+
+All congruences are $p\equiv-1\bmod d$ with $d=h g_0\le4J^2$. For $d=1,2$ we may use modulus four, also used for any unconstrained odd prime. To avoid any dependence on ineffective thresholds, for $d\ge3$ and $x\ge\exp(100(d+1)^2)$ use Bennett, Martin, O'Bryant and Rechnitzer~\cite[Theorem~1.2, (1.10)--(1.11)]{BMOR}. With $\vartheta(x;d,-1)$ the sum of logarithms of primes in this class up to $x$, their estimate at $x,2x$ gives
+\[
+       \vartheta(2x;d,-1)-\vartheta(x;d,-1)
+             \ge x/\varphi(d)-3x/(160\log x)>0 .
+\]
+Indeed the threshold used here exceeds both $8\cdot10^9$ and $\exp(0.03\sqrt d\,\log^3 d)$. Thus the required primes exist within a factor of two. The field primes need not be distinct.
+
+\subsection{Arithmetic and size of the lists}
+The total number of nominal speeds and the reciprocals of the widths of their permitted intervals are in $\cH_2$. Use distinct primes polynomial in the count by the binomial bound above. Rational points and perturbations need only denominators polynomial in these primes and reciprocal widths, by choosing on a sufficiently fine common grid. The field degree $h$ of the speeds is at most two to the number of speeds, hence in $\cH_3$. The bound $H_0$ of Section~\ref{sec:separation} is in $\cH_3$ even by multiplying the denominators. The reciprocal fixed separation factor is thus in $\cH_4$. This also handles the radii used in \eqref{eq:resonance}. The sequential residual split tests have a common length bound independent of the previous choices, so no constant is iterated over $L$ cells.
+
+For \eqref{eq:maskcurvature} one multiplies denominators over a single digit list for each of the two factors. Each velocity is obtained from \eqref{eq:vel} with the rational adjustment in Section~\ref{sec:separation} and the common $c_*$. A single list has length bounded by the digit count and the family count in an adjustment is at most a preliminary constant times $L$. This gives polynomial numerator and denominator estimates before multiplication by $c_*$, with powers bounded in terms of those counts and the exponents above. To invert a delay, first clear its denominator and then use the integer norm of the resulting algebraic integer as a denominator. Each curvature requires at most $R_{\max}+2$ such factors and the number of embeddings is at most $2^{2J_o+2J_a+2}$. These estimates only multiply the exponents of $L$ and of the indices in the nonzero norm estimates. There is no product over all cells.

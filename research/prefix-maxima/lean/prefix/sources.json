@@ -1,0 +1,24 @@
+[
+  {
+    "title": "Prefix maxima",
+    "sources": {
+      "binary-prefix/Cutoff.lean": "272a8d1a637221536de8af6af326688573eaf7eda328de54339bdbf3ac79a71c",
+      "binary-prefix/Slopes.lean": "86dd59c1b71a264a5d4e9aa61741005a2d24ab2bbcc9661a9363ab517635eb27",
+      "supplement/PrefixLimits.lean": "f99fbd4dcac7d10a1f54a666d6218c77369dd5656672fe77b69395459522737e"
+    },
+    "counts": {
+      "theorem": 52,
+      "def": 21
+    },
+    "endpoints": [
+      "PrefixMaximum.prefix_transfer",
+      "PrefixMaximum.finite_characterization",
+      "PrefixMaximum.Good.variation",
+      "PrefixMaximum.SmallPrefixes.differences",
+      "PrefixMaximum.slopes_isGδ",
+      "PrefixMaximum.dimH_slopes",
+      "PrefixMaximum.full_slope_characterization",
+      "PrefixReview.common_cutoffs"
+    ]
+  }
+]

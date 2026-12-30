@@ -1,0 +1,59 @@
+\section{Continuous samples with the prescribed marginals}\label{sec:blocklaw}
+
+We next build the input for one more selection, now with $V=L$. The rank budget at this scale may be too small to impose~\eqref{eq:rows}. We will obtain the small product variances of~\eqref{eq:special} by correlating the outcomes within each selection unit before starting that walk.
+
+Partition by support midpoints into blocks of dyadic physical length $R\asymp L^{D_0}$, then into groups of dyadic length $H\asymp L^{\kappa'}$ dividing $R$. Align the dividing point of Section~\ref{sec:selection} with these blocks. Take
+\[
+       0<\kappa'\ll\kappa/C_0,\qquad 0<\kappa\ll\alpha
+\]
+and $D_0$ sufficiently large. Precise restrictions are given below. Only blocks in the active region away from the two ends need these choices.
+
+Set aside one anchor per group as a guide. Each remaining label of width smaller than $H^{-3}$ uses its own standard Gaussian variable followed by the Gaussian distribution function and the label quantile. This map is $\lambda^{-1}$-Lipschitz by~\eqref{eq:finein}. The sum of squared widths of such labels in one group is $O_W(H^{-2})$. The other labels in a group, at most $O_W(H^4)$ by overlap, will use a \emph{single} Gaussian variable. We construct a continuous path for them with exact individual distributions and control of all the interval sums of their displacements.
+
+\subsection{A finite set of assignments}
+Consider the $m$ labels of this last type in one group, ordered by support midpoint $x_i$. The empty group needs no path. Partition each support into equal cells of lengths between $H^{-8}/2$ and $H^{-8}$, with probabilities $p_{ij}$ under its current law and midpoints $y_{ij}$. The minimum $p_*$ of these probabilities satisfies $p_*\ge \lambda H^{-8}/2$. Put $n_i$ for the number of cells on label $i$ and $d_1=\sum_i(n_i-1)=O_W(H^{12})$.
+
+We claim there is a list of at most $2d_1(d_1+1)$ assignments $J$ of one cell per label with both of these properties.
+\begin{enumerate}
+\item Their indicator vectors have convex hull containing all probability vectors $q$ on the respective cell lists with $\|q-p\|_1\le p_*/2$.
+\item For every consecutive set of labels whose midpoints lie in an interval of length $l$,
+\begin{equation}\label{eq:pathlog}
+   \left|\sum_i\left(y_{i,J_i}-\sum_jp_{ij}y_{ij}\right)\right|
+                \le C_W\log(2+l)
+\end{equation}
+over that set. In the early region we may use $C W_a\log(2+l/W_a)$ with numerical $C$.
+\end{enumerate}
+Here the letter $p$ in the first item denotes the vector of cell probabilities. We allow dependence on $a$ in the general bound.
+
+For every $i$ and $j\ne1$ perturb this vector in both directions by $(p_*/2)(e_{ij}-e_{i1})$ in the cell coordinates. Each perturbation is a probability vector for each label and changes the target sum in~\eqref{eq:pathlog} by at most one width. The convex hull of the perturbed vectors contains the indicated neighborhood. Indeed take coefficients $2|q_{ij}-p_{ij}|/p_*$ on the appropriate signed perturbations with $j\ne1$, and divide any remaining weight equally between one opposite pair.
+
+For each such vector, do a finite random selection down to individual cells. Process a dyadic tree with base length $W_a$, using physical midpoints, up to the full group. While two unresolved labels remain in a node, use two distinct live cells of each to move on a segment preserving each total and the sum of the two expectations. Choose either endpoint with probabilities preserving every coordinate in expectation. Each step removes at least one live cell. Combine neighboring nodes after reaching at most one unresolved label per node, and make a final random draw on the remaining label. As in~\eqref{eq:meanlog}, any completed node subsequently incurs error of at most one support width. Boundary portions cost the sum of support widths there, bounded by overlap. Thus every assignment produced satisfies~\eqref{eq:pathlog}, even for a consecutive sublist cutting through a tie. Its expected indicator vector equals the perturbed vector. Keep at most $d_1+1$ assignments for each perturbation by Carath\'eodory's theorem. This proves the claim.
+
+\subsection{A path through the assignments}
+Give each assignment a time interval on which each coordinate travels once across its cell and back at constant absolute speed, starting at the lower endpoint. For the moment parametrize each cell as a unit interval. Between successive assignments switch one label at a time, in midpoint order, using equal subintervals. The switching label moves linearly from the lower endpoint of the old cell to that of the new one, traversing a whole number of cells in either direction. All other labels traverse their current cells and return. For a null switch all coordinates traverse and return. This is a continuous path. In each of its segments we know the cell probabilities for a uniform time and the conditional positions are uniform within each visited cell.
+
+Put $\zeta=p_*/(100(1+m))$. All transitions together receive time $\zeta$, equally divided among consecutive pairs. Give an additional total time $\zeta$ equally divided among the intervals for the assignments themselves. After subtracting those cell probabilities with their time weights from $p$ and dividing by $1-2\zeta$, the required vector is within $4m\zeta/(1-2\zeta)<p_*/2$ in $\ell^1$ of $p$. Its row sums equal one and all entries are positive. Use the convex representation above to distribute the remaining time on the assignments. A single assignment needs no transition. Finally map each unit cell to its physical cell by the conditional quantile for its original marginal. The endpoints match and each conditional quantile is at most $\lambda^{-1}$-Lipschitz. With uniform time this gives exactly the desired individual laws.
+
+During a switch the labels form a prefix of one assignment and a suffix of another, with at most one further moving label. Apply~\eqref{eq:pathlog} on each sublist. The total cost of within-cell displacements and of using the true means instead of midpoint means is $O(mH^{-8})$. Thus~\eqref{eq:pathlog} holds with changed constants for the true displacements at \emph{every} time, with the same early improvement for sufficiently large $H$. In particular a whole group may cost $O_W(\log(2H))$ during a transition.
+
+There are $O_W(H^{24})$ assignments, $m\ll_W H^4$, and the duration of every individual segment is at least $c_W\lambda H^{-40}$. The maximum travel in the unit parametrization is $O_W(H^8)$. Composing with the standard Gaussian distribution function therefore gives a path whose coordinates are
+\begin{equation}\label{eq:pathlip}
+                         O_W(\lambda^{-2}H^{48})\text{-Lipschitz}.
+\end{equation}
+
+\subsection{An anchor with a prescribed mean derivative}
+In each group choose a guide position $x$ and take the anchor whose nominal cell contains $x$. The nominal cells partition the group, and the anchor's support midpoint lies in the group. Use a common nonnegative smooth bump $\phi$ centered at zero so narrow that $\phi(y-x)$ is supported within the enlarged anchor and
+\[
+     \inf_{|\xi|\le K+1}|\widehat\phi(\xi)|\ge\tfrac12\int\phi>0.
+\]
+A scaled fixed bump of width a sufficiently small multiple of $\min(W_a,(K+1)^{-1})$ works, including at internal cell boundaries. All constants here denoted $C_K$ can be taken polynomial in $1+K$ for fixed early data. Write $F$ for the guide's incoming distribution function and $\Psi$ for the standard Gaussian distribution function. With independent standard normal coordinates $U,V$ \emph{within} one driver, choose $Y$ by
+\begin{equation}\label{eq:cdf}
+     F_V(Y)=\Psi(U),\qquad
+     F_v(y)=F(y)+\tau(2\Psi(v)-1)\phi(y-x).
+\end{equation}
+Take common $\tau>0$ with $\tau\|\phi'\|_\infty\le\lambda/2$ and $\tau\ge\lambda/C_K$. On the support each conditional density is at least $\lambda/2$, its distribution function has the same endpoints as $F$, and averaging over $V$ restores $F$. The map is $C_K/\lambda$-Lipschitz. For any smooth score $q$, differentiate its conditional expectation over $U$ and integrate by parts to get
+\begin{equation}\label{eq:guideder}
+           \E\,\partial_V q(Y)=
+              -2\tau\,\E\Psi'(V)\int q'(y)\phi(y-x)\dd y.
+\end{equation}
+Lipschitz regularity justifies the derivative almost everywhere and interchange with expectation. This formula needs no upper bound on peaks of the density. The same mean holds for a heat derivative at any time before one, by Gaussian averaging.

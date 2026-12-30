@@ -1,0 +1,65 @@
+\section{An equivalent finite problem}\label{sec:transfer}
+
+We prove that for \emph{each} $c>0$ the existence of a set as in Theorem~\ref{thm:main} is equivalent to Proposition~\ref{prop:finite}. This implication uses no estimate on the number of single points in the list. In particular the list need have no regularity outside its pair estimate.
+
+\named{Going from a set to a list}
+For a good cutoff $N$ take $T=\sqrt{5cN}$ and list $ca/T$ for $a\in A$, $a\le N$. For $0\le t\le T/5$ the pair count is $R_A(Tt/c)$ and the model term is $Tt$. The error divided by $\sqrt T$ is at most the normalized supremum in~\eqref{eq:claim} divided by $(5c)^{1/4}$. This gives~\eqref{eq:finite}.
+
+\named{Going from lists to a set}
+Given~\eqref{eq:finite}, rescale the positions by $T/c$ and put $N=\lfloor T^2/(20c)\rfloor$. Calling the resulting list $Z=(z_i)$, write $R_Z$ for its ordered count with multiplicity. We have
+\begin{equation}\label{eq:scaled}
+  |R_Z(x)-cx|\le E,\qquad 0\le x\le4N,\qquad E=\delta\sqrt T .
+\end{equation}
+Consequently for any fixed $e>0$ we can obtain $E\le e N^{1/4}$ with $N$ arbitrarily large. Indeed $40cN\ge T^2$ for large $T$, so take $\delta\le e/(40c)^{1/4}$.
+
+Suppose a prefix of $r$ selected integers through $M$ has already been prescribed. We will preserve all choices through $M$, including all omissions. Fix the desired new normalized error $\eta>0$. Choose
+\[
+   0<d\le\min\{(8+12/c)^{-1},\,\eta/(7+4c)\}.
+\]
+Take $e=d/2$ in~\eqref{eq:scaled}. With $N$ sufficiently large,
+\[
+   m=\lfloor d N^{1/4}\rfloor\ge\max(4c+4,M,E),\qquad m>r^2.
+\]
+Put $u=3m/c$, $B=2m+u$. Thus $4B\le N$. Keep the labels with positions through $3N/2$ for the assignment. Use the entire original list in~\eqref{eq:scaled}.
+
+Partition into bins $[km,(k+1)m)$ with $k\ge0$. If a bin contains $q>0$ retained labels, all $q^2$ sums of those labels lie between $2km-1$ (excluded) and $2(k+1)m$ (included). The latter endpoint is at most $4N$ because $km\le3N/2$ and $m\le N/2$. Since $R_Z(x)\ge cx-E$ also at $x<0$,
+\[
+                q^2\le c(2m+1)+2E\le m^2 .
+\]
+There are more than $r$ labels through $u$, since the square of their number is at least $R_Z(u)\ge3m-E>r^2$.
+
+Assign any $r$ labels through $u$ bijectively to the prescribed elements. In each bin assign all the other retained labels injectively into the integers from $M+1+km$ through $M+(k+1)m$. Every assigned position differs from its label's position by at most $B$. At least one of the unused labels through $u$ gives a new point past $M$ and at most $u+B\le N$. Keep all assigned points through $N$, forming a new prefix $C$.
+
+For $0\le x\le N$ we have
+\begin{equation}\label{eq:sandwich}
+          R_Z(x-2B)\le R_C(x)\le R_Z(x+2B).
+\end{equation}
+For the first inequality, every contributing summand is nonnegative and at most $N$, hence retained. The new sum is at most $x$ and its two positive summands are both kept. The second inequality follows by reversing the displacement estimate. Thus
+\[
+       |R_C(x)-cx|\le E+2cB\le(7+4c)m\le\eta N^{1/4}.
+\]
+Repeat the procedure, starting with the empty prefix through zero, with $\eta=1,1/2,1/3,\ldots$. The cutoffs strictly increase and the union of the prefixes is infinite. No later point can affect a count through a frozen cutoff. This proves the reduction.
+
+\named{Local formal check}
+In the accompanying file \texttt{Cutoff.lean}, the namespace is \texttt{PrefixMaximum}. The theorem \texttt{prefix\_transfer} writes out the full finite hypothesis and the infinite conclusion. The theorem \texttt{finite\_characterization} treats the negation of the discrete lower bound, and \texttt{SmallPrefixes.differences} gives arbitrarily large cutoffs for each fixed $\theta>0$ and tolerance. The supplement \texttt{PrefixLimits.lean} proves the simultaneous form. Its theorem \texttt{PrefixReview.common\_cutoffs} gives one sequence for the maximum, the integral and the increments for every fixed $\theta>0$. These declarations have been checked with Lean 4.33.1. The definition \texttt{RealConfigurations} is the remaining hypothesis, Proposition~\ref{prop:finite}.
+
+\subsection{Which slopes can share one set?}
+For a fixed set $A$ let $\mathcal S(A)$ consist of all $c>0$ satisfying \eqref{eq:claim} for some sequence of cutoffs. The reduction gives a second, simultaneous, equivalence.
+
+\begin{proposition}\label{prop:slopes}
+For every $A$, $\mathcal S(A)$ is a $G_\delta$ set of Hausdorff dimension zero. If there is even one infinite set with a successful positive slope, then for every countable $D\subset(0,\infty)$ and any prescribed finite prefix there is an infinite set $A$ extending that prefix such that $\mathcal S(A)$ contains $D$ and is dense in $(0,\infty)$.
+\end{proposition}
+
+\begin{proof}
+At a fixed cutoff $N>0$, the normalized error in \eqref{eq:claim} is Lipschitz in $c$ with constant $N^{3/4}$. Take the union over $N>j$ of the open slope sets with error strictly below $1/(j+1)$, then intersect over $j$. This gives $\mathcal S(A)$.
+
+For $k\ge0$ put $M_k=2^{2^k}$. Each cutoff $M_k^2\le N<M_k^4$ with normalized error at most one forces
+\[
+             \left|c-\frac{R_A(M_k^2)}{M_k^2}\right|\le\frac1{M_k}
+\]
+by testing at $M_k^2$. Since $M_{k+1}^2=M_k^4$, every tail of these intervals covers $\mathcal S(A)$. The sum of the $s$th powers of their lengths converges for every $s>0$, proving dimension zero.
+
+Finally a single successful slope implies Proposition~\ref{prop:finite}. Enumerate $D$ together with the positive rationals, visiting every entry infinitely often. Use the extension above with the slope of the current entry and successively smaller error constants, preserving all earlier choices. The union works for each entry, with different cutoffs allowed. It therefore has the required density.
+\end{proof}
+
+This argument, including the converse by taking $D=\{1\}$, is checked in \texttt{Slopes.lean}, theorem \texttt{full\_slope\_characterization}. The covering estimate and the dimension conclusion require no construction hypothesis. The same cover also gives zero Hausdorff measure for each gauge $(\log(1/r))^{-s}$, $s>0$, for small $r$, since the corresponding tail is bounded by a geometric series. This last gauge observation is outside the Lean statement.

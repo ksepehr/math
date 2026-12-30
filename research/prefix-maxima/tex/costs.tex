@@ -1,0 +1,86 @@
+\section{The last scale and the time horizon}\label{sec:costs}
+
+\subsection{Stationary phase in both directions}
+We record the uniformity required in Sections~\ref{sec:station} and~\ref{sec:estimates}. Let $I$ be an interval of length at most $B_3\ge2$. Suppose a real phase $\psi$ has $|\psi''|\ge B_3^{-1}$ and derivatives of orders two through eight bounded by $B_3$. Let $a\in C_c^4(I)$ have norm at most $B_3$ with support distance at least $B_3^{-1}$ to the boundary. Uniformly in $\lambda\in\R$ and $T\ge1$,
+\begin{align}
+ &\sqrt T\int_I a(v)e(T(\psi(v)-\lambda v))\dd v\notag\\
+ &\quad=
+ \frac{a(v_0)e(T(\psi(v_0)-\lambda v_0)+\sgn(\psi'')/8)}
+      {\sqrt{|\psi''(v_0)|}}
+ +O(B_3^C/T),\label{eq:quantstation}
+\end{align}
+where $\psi'(v_0)=\lambda$, using zero for the leading term when there is no such point. Here $C$ is numerical.
+
+When the point exists use the single change of variable
+\[
+       z=(v-v_0)\left(2\int_0^1(1-t)|\psi''(v_0+t(v-v_0))|\dd t\right)^{1/2}.
+\]
+This gives exactly the signed quadratic phase plus the constant. Its change-of-variable derivative is at least $B_3^{-3/2}$ since it equals $|\psi'(v)-\lambda|/|z|$ away from $v_0$. The derivatives of the change and its inverse through order five are bounded by $B_3^C$. The transformed amplitude $a_1$, extended by zero, has $C^4$ norm and support length bounded by $B_3^C$. Therefore
+\[
+                 \int |\eta|^2|\widehat a_1(\eta)|\dd\eta
+                     \ll \|a_1\|_1+\|a_1^{(4)}\|_1 .
+\]
+The damped Gaussian formula used for \eqref{eq:station}, replacing $e(\mp\eta^2/(2T))$ by one, gives \eqref{eq:quantstation}. Without a stationary point $|\psi'-\lambda|\ge B_3^{-2}$ on the support and two integrations by parts suffice. This proof includes points crossing the support boundary.
+
+By Section~\ref{sec:analytic} this applies in both directions with $B_3=L^A$. On a packet whose enlarged band misses $\xi$ the derivative gap on the support is at least $L^{-A}\br{\xi}$, using the chart margin and, for sufficiently large $|\xi|$, the bound $|\xi|/2$. In the forward transform with prefactor $T$ integrate by parts $N+2$ times, replacing the amplitude at each step by
+\[
+                    -\frac1{2\pi iT}\partial_v\left(\frac{a}{\psi'-\xi}\right).
+\]
+There is at least one reciprocal gap per step and no differentiated factor of $\xi$. Summing the counts gives $|\widehat G|+|\widehat f|\le L^A T^{-N}\br{\xi}^{-N}$ off $\Gamma$ with $A$ enlarged if necessary. The same bounds suppress the terms from other bands on any given band. Equations \eqref{eq:station} and \eqref{eq:quantstation} yield the required estimates there, including the $O(L^A/T)$ remainder after division by $\sqrt T$. This justifies all the polynomial bounds for \eqref{eq:unifinv} and \eqref{eq:return}.
+
+\subsection{The higher orders of decay}
+For a torus error of order $m_1$ in \eqref{eq:griderror} take $s=m_1+d+2$ Fourier derivatives in the time grid envelope. We have
+\[
+          |\widehat g(\eta)|\le C_s(1+\|\eta\|_\infty)^{-s}
+\]
+where $C_s$ can be taken to be $2^s$ times a numerical factor times the sum of the $L^1$ norms of $g$ and its order-$s$ pure coordinate derivatives. In \eqref{eq:poisson} all terms except one nearest lattice point cost at most
+\[
+                  C_s\,3^d 2^s B_1^{-s}\sum_{j\ge1}j^{d-s}.
+\]
+Indeed shell $j$ about the nearest point has at most $(2j+1)^d$ points of scaled distance at least $jB_1/2$. This proves the full-torus bound even at ties and at punctures. The coefficients in \eqref{eq:griderror} are estimated with this order. Inverting each translation only uses \eqref{eq:quantstation}, independent of $s$. Take $m_1=\lceil2D(C'+10)/\tau\rceil$ in \eqref{eq:griderror} to obtain a total error at most a fixed factor times $L^{-10}$.
+
+The digit weights in \eqref{eq:actualmask} have bounded derivatives in the original digit coordinates from Section~\ref{sec:analytic}, since their partition denominator is at least one. In unit-period coordinates the cost $P_j$ per derivative is polynomial. The order $m+3$ per coordinate in Section~\ref{sec:geometry} can be set after the algebraic norm exponents are known. The same holds for the angular derivatives through $m+3$, since $V_1$ is a smooth bump. The constants in the Taylor approximation for \eqref{eq:harmonics} use the absolute kernel moment of order $j$, bounded by $j+2$ integrations by parts in the fixed smooth multiplier. Given an error exponent $A$, take for example $j=100\lceil A+10\rceil$ and an angular tail order above $(A+10)/\sigma+10$, increasing for fixed derivatives if necessary. This has the claimed polynomial dependence on finitely many derivatives of $W$ of the required orders. In \eqref{eq:weakf} only four such derivatives are used.
+
+\subsection{Counting the height}
+Here we collect the dependencies, including the order in which further estimates may be requested.
+\begin{enumerate}
+\item The finite counts, explicit inverse separation factors and the exponents in Section~\ref{sec:parameters} are in $\cH_4$. The preliminary orders and all inputs for the smooth estimates fit in the $z\in\cH_5$ of Section~\ref{sec:analytic}. In particular the number of original convolution factors, depth, dimensions and number of monomials are at most $z$ after increasing it within that class.
+\item One use of \eqref{eq:book} covers the derivative estimates, inverse and stationary phase factors, and all losses on the leading terms. The length of each chain is at most a polynomial in $z$. This includes applying the derivative and product bounds at every depth of the tree, and using the explicit power-sum inverse one time at any one stage. Thus the resulting constants and exponents, including $C'$ of \eqref{eq:griderror}, can be majorized in $\cH_7$.
+\item The high torus orders $m_1,s$ fit in $\cH_8$. A further application of \eqref{eq:book} bounds their costs in $\cH_{10}$. The mask approximation orders for any of the demands so far have reciprocals of $\sigma$ and prescribed powers already bounded. The formulas for these orders and one more application of \eqref{eq:book} fit in $\cH_{12}$. These high orders enter the fixed factors and error estimates only. They do not enter the power to be beaten in \eqref{eq:griderror}, the powers of $U$ or the choice of tree.
+\end{enumerate}
+
+This argument allows further fixed comparison demands made after the analytic estimates. To see how they enter, first fix $A_1,\alpha,K$ in Proposition~\ref{prop:real} for the basic bounds and the low derivative orders, including the band counts and the concentration bound. One may decrease $\alpha$ or increase the exponents in the bounds by fixed amounts. For example, take the measure exponent smaller than half the minimum of the positive gains in \eqref{eq:bandwidth} and \eqref{eq:holes}. The block calculations in Sections~\ref{sec:coarse}--\ref{sec:ordinaryend} use fixed operations on these powers, the reciprocal gains and the requested final leakage. The fixed powers for the signal use the low-order mask bounds first, then prescribe higher-order approximation as in Section~\ref{sec:waves}. Likewise the triple estimates use the local inverse bound first and the comparison and block orders in Section~\ref{sec:terminal} afterwards. A smaller requested leakage can be imposed in the ordinary argument once the signal demand is known. For the signal exponents in Section~\ref{sec:waves} the order is $B_1^{\rm sig}$, then $B_0$, then $B$. Here $B_1^{\rm sig}$ denotes the $B_1$ of that section, unrelated to the grid factor $B_1=H/p_0$. Once $B$ is fixed, choose $F>B+2$ before the fine selection exponent $F_1$, and $A_5>B+2$ before the terminal block exponent $D_R$. The coarse rank exponent $M_1$ used to choose $\kappa$ in Section~\ref{sec:fine} is numerical. Only its fine counterpart depends on the later choices. The powers controlling the weak bound and the basic spectral estimates do not increase when a smaller leakage is requested. In these steps there are a bounded number of rounds of choices of powers, moment and derivative orders, independently of the number of updates used within a round. Higher orders for the masks cost a further use of the last bound, retaining fixed powers of the corresponding cutoff derivative norms in the estimates. The smooth cutoffs can all use the same scaled bumps. These additional choices therefore require only a bounded increase of height. In particular no derivative order or comparison power is chosen by iteration through a number of steps depending on the last scale.
+
+\subsection{Taking the final parameters}
+Let $Z_0\ge X$ bound all constants, exponents, reciprocal positive margins and thresholds needed for the finite inequalities. We can take $Z_0\in\cH_{12}$ for the basic analytic calculation, increasing the numerical height for additional demands as just described. Put $Y=\exp(Z_0^5)$ and take a prime $Y<p_0\le2Y$ by Section~\ref{sec:parameters}. Form $B_1,H,L$ as in Section~\ref{sec:powers}. Then
+\[
+ Y\le L\le(2Y)^{2D},\quad \log L\ge Z_0^5,\qquad
+ L^{Z_0}\le\exp\big((\log L)^2/Z_0^4\big).
+\]
+The prime thresholds hold for the spatial fields since their scales are at least $L^\gamma$, with $1/\gamma$ and $100(4J^2+5)^2$ covered by $Z_0$. For a required divisor $d_T\le L^{Z_0}$, including any largest prescribed dyadic block length, use
+\[
+                  T=d_T\left\lceil\frac{\exp((\log L)^2)}{d_T}\right\rceil.
+\]
+This gives \eqref{eq:time}. Every loss $Z_0 L^{-1/Z_0}$, even multiplied by $(1+\log L)^{Z_0}$, is smaller than $Z_0^{-2}$ for large $Z_0$, and $L^{Z_0}T^{-1/Z_0}$ is smaller still. The same choice absorbs $\exp(Z_0(1+\log\log L)^3)$ against $L^{-1/Z_0}$ and $L^{Z_0}$ against $T^{-1/(Z_0(1+\log\log L)^2)}$, since $Z_0^2(1+\log\log L)^3=o(\log L)$ uniformly in this range. These comparisons include the slowly changing bounds in the signal argument and the terminal refinement.
+
+For the basic choices $\log L\le2D(Z_0^5+\log 2)$ and $\log T$ belong to $\cH_{12}$. Hence $L,T\le\exp_{14}(X)$ for sufficiently large $X$, using $X^C<\exp X$. Taking $\ep$ sufficiently small for the earlier data gives $X\le2/\ep$. Further elementary demands increase this height by at most a numerical constant. In particular there is a numerical $h_0$ as required in Section~\ref{sec:model} and used for \eqref{eq:growth}. The only use of this height at the early choices is the numerical bound on the number of coarse stages. The height estimate is independent of the values of those early choices.
+
+\begin{proof}[Conclusion of the proof of Proposition~\ref{prop:real}]
+Make all choices in the order above. The estimates on the cumulative convolution give a normalized sup error bounded by $C L^{-\eta_0}+L^A T^{-1/2}$ by \eqref{eq:gains} and the grid error bound, tending to zero. Section~\ref{sec:assembly} gives the claims for the ordinary remainder, variation and local approximation. The frequency and mask properties follow from Sections~\ref{sec:auxiliary}, \ref{sec:separation} and~\ref{sec:geometry} with the polynomial costs just verified. This proves the proposition and completes the construction used in Proposition~\ref{prop:finite}. The transfer of Section~\ref{sec:transfer} now gives Theorem~\ref{thm:main}.
+\end{proof}
+
+\named{Scope and related preprints}
+Our companion preprint \emph{Small mean squares at exceptional cutoffs in the binary Erd\H{o}s--Fuchs problem} also uses the delayed square root and the finite-field masks of this paper. It estimates an integral, and gives separate control of the single-point counting function. The present supremum estimate would imply the mean-square and increment conclusions directly. It needs uniform inversion, a different rounding argument and the later corrections with triples. Sections~25--29 here and Sections~4--8 there share substantial parts of the argument and text, including the localization proof.
+
+The antidiagonal argument in Section~\ref{sec:covariance} shares the sign comparison, opposite translations and parts of the text with Section~2 of our preprint \emph{A sharp inverse to the binary Erd\H{o}s--Fuchs theorem}. Here we need the more general matrix $W$ and a comparison with the diagonal. The separate finite Lean verification for the inverse problem does not establish this version.
+
+Ruzsa~\cite{R} and Yang and Zhao~\cite{YZ} give global constructions with logarithmic factors. The manuscripts~\cite{Unequal} separate frequencies for two different positive integer weights. The two factors here have identical dilations. For a different counting convention, see the manuscript directed by Garc\'ia-Arg\"uelles~\cite[pp.~1--4, 7--8]{GA}, which studies unordered pairs and extends the exponentially weighted inverse estimate to labelled pairs. It cites unpublished work on sharp cutoffs and close pairs \cite[pp.~4 and 21, reference 17]{GA}. The latter citation gives no theorem statement from which to judge overlap.
+
+\clearpage
+\named{Contributions and verification}
+Sepehr Karimi directed this research.
+OpenAI Codex (GPT-6.3 Astra) developed the mathematical argument, wrote the Lean files,
+drafted the manuscript and conducted the internal AI reviews and literature searches.
+The local Lean checks cover the reduction, results on the set of slopes and selected finite Fourier identities. The latter checks in \texttt{Line.lean}, shared with the mean-square preprint, concern line sums and the phase formulas under their stated hypotheses.
+The key existence proof for finite configurations requires mathematical review.
+These checks do not establish priority or substitute for independent review.

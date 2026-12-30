@@ -1,0 +1,48 @@
+\section{The actual discrepancy after ordinary rounding}\label{sec:ordinaryend}
+
+It remains to prove the weak bound on $D$ itself, and the small mean square bound on $D_\circ$. The strong estimates for the individual coefficients of $D_\circ$ would give no automatic bound on the coefficients from a reserve change. We work with the actual changes separately.
+
+\subsection{Mean squares}
+Decompose the cumulative $D$ as a sum of active changes, reserve changes and the final individual draws, with the latter included among the active changes for $D_\circ$. In the fine selection split the active change into its good and residual tags. More precisely, let $v_i$ be the starting law for a label and $v_i^u$ the law prescribed by outcome $u$ of its unit. For a tag take the sum of
+\[
+             (p_u^{\rm end}-p_u^{\rm start})(v_i^u-v_i)
+\]
+over outcomes with that tag and then take the cumulative. This convention centers the location scores on the original marginals. All these increments have bounded sup by overlap. All tag computations are within one stage, conditional on its starting laws.
+
+Let $G$ denote an active cumulative increment, with or without a tag, and suppose the input sum of individual variances is $\le\eta T$. We have
+\begin{equation}\label{eq:rms}
+                   \E\|G\|_{0,T}^2\ll_W\sqrt\eta .
+\end{equation}
+Indeed the probability vectors, including along stopped paths, have the initial vectors as means. Apply Jensen to the ending and starting sums separately, setting unused scores to zero for a tag. The total integral of the squared contribution of one label has expectation bounded by a constant times
+\[
+     \int \Var(\ind_{Y_i\le t})\dd t=\tfrac12\E|Y_i-Y_i'|
+\]
+for independent draws of the initial law. This uses Jensen once more for a draw from a prescribed law. Use overlap across labels, the total count $O(T)$ and Cauchy--Schwarz. The final draws obey the same estimate. For the residual tag alone the expected normalized squared norm is also $O_W(\sqrt{\delta_{\rm bad}})$ by the initial weight and total support widths. Consequently outside a set of probability $o(1)$ the squared norms are bounded by $C_W\eta^{1/4}$, or $C_W\delta_{\rm bad}^{1/4}$ for the residual tag. If the latter weight is zero the tag is absent. Summing the norms, using the bounded number of stages, gives the last estimate of~\eqref{eq:Dsmall} with, for instance, $c_0=1/10$. The deterministic cap estimates give the other bounds there.
+
+\subsection{Variance parameters for the nets}
+Consider $\int G\varphi$ for an arbitrary real $L^2$ test. The range of an individual score on label $i$ is at most $u_i=\int_{I_i}|\varphi|$, and
+\[
+                       \sum_i u_i^2\le W^2\|\varphi\|_2^2.
+\]
+A score centered at the incoming law has absolute value at most $u_i$. We list sufficient $A_2$ for Lemma~\ref{lem:net}.
+
+\begin{enumerate}
+\item For a coarse active change take $A_2=C_W$ by the independent range bound and Lemma~\ref{lem:producttail} with $K_1=4$.
+\item For a reserve change use $A_2=V^{C'}$ by the operator and duration estimates in the proof of~\eqref{eq:reservenet}. Its actual norm is at most $O(V^{-E_1+C''})$ by the cap, with the two exponents $C',C''$ chosen before $E_1$.
+\item For the good tag in the fine selection take $A_2=C_W H^4$. First work on a single $R$-block before restriction of outcomes, applying the quantile-to-cell maps to the original Brownian samples. The statistic centered at the incoming laws has mean zero. By~\eqref{eq:heatprod} and the range bound its exponential moment at $s$ is bounded by $\exp(C_W s^2 H^4\sum_i u_i^2)$ with the sum local to this block. Indeed each driver has at most $C_W H^4$ labels, so one can square the sum of their ranges at this cost.
+
+Condition on acceptance, of probability at least $1/2$, and use zero for the other tag. The absolute tail around zero retains the Gaussian bound with a constant prefactor. After centering, an exponential moment estimate of the same form with a changed constant follows. In detail, if $\Prob(|X|\ge t)\le C\exp(-t^2/B)$, the independent difference $X-X'$ has tail at most $2C\exp(-t^2/(4B))$. Its even moments of order $2m$ are at most $2C(4B)^m m!$. Expand the exponential, use symmetry and $(2m)!\ge(m!)^2$, and apply Jensen to pass to $X-\E X$. This proves the assertion, also trivially if the original variance parameter is zero. Multiply the estimates for independent block choices and apply Lemma~\ref{lem:producttail}.
+\item For the residual tag use $A_2=C_W(1+R)$. For each block bound the absolute score by $\sum_i u_i$ there. By overlap,
+\[
+            \left(\sum_i u_i\right)^2\ll_W
+                     (R+1)\int_{\text{enlarged block}}|\varphi|^2 .
+\]
+Use bounded multiplicity of the enlarged blocks and the same product lemma.
+\item For the final draws take $A_2=C_W A_4$ by summing squared ranges over independent drivers as above.
+\end{enumerate}
+
+In each case $A_2\|G\|_{0,T}^2$ is bounded by a numerical constant on the indicated events, after absorbing fixed losses by taking the scales large. In particular use $H^4\eta^{1/4}=o(1)$ at the fine stage, $R\delta_{\rm bad}^{1/4}=o(1)$ and $A_4 L^{-F_0/4}=o(1)$. The deterministic reserve bound works with the chosen large $E_1$. Lemma~\ref{lem:net} and interpolation now give~\eqref{eq:weak} at exponent $1/4$ after addition of these boundedly many contributions. The loss is polynomial in the mask derivative bounds through order four with the remaining constants fixed before $w$, as required.
+
+\begin{proof}[Conclusion of the proof of Proposition~\ref{prop:ordinary}]
+Take a path satisfying the preceding estimates. Such a path exists since the total failure probability tends to zero. In summing conditional estimates one halts globally at the first failure. The joint net estimate~\eqref{eq:reservenet} was taken from the start. The draws give unit atoms with the reserved triples unchanged, and only the unused part at the right remains unrounded. By~\eqref{eq:stage}, \eqref{eq:rows}, \eqref{eq:finespecial} and Section~\ref{sec:last} we obtain~\eqref{eq:orderror} and the weighted supremum in~\eqref{eq:Dhat}. The number of band coefficients is $O(T L^{-\alpha}+L^{A_1})$, and each has size $o(L^{-F-2})$, giving the asserted leakage. The logarithmic modulus was proved for $D_\circ$ in Section~\ref{sec:last}. We have just proved the remaining estimates. All shortenings of the initial range through $T/3$ leave room for a fixed margin past $T/4$.
+\end{proof}

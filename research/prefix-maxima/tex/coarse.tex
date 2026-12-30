@@ -1,0 +1,59 @@
+\section{Coarse concentration of the individual laws}\label{sec:coarse}
+
+\subsection{Scales and input for one step}
+Start with $V_-=\ep^{-1}$. For each new coarse parameter $V$ take
+\[
+             V\ge V_-^{C_0},\qquad V\le L^\kappa ,
+\]
+where $C_0\ge20$ is numerical and $\kappa$ is small. We will maintain the bounds
+\begin{equation}\label{eq:coarsein}
+   \sum_i\Var Y_i\le C T/V_-,\qquad
+                 v_i\ge c V_-^{-6}\text{ on }I_i .
+\end{equation}
+These hold at the start by Section~\ref{sec:selection}. Density lower bounds throughout are almost everywhere. Put $\eta=C/V_-$.
+
+Use a grid with dyadic spacing $h\asymp V^{-16}$, omission exponent $b_0=8$ in Section~\ref{sec:selection}, and superblock length dyadic in $[V^5,2V^5]$. Omit from virtual participation labels narrower than $V^{-4}$ and those with midpoint in the omitted region. The sum of squared widths of these labels is $O(TV^{-4})$. Indeed the sum of all widths is $O(T)$, and the boundary estimate for wider labels is $O(TV^{-8}+V^{13})$ by overlap. The early omission contains $[0,1]$ with ample room. Each unit of length meets $O_W(V^4)$ participating supports by the same overlap argument after a bounded enlargement.
+
+\subsection{A lower histogram}
+On each whole grid cell within $I_i$ take the essential infimum of $v_i-V^{-6}$ for the incoming density of a participating label. Take zero on all other cells. This gives a nonnegative step density $v_i^\circ\le v_i$, with mass $\lambda_i$. We have
+\begin{equation}\label{eq:histogram}
+                 \sum_{\text{participating }i}(1-\lambda_i)
+                                      \ll TV^{-4}.
+\end{equation}
+We give details to allow arbitrarily high densities on some of the small intervals.
+
+On $[1,T]$ the original ordinary density has total variation as a function at most $C(1+\ep^{-4})T$. Use the monotonicity of $b$, the integral estimate for $f'$ in Proposition~\ref{prop:real} and $O(T)$ translated profiles of fixed variation. The sum of the essential suprema over consecutive units there has the same bound, by adding integrals to variations. Restrictions to the sharp pieces do not increase the sum of internal variations, apart from the two jumps of a sharp piece within a larger anchor. The additional jumps cost the same order by the bounded number of anchors meeting a unit interval. The uniforms on the enlarged intervals satisfy the bound as well. For clarity, the local supremum used as an envelope for all label densities is that of the sum of the initial densities, bounded by $p_o$.
+
+At each previous stage of scale $S$ the change on an affected label is a step function of measure variation $O(1)$ on a grid of spacing comparable to $S^{-16}$. Its sup and total variation as a function are $O(S^{16})$. This includes the reserve changes, and at most $O_W(S^4)$ affected intervals meet a unit interval. Thus the combined internal variations and sum of the local envelopes are bounded by $CTV_-^{21}$, including earlier stages. Here it is enough to have a numerically bounded number of stages. For the histogram loss, whole cells cost at most $h$ times the internal variation, apart from the designated floor. The floor costs $O(TV^{-6})$. At the two endpoints of a participating interval use the local supremum times $h$, counting at most $O_W(V^4)$ endpoints per unit. The total remaining cost is
+\[
+                   O(TV^{-16} V^4 V_-^{21})=O(TV^{-4}).
+\]
+This proves~\eqref{eq:histogram} without a dependence of the mesh exponent on itself.
+
+\subsection{One stage and the contacts for the next}
+With probability proportional to its histogram mass choose one cell for each participating label. A possible outcome replaces $v_i^\circ$ by $\lambda_i$ times the uniform probability on that cell, keeping the residual $v_i-v_i^\circ$. If $\lambda_i=0$ leave the label alone. These prescriptions have precisely the incoming barycenters. They satisfy~\eqref{eq:Acompare} with $A_3=1,\eta_0=0$ by Jensen. Each possible outcome has variance $O_W(h^2+1-\lambda_i)$. There are polynomially many choices per label. Run Sections~\ref{sec:selection}--\ref{sec:walk} on these units.
+
+Request at most $TV^{-4}$ timeouts, minority weights at most $V^{-5}$ per completed label, and reserve movements with measure variation at most $V^{-6}$ per anchor and sup density change at most $V^{-6}/2$. The root survivors number $O(TV^{-5})$. On bounded supports the change of variance costs at most a constant times the variation of the signed change of law, by centering at one endpoint. Including all errors,~\eqref{eq:histogram} yields $\sum_i\Var Y_i^{\rm new}\ll TV^{-4}$, enough to recover~\eqref{eq:coarsein} with $V$ in place of $V_-$. The floor is at least $V^{-6}/2$.
+
+For contacts, begin with the range through $T/3$ in~\eqref{eq:real}. After each stage we can shorten the observation interval by a fixed large length, reserving room for all tests within distance 10 of its new endpoint. The initial estimate~\eqref{eq:contact} for $\nu=p$ follows by differences. After any successful coarse stage,~\eqref{eq:meanlog} summed over stages gives the logarithmic term of~\eqref{eq:modulus} for $D_\circ$. The caps give the same estimate with a bounded additional constant for $D$. Thus $\chi_0*D$ is bounded by direct integration through distance one and integration by parts in the tail. By~\eqref{eq:rows} and~\eqref{eq:stage} we have $p*D=O(\sqrt T)$ and $\Phi=O(\sqrt T)$, including earlier stages. Expand
+\begin{equation}\label{eq:newcontacts}
+       ((\nu+p)*(\nu+p))([0,t])
+              =4(p*p)([0,t])+4(p*D)(t)+\Phi(t).
+\end{equation}
+Taking differences gives the contact bound for the next stage, including intervals touching zero. Constants depending on earlier fixed data multiplying $\sqrt T$ can be absorbed by $T^{2/3}$. All contacts used during a stage in the product variance estimate are those at its start.
+
+\subsection{Number of stages}
+The coarse exponents, including $M_1$, can all be fixed numerically. In particular the estimates on reserve samples of $f$ are needed only at the fine stage. At coarse stages fixed constants from earlier data can be absorbed in fixed powers of the first scale, by making $\ep$ sufficiently small. Choose $\kappa<\alpha/(10M_1)$, subject also to the smaller restrictions in Section~\ref{sec:fine}. The $O(T L^{-\alpha}+L^{A_1})$ exact frequency rows then fit into $\lfloor r/64\rfloor$ for all coarse stages. While $V_-<L^{\kappa/C_0}$, take
+\begin{equation}\label{eq:growth}
+          V=\min\{\exp(V_-^{1/10}),L^\kappa\},
+                  \qquad \text{then replace } V_-\text{ by } V.
+\end{equation}
+We can arrange $L^{\kappa/C_0}>\ep^{-1}$. The growth requirement holds for large initial scale. By~\eqref{eq:stage} the normalized cost per stage is $O(V_-^{-3/40})$ with the old $V_-$. Two uncapped iterations dominate one exponential for sufficiently large argument. Thus at most $2h_0+1$ stages are required by the numerical height bound in Section~\ref{sec:model}. This is the use of an upper bound on the rate of growth of $L$. In particular the early constant in the sum of~\eqref{eq:meanlog} is numerical. The total costs in~\eqref{eq:stage} tend to zero.
+
+The incoming data for the fine stage now satisfy
+\begin{equation}\label{eq:finein}
+          \sum_i\Var Y_i\le \eta T,\qquad
+          \eta=L^{-\kappa/(2C_0)},\qquad
+          v_i\ge\lambda=L^{-7\kappa}\quad\text{on }I_i.
+\end{equation}
+The cost gained in this way must suffice even when $\log L$ is large compared with every fixed power of $\ep^{-1}$.

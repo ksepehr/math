@@ -1,0 +1,29 @@
+\major{I\quad /\quad THE FINITE CONSTRUCTION}
+\section{Where the error comes from}\label{sec:strategy}
+
+Take $T$ large. For a positive measure $\nu$ on $[0,T]$, the cumulative
+\[
+                 (\nu*\nu)([0,t])
+\]
+is the number we wish to control. The model density $b(t)=\sqrt{T/(\pi t)}$ for $0<t\le T$ has $(b*b)([0,t])=Tt$ by the beta integral. Its cumulative $B(t)=2\sqrt{Tt/\pi}$ is far from integer-valued on much of the interval. Rounding $B$ to steps creates an error of exactly the scale that we want to beat.
+
+Suppose instead that we have a positive density $p=b+f$ whose convolution still gives the correct cumulative to high accuracy, but whose own cumulative is very close to an integer for most times. This makes it possible to change $p$ to a sum of unit point masses with a cumulative change $D$ of small root mean square. Writing $\mu=D'$ for the signed change of measure, the normalized change of the pair count is exactly
+\begin{equation}\label{eq:identity}
+       2\chi_0*D+\frac{2 f*D+\mu*D}{\sqrt T},\qquad
+       \chi_0(t)=\frac{\ind_{t>0}}{\sqrt{\pi t}} .
+\end{equation}
+The identity is on $[0,T]$ and includes the diagonal. Throughout, cumulatives include the right endpoint. For signed measures the last term means integrating the cumulative of one copy against the other.
+
+\named{Why the square-root kernel needs a second idea}
+We can keep the numerator of the fraction in~\eqref{eq:identity} small compared with $\sqrt T$ at all thresholds, and also make $D$ small in mean square. Even so, a rounding error of one unit over an interval of length one can change $\chi_0*D$ by a constant there. A bound on the average cost allows rare intervals of this sort. A bound for the maximum must account for all of them.
+
+We therefore keep part of $p$ in the form of triples, with a joint law allowing a small displacement of each point while fixing their sum. We round everything else first. We arrange that the cumulative $D$ of this first change has enough cancellation on long intervals to truncate $\chi_0$ at a fixed distance. After smoothing we can model the needed correction by a third derivative $J'''$ whose primitive $J$ has small Fourier mass in a sense made precise below.
+
+\named{How a small movement can cancel a large error}
+We use the freedom within triples to add $U''$ to their combined density. The quadratic part of the resulting normalized pair change is $(U*U)'''/\sqrt T$. A small function on a long interval can have a substantial convolution at particular points. In Fourier coordinates the desired operation is a square root. Taking a square root leaves independent choices of signs, which we use to keep the linear interactions and the movement of each triple small. The support constraint on $U$ requires two different families of smooth windows on the reserved triples. An error from correlating the signs reappears as a new, smaller target. Iteration handles the successive errors. Finally we convert the corrected triples to actual triples of points. This last step uses the same correction mechanism on the error caused by correlations in the choice of positions.
+
+\named{Why the density can look like a staircase}
+There is substantial freedom in a convolution square when only its beginning is observed. In Fourier space we build a square root from terms with different time delays. Products that would spoil the square in the observed range cancel algebraically. Terms beyond the cutoff have no stationary point there. Some of the terms introduced by this algebra would lead to negative density. Frequency digits indexed by the lines of a finite plane direct the large terms into narrow regions in time. A new set of lower frequencies supplies positive density in those regions. The successive corrections occur later and the procedure terminates after finitely many levels. The positive part that is left has a cumulative close to a staircase and contains the required triple profiles.
+
+\named{Why the rounding is dependent}
+There are order $T$ thresholds already at unit spacing. Independent sampling would introduce a loss depending on $\log T$ for simultaneous control. We use random walks on probabilities. When a threshold is close to its budget, subsequent steps must annihilate its linearized change. This takes out few directions but can create a systematic error in the quadratic part. For the ordinary points we compensate using an additional covariance on a small amount of movable density. The relevant matrix has entries depending on the sum of the indices, so the needed compensation concerns sums on antidiagonals. For the triples we can compensate by a smooth signal as above. Only after uncertainties have been made sufficiently small do we use a final union bound over thresholds.

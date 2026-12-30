@@ -1,0 +1,119 @@
+\section{The variance of a changing quadratic test}\label{sec:product}
+
+Our quadratic test at a fixed threshold is
+\[
+          \Phi(t)=(D'*D)(t).
+\]
+In the stages of Section~\ref{sec:selection} the measure changes have densities. The linearized change in a measure direction $\omega$ is
+\begin{equation}\label{eq:directgrad}
+                        2\int D(t-y)\dd\omega(y).
+\end{equation}
+The gradient depends on earlier choices. This section bounds the accumulated variance at the scale of an independent experiment at the \emph{start} of the stage. The drift is a separate issue.
+
+\subsection{The independent experiment}
+At stage start let $\nu=p+D'$ be the current measure, including the unchanged parts. Suppose
+\begin{equation}\label{eq:contact}
+  \sum_i\Var Y_i\le \eta T,\qquad
+  ((\nu+p)*(\nu+p))([t-h,t+h])\le C(hT+T^{2/3})
+              \quad(0<h\le 10).
+\end{equation}
+Here $Y_i$ is drawn from the current individual law. We will have $V^{-C}\le\eta\le1$. Contacts near an endpoint use a margin on the preceding estimates. We will allow constants in the variance bounds to depend on the fixed contact constant.
+
+Let $Z_i$ be the random change in the individual law at one outcome, with zero expectation. An actual draw of a unit point mass is allowed. First consider all individuals independent and take independent copies of the changes even for two individuals that in the actual algorithm share a unit. Then
+\begin{align}
+ &\sum_i\E\left|\int D(t-y)\dd Z_i(y)\right|^2\ll_W
+                (h+\eta/h^2)T+T^{2/3},\label{eq:indone}\\
+ &\sum_{i\ne j}\E|(Z_i*Z_j)((-\infty,t])|^2\ll_W
+                (h+\eta/h^2)T+T^{2/3}.\label{eq:indtwo}
+\end{align}
+
+For~\eqref{eq:indone}, by Jensen the variance for a random law with the prescribed barycenter is at most the variance for an actual draw $Y_i$. Use the difference of values at two independent draws $Y_i,Y_i'$. A separation larger than $h$ costs in total $O_W(\eta T/h^2)$ by the boundedness of $D$. Otherwise the squared difference is at most
+\[
+         2\|D\|_\infty(\nu+p)([t-Y_i-h,t-Y_i+h])
+\]
+because $D$ is the difference of their cumulatives. Integrate and sum, using that the sum of the individual initial laws is at most $\nu$.
+
+For~\eqref{eq:indtwo}, condition on the $j$th change and use the same two draws for $i$. In the separated case the difference of the two values of the cumulative of $Z_j$ can be nonzero only if one of the two reflected thresholds belongs to $I_j$. The cost after summing over $j$ is bounded by overlap. In the close case bound the squared difference by twice the total variation of $Z_j$ on the indicated interval of length $2h$. The expected variation is bounded by twice the initial law of $j$. This proves the second estimate.
+
+Now choose outcomes independently between units, permitting correlations within one. Suppose the changes in each unit obey, for arbitrary real individual scores $q_i$,
+\begin{equation}\label{eq:Acompare}
+   \E\left|\sum_i\int q_i\dd Z_i\right|^2
+   \le A_3\sum_i\Var q_i(Y_i)+\eta_0
+           \left(\sum_i\mathrm{osc}_{I_i}q_i\right)^2 ,
+\end{equation}
+where $A_3\ge1$. Either $\eta_0=0$ or the product of $\eta_0$ with all local polynomial losses below will be negligible. Using \eqref{eq:Acompare} twice bounds the sum of variances of the cross terms between different units by $A_3^2$ times the right side of~\eqref{eq:indtwo}, up to the stated errors. Indeed condition on the second unit to obtain a sum of independent first-label variances. Write these as two-draw differences and use~\eqref{eq:Acompare} on the other unit. This reduces to the independent point version of the same argument. Use~\eqref{eq:Acompare} once on the linear terms.
+
+Two distinct unordered pairs of units give uncorrelated cross terms, by independence and centering. They are also orthogonal to sums of single-unit functions. Terms involving the same unit twice contribute only from a polynomial neighborhood of $t/2$. Their total cost in sup is polynomial in $V$, since the participating label count per unit length is polynomial. This uses the zero total mass of every change. Consequently with $h=\eta^{1/3}$ the product-law variance of the terminal value of $\Phi(t)$ is at most
+\begin{equation}\label{eq:productbound}
+     C_W A_3^2(\eta^{1/3}T+T^{2/3})
+            +V^C(1+T\eta_0).
+\end{equation}
+The additive loss in~\eqref{eq:Acompare} costs at most a polynomial per interacting pair of units times $\eta_0$ because the individual scores from these interactions have polynomial oscillation. Only $T V^C$ pairs can interact. We count unboundedly dense portions separately when we make the last atomic choices.
+
+\subsection{Transferring this bound to the walk}
+In this subsection $i$ indexes units. Write a product-law test on outcomes $x_i$ as
+\[
+               F=\sum_i f_i(x_i)+\sum_{i<j}B_{ij}(x_i,x_j),
+                    \qquad B_{ji}=B_{ij}^\top ,
+\]
+up to a constant. We will use it for the terminal $\Phi$ in the independent experiment, with $f_i$ including the terms involving one unit twice. All entries are polynomially bounded in $V$. By expressing outcomes as signed differences from the fixed incoming laws, the boxes of interaction of $B_{ij}$ are localized to sums within a polynomial distance of $t$. Each unit has only polynomially many neighbors. In particular if a pair of units currently on the same scalar driver has $B_{ij}\ne0$, both lie in a polynomial neighborhood of $t/2$. The same argument applies to linear tests, with $B=0$.
+
+For the current probabilities $p_i$ define
+\begin{align*}
+ \Sigma_i&=\diag(p_i)-p_i p_i^\top,\qquad
+   g_i=f_i+\sum_{j\ne i}B_{ij}p_j,\\
+ V_1&=\sum_i g_i^\top \Sigma_i g_i,\qquad
+ V_2=\sum_{i<j}\tr(\Sigma_i B_{ij} \Sigma_j B_{ji}).
+\end{align*}
+The variance of $F$ under the product of these probabilities is $V_1+V_2$. Expand in indicator vectors centered by $p_i$ and use orthogonality of the parts indexed by distinct nonempty subsets of one or two indices. In particular both displayed terms are nonnegative. The derivative of the product expectation is the list $g=(g_i)$ on mass-preserving directions.
+
+Let $C$ be the instantaneous covariance in the full probability coordinates. Use~\eqref{eq:compare} with $K_1=4$. Write $\mathscr L$ for one half of the contraction of the Hessian with $C$, and put
+\[
+          \Lambda_1=\sum_i\sum_{j\ne i}
+                        \tr(C_{ii}B_{ij}\Sigma_j B_{ji}).
+\]
+We claim, with $E_0=V^{C'}(r+1)$, that
+\begin{align}
+ \mathscr L V_2&=-\Lambda_1+O(E_0), \label{eq:LV2}\\
+ \mathscr L V_1&=-\sum_i g_i^\top C_{ii}g_i+
+                \sum_i\tr(\Sigma_i B_{i,*} C B_{*,i})+O(E_0).
+                    \label{eq:LV1}
+\end{align}
+Here $B_{ii}=0$. The diagonal calculation uses $\mathscr L \Sigma_i=-C_{ii}$. Differentiating the two $g_i$ factors in the first term of the variance produces the full trace term in~\eqref{eq:LV1}. We keep all correlations there, even when two neighbors of $i$ share a driver.
+
+For clarity, factor $C=\sum_u uu^\top$ and put
+\[
+ h_i(u)=\sum_{j\ne i}B_{ij}u_j,\qquad
+ S_i(u)=\diag u_i-u_ip_i^\top-p_i u_i^\top .
+\]
+Along $p+tu$, the respective changes in $g_i$ and $\Sigma_i$ are $t h_i(u)$ and $t S_i(u)-t^2u_iu_i^\top$. Taking the quadratic coefficient shows that the omitted terms in~\eqref{eq:LV1} and~\eqref{eq:LV2}, respectively, are
+\[
+  2\sum_{u,i} h_i(u)^\top S_i(u)g_i,\qquad
+  \sum_{u,\,i<j}\tr(S_i(u)B_{ij}S_j(u)B_{ji}).
+\]
+Both expressions pair different units $i,j$ with $B_{ij}\ne0$. To bound them, pull each mixed form back to the scalar drivers. Its entries have polynomial bounds. In fact each first-order change of a probability vector per unit of scalar movement has $\ell^1$ norm at most two, and sums against a fixed probability vector have norm at most the entrywise maximum. The pulled back matrix has polynomial row and column sums in absolute value by the neighbor count. On separate drivers within a large block the covariance is $X-\diag X$, of trace norm at most $6r$ by~\eqref{eq:active} applied to $\id-X$ and its diagonal. Thus the contraction costs at most a polynomial times $r$. Between large blocks it vanishes. On a single driver with interacting units the restriction to the neighborhood of $t/2$ gives just a polynomial cost in total. This verifies the error $E_0$, increasing its exponent to absorb the number of blocks.
+
+By~\eqref{eq:compare},
+\[
+         \sum_i\tr(\Sigma_i B_{i,*} C B_{*,i})\le K_1\Lambda_1 .
+\]
+Consequently the nonnegative potential $U=V_1+K_1 V_2$ satisfies
+\[
+                   g^\top Cg\le -K_1\mathscr L U+O(E_0).
+\]
+This particular weighting avoids using a diagonal approximation to $C$ on pairs of neighbors.
+
+The first derivative of $U$ on each scalar driver is polynomially bounded by the same row count and $\ell^1$ argument. Since $X\le\id$, the variance sum for its linear increments is at most $TV^{C'}$, using total duration polynomial in $V$. Thus by~\eqref{eq:tail} their absolute partial sums are at most $T^{9/10}$ except with probability decreasing faster than every power of $T$. Use the mesh convention of Section~\ref{sec:prob} for the centered second-order terms and higher remainders. At tree changes or re-pairings the probability vectors do not jump. Summing and using $U\ge0$ gives, simultaneously for a polynomial number in $T$ of tests and at every stopping step, with probability $1-o(1)$,
+\begin{equation}\label{eq:producttransfer}
+         \sum \Delta\,g^\top Cg
+          \le K_1^2\Var_{\rm initial} F
+                  +V^{C'}(r+1)+O(T^{9/10}).
+\end{equation}
+The initial variance here is under the independent product law. For linear tests this argument applies without neighbor conditions and with $V_2=0$.
+
+\subsection{Actual and virtual gradients}
+For $\Phi$ the direct gradient~\eqref{eq:directgrad} evaluated at the virtual state of this stage differs from $g$ on the drivers only through same-unit terms. Indeed the product expectation uses independent probabilities between units and a linear expectation within each unit. The difference from the quadratic test of the barycenters involves only changes against themselves within a single unit. These terms and their first derivatives cost a polynomial near $t/2$ and vanish elsewhere. Restoring reserve movements of the current stage changes each driver gradient by at most $V^{-E_1+C'}$, by Section~\ref{sec:budgets}. Thus for the active linear part of $\Phi$ we may use twice the right side of~\eqref{eq:producttransfer} plus
+\[
+                   V^{C'} + T V^{-E_1+C'} .
+\]
+Here and below exponents of such polynomial losses may be enlarged, but are independent of $E_1,M_1$ when those choices are still pending. For a linear functional of the measure the active gradient needs neither correction.

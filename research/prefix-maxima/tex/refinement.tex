@@ -1,0 +1,69 @@
+\section{Refining the joint laws}\label{sec:refinement}
+
+\subsection{Candidate laws}
+Take
+\[
+ h_j=w2^{-j},\qquad \alpha_j=h_j^{1000},\qquad
+        \beta_j=\tfrac13+\tfrac{1}{3(j+1)}
+\]
+through $H=h_J\asymp(\log L)^{-40}$. The index $J$ is $O(1+\log\log L)$. At depth $j$ each triple law has a main part of mass $1-\alpha_j$ and an unused part
+\begin{equation}\label{eq:unused}
+        \alpha_j r+g_{i,j},\qquad
+        \int g_{i,j}=0,\qquad
+          \|g_{i,j}/r\|_{C^{8,\beta_j}}\le \alpha_j/100 .
+\end{equation}
+The ratio is extended by zero off the interior box where the perturbation is allowed. Initially put all of $g_i$ in this unused part and use the single main candidate $r$. We show how to pass to depth $j+1$, allowing a small number of triples to retain several main candidates.
+
+In one coordinate the spline in $r$ is a positive mixture of at most 52 half-size translates of itself. Expose the first binary digit of each of the 51 uniforms and group equal digit sums. At depth $j$ the left endpoints have spacing $2h_j/(3\cdot51)$ and there are at most $51\cdot2^j+1$ distinct translates. In two coordinates use the product refinement. Each child pair has a joint density supported on a rectangle of side $O(h_{j+1})$. It gives three positions each confined to an interval of length $O(h_{j+1})$. The sum of the positions is always $3z_i$.
+
+We also use densities obtained by multiplying these translates by a fixed ancestor factor and normalizing. The factor is bounded above and below by 2 and $1/2$, respectively, and has bounded $C^{8,\beta_j}$ norm at the current depth. Refinement commutes with multiplication by this same factor by weighting each child according to its integral. Thus normalizations telescope. The possible extra factor introduced at the transition from $j$ to $j+1$ is
+\[
+            1+\frac{g_{i,j}}{(\alpha_j-\alpha_{j+1})r}.
+\]
+This has the required bounds by~\eqref{eq:unused}. Older factors retain the required regularity since the exponents decrease.
+
+At a transition put $h=h_j$. Before any piece of the range is processed, do the following on \emph{every} triple.
+\begin{enumerate}
+\item Merge duplicates with the same ancestor and location. Mark one heaviest main candidate, resolve any ties by a fixed order, and refine the main candidates one level.
+\item Use $(\alpha_j-\alpha_{j+1})r+g_{i,j}$ as a further family by refining this law directly to depth $j+1$. This leaves $\alpha_{j+1}r$ unused for new corrections.
+\item Keep the children of the marked parent distinguished from the other candidates for the entire transition, even when two normalized laws coincide. Merge other duplicates with common ancestor and location. Freeze all candidate laws, changing only their weights until the next transition.
+\end{enumerate}
+This decomposition changes no measure. The number of slots per triple is $O((j+2)4^{j+1}+52^2)=O(h^{-3})$. We distinguish the main weights, called virtual, from the actual joint laws, which include the separate unused part. All corrections are made in the latter.
+
+The one-point densities of all candidates have $C^{8,\beta_j}$ bounds polynomial in $h^{-1}$ by scaling the degree-50 splines and using the factor bounds. This also applies to the third position by integration on lines. The difference of the one-point measures of any two candidates in a triple has mass and first moment zero. Consequently its second primitive $F_i$ from $-\infty$ vanishes outside the original pulse. It has $C^{10,\beta_j}$ norm bounded by a fixed power of $h^{-1}$ up to numerical factors, and $|F_i'|\le3$ everywhere. These are the columns used in Section~\ref{sec:localinverse}.
+
+\subsection{Pieces and comparisons}
+Partition $[a,b_*]$ in fractional time into pieces of length $v$ comparable with their distances from the nearer end, stopping at $v\asymp H^{3000}$. For example take successive dyadic annuli at each end, dividing each into eight equal parts. We can keep a fixed enlargement of every piece inside the interval and still have bounded overlap of the enlargements. Round the boundaries to the nearest complete $R$-blocks in physical time, harmless since $R/T=o(H^{3000})$. There are boundedly many pieces at any dyadic size and
+\begin{equation}\label{eq:pieces}
+           \sum_{\rm pieces}v^b(1+|\log v|)^m\ll_{b,m}1
+                         \qquad(b>0,\ m\ge0).
+\end{equation}
+The two omitted strips and all irregular triples account for $O_M(H^{3000}T+T/R+R)$ centers. These are counted as unfinished at every transition. They skip the virtual comparisons and retain their mixtures. They participate in the signal corrections through their unused parts.
+
+Process the pieces successively in one transition. In a piece first compare the children of each marked parent, moving weight between two at a time until one empties. Keep the survivor and compare against the next. This takes at most $52^2$ initial operations. Then compare the survivor against every other candidate in turn in a fixed order, again keeping each survivor. Take one comparison per participating triple in parallel in an operation, allowing empty slots. If an operation times out on a triple, leave it unfinished and skip further comparisons on that triple in this transition. It can participate again next time. At the end a finished triple has a single main candidate.
+
+A scalar change transfers that amount of probability between two candidates. With $F$ the corresponding list of signed second primitives on the current operation, apply to the actual measure the second derivative of
+\begin{equation}\label{eq:virtualtrip}
+                    G\,dz=(\id-\cR) F\,dz.
+\end{equation}
+The term $-\cR F\,dz$ is implemented by Lemma~\ref{lem:tangent} in the unused parts. Each output pulse is within an individual interior by the construction of the mask in~\eqref{eq:right}. A pulse may receive this correction while its own weights are changing. Every change preserves the mass and the centroid of its triple. The required smallness in~\eqref{eq:unused} will be verified throughout the walk.
+
+Put $x=hv$ and fix a sufficiently small numerical $\tau>0$, for instance $1/1000$. Use duration $C(1+|\log x|)$ per operation rounded up to stretches of length eight, with $C$ a sufficiently large numerical constant. Use a sign walk of mesh at most $T^{-300}$ and per-time covariance
+\begin{equation}\label{eq:projtrip}
+            C_z=\id_{\rm live}-\Pi_z,\qquad
+            \operatorname{rank}\Pi_z\le r_x=\lfloor T\exp(-x^{-\tau})\rfloor .
+\end{equation}
+Here $\Pi_z$ is the projection onto protected gradients restricted to live coordinates. We specify their list below. When $r_x=0$ we use no constraints. The step norm is at most $O_M(\sqrt T\,T^{-150})$. Freeze at distance $T^{-40}$ or less from an endpoint and move the remaining difference to the exact endpoint in the raw weights alone. These deterministic clamps cost $O(T^{-30})$ in total variation through all stages, since there are at most $T^{1+o(1)}$ of them. In estimates on probability weights we will allow this small deterministic error.
+
+\subsection{Three bounds on the virtual comparisons}
+Use an absorbing stop on a failed budget. The following estimates include the triggering mesh step and assign zero future survivors after a halt.
+
+First,~\eqref{eq:unfinished} gives $O_M(x^{6000}T)$ expected timeouts per operation on choosing the duration constant large enough. Indeed for sufficiently small $w$ one has $\exp(-x^{-\tau})\le x^{6000}$. Each scalar before its clamp is a martingale in an interval of length at most one, and the trace loss at a step is at most $r_x$. Summing over the $O(h^{-3})$ operations in each piece and using~\eqref{eq:pieces} gives $O_M(h^{5997}T)$. By Markov's inequality we can allow
+\begin{equation}\label{eq:unfintriple}
+                      h^{1500}T
+\end{equation}
+unfinished triples at the end of a transition including the omitted strips and irregular triples. Those deterministic omissions cost less than half the allowance for $L$ large. The failure probabilities sum to a quantity arbitrarily small with $w$. At the next transition the old exceptional count is at most $(2h_{\rm new})^{1500}T\le h_{\rm new}^{1400}T$. Initially there are no old exceptions.
+
+Second, on all operations \emph{after} the initial child comparisons allow total integrated covariance trace at most $h^{100}T$ per transition. For this estimate, each transfer of weights $p,q$ to $p+s,q-s$ increases the conditional expected sum of their squares by $2\E(s^2\mid\text{past})$ before the negligible clamp. After the initial comparisons each nonexceptional triple still taking part has a winner with mass $1-\alpha_j$. The deficit from the maximum sum of squares $(1-\alpha_{j+1})^2$ is then at most $2\alpha_j$. Charge one per old exception. A triple timing out in the initial comparisons takes no further part. Apply the square estimate to the executed later comparisons in each piece given their starting weights, including on halted paths. Thus the total expected integrated trace there is $O_M((\alpha_j+h^{1400})T)$ up to the negligible clamps. This gives the stated allowance, again with summably small failure. We stop on exceeding the allowance, with at most one negligible step of excess. To bound integrated active \emph{counts} in a piece we must add the total duration there times $r_x$.
+
+Third, track the total virtual main weight outside the marked children across the whole transition. This includes all the pieces, even those not yet processed. Internal child comparisons leave that quantity unchanged. It is nonnegative and is a martingale apart from the clamps, starting at most $O_M((\alpha_j+h^{1400})T)$ by the old exception count. Adding a deterministic upper bound on all clamp errors to the martingale without its clamp increments gives a nonnegative martingale dominating the quantity of interest. Its maximal inequality permits at most $h^{100}T$ weight outside the marked children, with summably small probability of failure. The mark always refers to the original parent even if an outsider wins. Neither the inverse correction nor the later signal changes enter the virtual weights.

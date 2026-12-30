@@ -1,0 +1,63 @@
+\section{Fitting phases to the model}\label{sec:packing}
+
+We must arrange that the sum of the unmodulated main angles, counted with their multiplicities, is $B(t)$ throughout most of $[0,T]$. The angles of ordinary curvature must repeat identically on many cells. Most of the speed variation is handled by repeated pairs obtained from a Taylor polynomial. A final pair in each cell absorbs the remainder exactly.
+
+\subsection{Which angles are present}
+The auxiliary families of the next section have a fixed finite arrangement of cells, with small extensions at the two outer ends. On each cell they use pairs of quadratic angles with multiplicity three per angle. The sum of their speeds, including multiplicities, will be below $1/16$ everywhere. On a piece where the list of auxiliary cells present is fixed, let $A_{\rm aux}(t)$ be the sum of their unmodulated angles counting multiplicity. Use the full polynomials through all taper strips. Their opposite angle constants cancel. Write
+\[
+        h_{\rm aux}(x)=A_{\rm aux}'(Tx),\qquad H_{\rm aux}=h_{\rm aux}'(x).
+\]
+Here $h_{\rm aux}$ is affine, $H_{\rm aux}=O(\theta_a)$ is constant on the piece. Off all auxiliary cells these quantities are zero.
+
+Take $\alpha=\ep$ for the ordinary tree. In $[\ep,1]$ remove neighborhoods of all primary centers where a possible nominal arrival of this maximal tree equals one. Include the center itself and products of two retained terms at each node. The equations have form $h x=1$ with $h>0$ fixed. Cut also at every auxiliary cell endpoint. Subdivide the remaining pieces into sufficiently short closed intervals with disjoint interiors, allowing the omission of tiny pieces, with total loss $O(\ep)$ including the initial interval. Call the retained intervals primary, and write $\sigma_{\rm cell}$ for the length of any one of them. The selection within the ordinary tree can be made at any point in such an interval since it meets none of the tested equalities.
+
+Take the interval lengths so small that the grid displacement $O(\sigma_{\rm cell})$ after \eqref{eq:gridmult} and all time tapers of width $O(\ell)$, $\ell=\sigma_{\rm cell}/L$, respect the margins in Section~\ref{sec:taper}. The support bound uses no dimension-dependent factor. This keeps all wanted supports away from zero and one, and even the expanded translations in all omitted products beyond the observation range. Quantitative lengths will be given in Section~\ref{sec:parameters}.
+
+\subsection{Taylor expansion on digits}
+Fix the powers of Section~\ref{sec:powers}. Choose
+\[
+    m=\left\lceil10(C_o+10)/\delta\right\rceil,\qquad
+    D\ge100(m+10)/\delta,\qquad s=\lceil\delta D/5\rceil .
+\]
+Take $D$ the least such multiple of two and of the denominators of $\gamma,\delta,\tau$. In particular $s+m+1<\delta D/2$. In a primary interval use $L=H^D$ consecutive cells of length $\ell$. A center $x_j$ is the interval midpoint plus $\ell\sum_{i=0}^{D-1}H^i j_i$ with integral $|j_i|<H/2$. Write $x_*$ for this expression retaining only the top $s$ digits. Throughout a fixed enlargement of the cell,
+\[
+      x_j+u-x_*=u+\ell\sum_{i<D-s}H^i j_i=O(L^{-s/D}).
+\]
+Write $b_0(x)=1/\sqrt{\pi x}$, so $b(t)=b_0(t/T)$. Taylor expand $b_0'(x_j+u)$ at $x_*$ through degree $m$ in this sum, distributing each power. Both the error and its first $u$-derivative are $O(L^{-ms/D})=o(\theta_o)$. Indeed the arguments stay above $\ep/2$ and $ms/D>C_o+2$. Each monomial $g_{v,j}(u)$ depends only on the top $s$ digits and at most $m$ others. It and its fixed-order derivatives in $u$ are bounded as $L$ grows. Include one extra monomial identically zero.
+
+For each monomial fix the digits on which it depends, and fix one more if necessary to leave an even number $d$ of free digits. Varying the fixed values gives at most $L^{\delta/2}$ families for that monomial. Each family is exactly of the form \eqref{eq:cells}, with the fixed part absorbed in $x_0$ and $d\ge(1-\delta)D$. The number $n_0$ of ordinary members per cell, including the two residual members below, is at most $10(D+2)^{m+2}$ by direct expansion.
+
+Choose $M_1$ larger than ten plus twice the maximum of the absolute values of the monomials and their first derivatives. Give each monomial a pair of phases, both vanishing at $u=0$, with
+\[
+   f_{v,+,j}''=M_1(1+u)+g_{v,j}(u),\qquad
+   f_{v,-,j}''=-M_1(1+u).
+\]
+For the extra zero monomial subtract $H_{\rm aux}+\theta_o$ also from the second derivative of its negative member. Choose the initial speeds separately for each family. Both phases then repeat exactly throughout the family. The residual speed
+\[
+    b_{{\rm rem},j}(u)=b_0(x_j+u)-h_{\rm aux}(x_j+u)
+                                -\sum_{v,\pm} f'_{v,\pm,j}(u)
+\]
+has derivative $\theta_o+o(\theta_o)$ and second derivative $o(\theta_o)$. Use a final pair $f_{*,\pm,j}$ in this single cell with values zero at zero, first derivatives summing to $b_{{\rm rem},j}$ and
+\[
+              f_{*,\pm,j}''= b_{{\rm rem},j}'/2\pm\theta_o u .
+\]
+All ordinary phases satisfy $|f''|\asymp\kappa$ and $|f'''|\gg\kappa$ with fixed signs on their enlarged charts. The quadratic digit term does not affect the third derivative. This last property will be useful for \eqref{eq:weakf}.
+
+Use angles $T f(u)$ for all ordinary members and add the constant $(B-A_{\rm aux})(Tx_j)$ to one residual angle. With $u=t/T-x_j$ we have exactly
+\begin{equation}\label{eq:angles}
+           \sum_{\rm ordinary}\Theta_i(t)+A_{\rm aux}(t)=B(t).
+\end{equation}
+This follows by differentiation and evaluation at $u=0$. Only the residue of the added constant modulo one enters the Fourier coefficients. The change of auxiliary list at a boundary is harmless since the ordinary packets are tapered inside their own cells.
+
+\subsection{Ordinary staircases and their speeds}\label{sec:speeds}
+Use the Fejér mean of degree $K_i$ of the mean-zero sawtooth $1/2-\{z\}$ as $S_0$ for each ordinary member $i$. Its absolute value is at most $1/2$ and its derivative is at least $-1$ by the nonnegative Fejér kernel applied to the distributional derivative. Attenuate the positive member of the extra zero-monomial pair by the factor $1-\ep$. We call that member designated.
+
+Allocate a tolerance $t_i=\ep/10^4$ to each of the two zero-monomial and two residual members, and $t_i=\ep/(10^4 n_0)$ to every other member. Take $K_i=\lceil C/t_i^2\rceil$ for a sufficiently large numerical $C$. Then away from the strip $\dist(z,\Z)<t_i$ the Fejér error, before attenuation, is at most $t_i$. Indeed the sawtooth is linear within angular distance $t_i$ of the point, the symmetric kernel integrates the linear change to zero, and the mass beyond that distance is $O(1/(K_i t_i))$ by the bound $C/(K_i u^2)$ for $|u|\le1/2$.
+
+Give the designated member initial speed in $(1/16,1/10)$ and its mate speed in $(1/40,1/30)$. Give all the small repeated members speeds in
+\[
+                 \left(\frac{1}{1000 n_0 K_i},\frac{1}{500 n_0 K_i}\right).
+\]
+Within these ranges choose a nominal speed for each repeated member separately on each primary interval. The families sharing this nominal speed receive distinct small perturbations. The repeated speeds in a cell have sum less than $1/4$. The residual speed at zero is at least $b(Tx_j)-5/16$. This is positive, and we split it in the middle third, so each residual member has speed at least a third of the sum there. All speeds on each enlarged cell stay between one half and twice their initial values, since their changes are $O(\ell)$ with fixed prefactors. The final separations are made in Section~\ref{sec:separation}.
+
+Use only the harmonics through each member's own degree, omitting a carrier completely beyond that degree as specified in Section~\ref{sec:coding}. Thus on the small members $K_i f_i'\le1$ for large $L$, even when the number of members is very large. On the other ordinary members $K_i\ll\ep^{-2}$ and $f_i'\ll\ep^{-1/2}$. The full list of auxiliary speeds and its constants will be fixed before $\ep$, with degrees $O(\ep^{-2})$. Time dilation by a delay $\rho$ leaves the derivative of $\rho\phi_m(v/\rho)$ equal to $\phi_m'(v/\rho)$. Hence a single $K\ll\ep^{-4}$, allowing a unit of padding, suffices for every band. In particular this bandwidth bound is independent of the number of ordinary members.

@@ -1,0 +1,85 @@
+\section{The projection drift and two error budgets}\label{sec:drift}
+
+In the comparison walk the normalized change of the cumulative pair count, omitting $2\chi_0*(G\,dz)'$, is
+\[
+      \frac{2 f*(G\,dz)' +2D_c*(G\,dz)''
+                        +((G\,dz)*(G\,dz))'''}{\sqrt T}.
+\]
+This follows directly by expanding the convolution square with the actual change~\eqref{eq:virtualtrip}. We monitored the full linearization in~\eqref{eq:trigrad}. The diagonal of the quadratic part is retained throughout this walk. Thus the positive term is the contribution of the live identity and the negative term uses the entire projection. There is no separate restoration of the coordinate squares as in \eqref{eq:restore}.
+
+\subsection{The drift on the piece}
+The term $\id_{\rm live}$ of~\eqref{eq:projtrip} makes a total contribution $o(1)$ even after all pieces and stages, uniformly in the threshold. Indeed each column of $G$ is localized to one complete block of length $R$. At most a bounded number of doubled blocks contain a given threshold. Each has $O_M(R)$ columns with norms and derivative bounds polynomial in $L$. Thus the total is bounded by a fixed power of $L$ times $T^{-1/2}$, including duration. This is the reason for using a blockwise inverse.
+
+The other term contributes $-J'''$ for the piece, where
+\begin{equation}\label{eq:driftJ}
+          J=\sum_{\rm operations}\cD_G(Q),\qquad
+               Q=\sum_{\rm steps}\Delta\,\Pi_z
+\end{equation}
+with the $G,Q$ of that operation. Here $\cD_G$ has the definition in Section~\ref{sec:signal}. The matrix $Q$ is positive, has norm at most the duration and trace at most that duration times $r_x$. Since the columns are confined to the aligned blocks, the support of $J$ is in the sum of the piece with itself. This time~\eqref{eq:driftJ} includes the \emph{whole} projection, its diagonal included. In Section~\ref{sec:feedback} the coordinate squares were instead used to supply the main term.
+
+Take
+\[
+             \alpha=\tfrac12(\beta_j+\beta_{j+1}),\qquad
+                 s=20+2\alpha,\qquad\alpha'=\beta_{j+1}.
+\]
+The norm of the weighted synthesis $\mathcal L^{s/2}\cF F$ is at most $C h^{-C}$ with no late factor. Indeed for the fractional differences of the tenth derivative, at each translation use the union of the supports at the two endpoints, of multiplicity at most twice the original overlap. Thus the sum of the individual squared $L^2$ bounds with the squared input coefficients suffices up to that multiplicity. For distances at most one integrate the H\"older bound with
+\[
+              \int_0^1 y^{2(\beta_j-\alpha)-1}\dd y
+                            =\frac{1}{2(\beta_j-\alpha)} .
+\]
+The inverse gap is $O((j+2)^2)$ and is absorbed by a fixed power of $1/h$. The integer estimates and the comparison in the proof of~\eqref{eq:synthesis} complete the argument. For $\cR F$ use the bound through order eleven after~\eqref{eq:right}, at the cost of a factor $C_*$. All columns on the period here are extended by zero wherever necessary.
+
+Let $J_0$ denote the same sum as in~\eqref{eq:driftJ} with $F$ in place of $G$. The matrix estimates for diagonals used in~\eqref{eq:DS}--\eqref{eq:DR} give
+\begin{align}
+       S_s(J_0)&\le C x^{-C},&
+       Z_s(J_0)&\le C x^{-C}\exp(-x^{-\tau}),\label{eq:rawJ}\\
+       S_s(J)&\le C_* x^{-C},&
+       Z_s(J)&\le C_* x^{-C}\exp(-x^{-\tau}).
+                         \label{eq:fullJ}
+\end{align}
+For example the weighted diagonal is formed with the weighted synthesis on both sides, the norm of $Q$ controls its supremum and $\tr Q$ controls its sum of absolute values after the same squared synthesis cost. The operation count and time are absorbed by $x^{-C}$. In addition
+\begin{align}
+        Z_s(J-J_0)&\le C_* x^{-C}L^{-e_0},\label{eq:rankJ}\\
+ P^{-1/2}\|\ind_{\Omega(9)}\cF J\|_2
+                      &\le C_*x^{-C}L^{-A_5} .\label{eq:leakJ}
+\end{align}
+For the first estimate, expand the difference of matrix products before taking the diagonal. Every term has a factor from $\cR F$ of rank at most $(P/R)d_0\le P L^{-e_0}$. Multiplication by the weights does not increase rank. Use rank times operator norm to bound the trace norm and divide by $P$. For the second estimate place the first factor on the restricted rows in Hilbert--Schmidt norm by~\eqref{eq:T2} and the other factors in operator norm, then take the diagonal.
+
+\subsection{Why we use two signals}
+At the first few transitions $x$ can be comparable with $w$, chosen before the late data. Thus the late constant in~\eqref{eq:fullJ} cannot be paid from the smallness of $x$. Let $\chi$ project on the global grid frequencies in $\Omega(6)$. Use a smooth macroscopic cutoff $W$ equal to one on the doubled piece and supported inside its fixed enlargement, with fixed-order fractional derivative costs polynomial in $1/v$. In formulas $W$ acts by multiplication at $t/T$. Split
+\begin{equation}\label{eq:splitJ}
+             J^{(1)}=W(\id-\chi)J_0,\qquad
+             J^{(2)}=J-J^{(1)}=J-J_0+W\chi J_0 .
+\end{equation}
+Both signals are real and their fractional supports have clearance at least $c v$ from the ends of $(2a,2b_*)$. The first obeys~\eqref{eq:rawJ} up to changed powers of $1/x$, since the sharp frequency multiplier costs nothing in these norms and the smooth multiplication costs a fixed power of $1/v$. Its leakage on $\Omega(4)$ is smaller than every required inverse power of $L$, using the Fourier tail of the cutoff across the separation from the complement of $\Omega(6)$. For the second,
+\[
+             S_s(J^{(2)})\le C_*x^{-C},\qquad
+             Z_s(J^{(2)})\le C_* x^{-C}L^{-e_0}.
+\]
+Indeed $Z_s(\chi J_0)$ costs at most $S_s(J_0)$ times the fraction of retained indices relative to $P$, bounded by~\eqref{eq:sparsecount}. Use~\eqref{eq:rankJ} on the difference. The leakage into $\Omega(4)$ is small by~\eqref{eq:leakJ} and subtraction. Choose $A_5>B+2$ after fixing the leakage power $B$ in Proposition~\ref{prop:signal}.
+
+\subsection{Paying for the changes}
+If $r_x=0$ there is no projection to correct. Otherwise $x^{-\tau}\le\log T$. Use Proposition~\ref{prop:signal} twice, with the exponents $\alpha,\alpha'$ above and budgets
+\begin{equation}\label{eq:two}
+             d^{(1)}=\exp(-x^{-\tau/4}),\qquad
+                  d^{(2)}=L^{-e_0/2}.
+\end{equation}
+For the first, the required sum bound follows from~\eqref{eq:rawJ} for small enough $w$. The reciprocal of $d^{(1)}$ grows faster than every fixed power of $1/x$, and $d^{(1)}\ge L^{-1}$ by~\eqref{eq:time} and $x^{-\tau}\le\log T$. The spectral sup, mask and weak constants, inverse margin and inverse gap needed here cost fixed powers of $1/x$, with constants fixed before $w$. They therefore fit the smallness condition with $\gamma_0$ in Proposition~\ref{prop:signal}. They are also bounded by powers of $1+\log L$, since $v\gg H^{3000}$ and $h\ge H$. For the second call we may include $C_*$ in these bounds. Its cost is affordable since any fixed power of $1+\log L$ times $C_*$ is eventually smaller than $(d^{(2)})^{-\gamma_0}$. In both calls $(\alpha-\alpha')^{-1}=O((j+2)^2)=O((1+\log\log L)^2)$. We may use $B_0>1$ in that proposition.
+
+Apply the two changes successively to the actual measure, always with the previous changes included in the partner. By~\eqref{eq:Uout} this compensates $-J'''$ up to the stated small errors and separately controls the $f$ contribution. After division by $r$ on the interior box, the two changes of each unused law together cost in $C^{8,\beta_{j+1}}$ at most
+\[
+            C w^{-C}\left(\exp(-g_1 x^{-\tau/4})
+                                     + L^{-g_1 e_0/2}\right).
+\]
+Here $g_1$ is from Section~\ref{sec:signal}, with $\theta=1/4$, and the prefactor follows by scaling the fixed bump and the joint density on its strictly interior box. For any fixed large $p_1$ this is at most $x^{p_1}$ by first reducing $w$ and then increasing $L$, since $x$ is bounded below by a negative power of $\log L$. The same holds for the weak norm increments and the normalized pair and $f$ errors. Sum over the pieces by~\eqref{eq:pieces} with $p_1$ sufficiently large, for example $3000$. This leaves room within $\alpha_{j+1}/200$ for the ratio estimate, since $\alpha_{j+1}=(h/2)^{1000}$. Every prefix fits the allowance. Together with the inverse estimates this proves positivity and~\eqref{eq:unused}, and verifies the weak bounds used in the comparison. One may choose the two corrections at every successful piece endpoint given the history there. At fixed data the sign walks are finite trees and the earlier stopped estimates apply to the resulting choices.
+
+Finally consider the omitted $b$ term. For \emph{all} triple changes from the initial state of Proposition~\ref{prop:triples} to any successful state, write $D_b$ for their cumulative. Each change is within its original pulse, has mass and first moment zero and bounded variation as a measure. By overlap
+\[
+            \|D_b\|_\infty\ll M,\qquad
+               \left\|\int_{-\infty}^{\,\cdot} D_b\right\|_\infty\ll Mw .
+\]
+The primitive from each pulse vanishes past it by the moment identity. Split the convolution at $w$ and integrate by parts in the tail to get
+\begin{equation}\label{eq:modeltrip}
+                \|\chi_0*D_b\|_\infty\ll M\sqrt w .
+\end{equation}
+This estimate is taken once and also holds after the last draws. By~\eqref{eq:trigrad}, the compensated drift and this bound, both quantities in~\eqref{eq:inputtrip} stay within a fixed polynomial in $L$ on every completed stage's shortened range. This proves the induction used in~\eqref{eq:T5}. The total increase in normalized pair error through the comparisons, excluding~\eqref{eq:modeltrip}, is $O_M(w^\tau)+o(1)$ by~\eqref{eq:pieces} and summation over $h=w2^{-j}$. At a transition all the failure allowances above are uniform on successful incoming histories. They permit a successful path, with~\eqref{eq:unfintriple} at every stage, for $w$ sufficiently small and then $L$ sufficiently large.

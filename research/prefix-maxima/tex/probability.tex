@@ -1,0 +1,127 @@
+\major{II\quad /\quad PROBABILITY ESTIMATES}
+\section{Constrained changes with the right marginals}\label{sec:prob}
+
+Two forms of dependent sampling will be useful. In the first we choose a covariance at each step of a walk on probabilities. In the second we correlate Brownian inputs without changing their separate marginal laws. The use of protected directions is related to the walk of Lovett and Meka~\cite{LM}. For the comparison of a covariance with its diagonal see the methods of Bansal and Garg~\cite{BG} and Bansal~\cite[Section~2.3]{Ban}. We give the arguments in the forms needed here.
+
+\subsection{Small sign steps and protected rows}
+In an operation of duration $u$, at a mesh time take
+\[
+      dz=\sqrt\Delta\,C^{1/2}\xi
+\]
+with fresh independent symmetric signs $\xi$ and a real positive semidefinite matrix $C$ known before the step. Here $\Delta$ denotes the length of that step. A sum of linear parts $g^\top dz$ with predictable $g$ has conditional variance sum $\sum\Delta\,g^\top Cg$. For each step the conditional exponential moment at $s\in\R$ is bounded by
+$\exp(s^2\Delta\,g^\top Cg/2)$ by the product formula and the bound for $\cosh$. Consequently
+\begin{equation}\label{eq:tail}
+  \Prob\{\text{some absolute partial sum}\ge z_0
+               \text{ through variance }V\}
+                \le 2\exp(-z_0^2/(2V)).
+\end{equation}
+Apply the exponential supermartingale to the first crossing, stopping before the variance exceeds $V$, and use $s=\pm z_0/V$. This estimate remains valid under other stops. For a complex test use its real and imaginary parts.
+
+Suppose a particular partial sum has approached its budget. At all subsequent steps of the specified operation or stage we require $Cg=0$, using the \emph{current} gradient at each step. The sum can no longer move. When guarding the linear parts of a quadratic function we keep the quadratic increments separate. In particular freezing the first-order sum need not freeze the function.
+
+The sign walks are finite for fixed data, including $T$. A covariance whose existence follows from separation may be chosen at each node of a finite tree. This avoids a measurable selection assumption. Stop on the first violation of a rank, variance or state budget. A test reaching its threshold can overshoot by at most one step. We take the common mesh sufficiently small that these overshoots are negligible. Given finitely many tests and operations, the following two observations justify the convention, even when their number depends on $T$.
+
+\begin{enumerate}
+\item A centered second-order increment of size $C_T\Delta$ has accumulated variance at most $C_T^2\Delta_{\max}$ times total duration. The same bound controls the maximal probability of a given deviation after division by its square. In a Taylor expansion with bounded derivatives on the visited compact domain the sum of absolute third-order remainders is $O_T(\sqrt{\Delta_{\max}})$ times total duration. The constants here must be independent of the mesh. In later applications all coordinates and direction norms have deterministic bounds for fixed data.
+\item For a smooth test with nonpositive second-order drift, expectation at any stopping time is therefore at most its initial value plus an arbitrarily small error. For a finite list of exponential tests the mesh may be made small after fixing the test parameters. In these uses the original outcome lists and the compact domain for the probability variables are fixed before the operation.
+\end{enumerate}
+
+We will also use a count of unfinished coordinates. A scalar active at the start of a time interval, moving as a martingale in an interval of length at most two until frozen, has expected accumulated variance at most one, conditionally at that start. This follows by centering at the midpoint and using the squared martingale identity. It applies whenever the coordinate itself stays in $[-1,1]$ and also for one probability in $[0,1]$. On a transfer of two probabilities we normalize so at least one of them has speed coefficient of absolute value one.
+
+Suppose the active count $n(s)$ in an operation only decreases and the covariance has trace at least $n(s)-r'$ on active coordinates. Over each stretch of length eight, the expected count at the end is at most one eighth the starting count plus $r'$. Indeed compare the lower bound for the integrated trace with the preceding variance bound, giving zero survivors to a globally halted path. The same argument holds for nonnegative fixed weights $w_i$ on the coordinates if the weighted trace deficit is at most $r'\max_i w_i$, replacing $r'$ on the right by that quantity. Iteration for duration $C(1+|\log q|)$ thus reduces the expected unfinished count to
+\begin{equation}\label{eq:unfinished}
+       O\left(q^p\sum w_i+r'\max w_i\right)
+\end{equation}
+for any fixed $p>0$, choosing $C$ sufficiently large. Use whole stretches, or divide the mesh so that a stretch ends on a mesh point.
+
+\subsection{A product inequality for probability vectors}
+Let $p_i$ be probability vectors on finite outcome spaces, moving by the sign rule with joint covariance $C$ per unit time. Suppose
+\begin{equation}\label{eq:compare}
+              C\le K_1\bd(C)
+\end{equation}
+as quadratic forms, where $\bd$ retains just the diagonal blocks indexed by $i$, and $K_1\ge1$. Let $q_i$ be real scores on the outcomes. Suppose that for independent choices from the initial probabilities the sum of the scores, centered by its initial mean, has moment generating function bounded by $\exp(s^2 A/2)$ for all real $s$.
+
+\begin{lemma}\label{lem:producttail}
+Under \eqref{eq:compare} the change of $\sum_i p_i^\top q_i$ satisfies the maximal estimate~\eqref{eq:tail} with $V=K_1 A$, up to any prescribed additive error for sufficiently small mesh.
+\end{lemma}
+\begin{proof}
+For positive vectors $b_i$ use $H=\prod_i(p_i^\top b_i)^{1/K_1}$. Writing $v=\nabla\log H$, we have
+\[
+       \nabla^2 H=H\big(vv^\top-K_1\bd(vv^\top)\big).
+\]
+Thus the drift is nonpositive. For $b_{ij}=\exp(K_1 s q_{ij})$, Jensen gives $H\ge\exp(s\sum_i p_i^\top q_i)$. Its initial value is the $1/K_1$ power of the product moment at $K_1s$. Center and stop at the first crossing for each sign, using the small-mesh observation above.
+\end{proof}
+
+For independent variables of ranges $a_i$ we may take $A=\sum a_i^2$ by the elementary bounded-variable exponential estimate. The estimate follows, for instance, by bounding the second derivative of the log moment generating function by the squared range in the tilted distribution. We use the same bound for functions of independent variables whose oscillation on changing one input is at most $a_i$, by the martingale of successive conditional expectations. For sums of independent centered variables bounded by $B_1$, with sum of variances $V$, we use the Bernstein bound
+\begin{equation}\label{eq:bern}
+                  2\exp\big(-z^2/(2V+2B_1 z)\big)
+\end{equation}
+for absolute deviations at least $z$. It follows by expanding each exponential from the second power and summing the geometric majorant for $|s|B_1<1$, then taking $|s|=z/(V+B_1z)$.
+
+\subsection{Coupling Gaussian inputs}
+Let the drivers be Brownian blocks $B_i$ over the time interval $[0,1]$, each of dimension at most three. Correlate them by using the square root of a joint covariance rate $C$ held constant on each deterministic mesh step and chosen at its left endpoint. Always require
+\begin{equation}\label{eq:heatC}
+              0\le C\le 2\id,\qquad C_{ii}=\id .
+\end{equation}
+These processes are obtained by integrating against independent standard Brownian motions. Each block separately remains standard Brownian motion for the full filtration. This follows also by conditioning over successive steps, since on each step every marginal increment has the same standard law for its elapsed time. No independence between different blocks is claimed.
+
+For scores $\phi_i(B_i(1))$, use the heat extensions
+\[
+          \Phi_i(s,x)=\E\phi_i(x+\sqrt{1-s}\,Z)
+\]
+with a standard normal vector $Z$ of the appropriate dimension. It\^o's formula gives the martingale integrand $\nabla\Phi_i(s,B_i(s))$. We use two consequences, both with constants independent of the mesh:
+\begin{align}
+ \Var\sum_i\phi_i(B_i(1)) &\le 2\sum_i\Var\phi_i(B_i(1)), \label{eq:heatvar}\\
+ \E\prod_i g_i(B_i(1)) &\le\prod_i\big(\E g_i(B_i(1))^2\big)^{1/2}
+                              \quad(g_i\ge0). \label{eq:heatprod}
+\end{align}
+The first is the It\^o isometry and~\eqref{eq:heatC}, first for smooth scores and then by $L^2$ approximation on each block. For the second take the product of the square roots of the heat extensions of $g_i^2$. If $v$ is the concatenation of the logarithmic gradients of the square roots, the drift divided by half the product is $v^\top(C-2\id)v\le0$. Begin with positive bounded functions bounded away from zero. Martingale convergence on each block, then truncation and limits, give~\eqref{eq:heatprod}. In particular a product exponential bound transfers with factor two in the variance parameter.
+
+We also want specific sums of scores to have much smaller variance. At each mesh time form the matrix of current heat derivatives, one row per such sum. For complex scores include their conjugates and use the real row space spanned by real and imaginary parts. The Gram estimates below are for the complex list including conjugates, which is related to the respective normalized real list by unitary changes. Real rows at zero occur just once.
+
+\begin{lemma}[Choosing the covariance]\label{lem:blockC}
+Let $\Pi$ be the orthogonal projection onto the row space of the derivative matrix. If $\max_i\|\Pi_{ii}\|_{\op}\le1/20$, there is a covariance as in~\eqref{eq:heatC} killing every row.
+\end{lemma}
+\begin{proof}
+Put $Q=\id-\Pi$. On symmetric block-diagonal matrices with maximum block operator norm, $B\mapsto\bd(Q B Q)$ differs from the identity by norm at most $3\max_i\|\Pi_{ii}\|_{\op}$. For the quadratic term use $\sum_j\Pi_{ij}\Pi_{ji}=\Pi_{ii}$. The inverse image of $\id$ is within $1/2$ of $\id$ by the Neumann series. For this $B$ take $C=Q B Q$.
+\end{proof}
+
+If the row Gram matrix is at least $\lambda\id$, the block norm in the hypothesis is bounded by the sum of squares of the column lengths in that block divided by $\lambda$, by the formula for the row projection. This is the criterion used below. Use identity on failure, and also on a short last time interval. Up to any fixed time strictly below one the relevant heat derivatives and their time and spatial derivatives are bounded for fixed data. The integrated mean square cost of replacing the derivatives by their mesh values tends to zero, by the Brownian marginal increments. Thus a mean integrated estimate for failure suffices. We never require success at all the times of an arbitrarily fine mesh.
+
+\subsection{Matrix concentration for these couplings}
+Here are details of the matrix estimate used to obtain the Gram lower bounds. For a centered Hermitian stochastic integral $Z_s$ of dimension $d_0$ driven by independent real Brownian coordinates with coefficient matrices $A_i(s)$, suppose
+\[
+                    \sum_i A_i(s)^2\le a(s)\id
+\]
+for deterministic integrable $a$. Then
+\begin{equation}\label{eq:trace}
+         \E\tr Z_s^{2m}\le (2m)^{2m}d_0\left(\int_0^s a(v)\dd v\right)^m .
+\end{equation}
+
+Indeed the second-order trace drift is a sum of at most $m(2m-1)$ terms of the form
+$\sum_i\tr(Z_s^r A_i Z_s^{2m-2-r}A_i)$. Diagonalize $Z_s$ at that time. Replace each absolute product of eigenvalue powers by the corresponding weighted average of their $(2m-2)$nd powers. The resulting bound per term is $a(s)\tr |Z_s|^{2m-2}$. For $m=1$ use $d_0a(s)$ directly. Integration and induction prove~\eqref{eq:trace}. A stopping bound on $Z_s$ followed by a limit justifies taking expectations. For correlated inputs satisfying~\eqref{eq:heatC}, composing with the covariance square root costs at most two in $a(s)$, by testing the sum of squares on any vector.
+
+Here is a useful way of checking the hypothesis. At a fixed observation time $s$, write $w_i$ for a column depending only on $B_i(s)$ and let $G=\sum_i w_iw_i^*$. Suppose
+\[
+            \|w_i\|\le U,\qquad
+          \sum_i|\ip{w_i}{v}|^2\le V^2\|v\|^2
+\]
+uniformly for all the individual arguments. Suppose the same bounds with $U,V$ both multiplied by $D$ hold for each coordinate derivative of the columns. Then the martingale for $G-\E G$ up to time $s$ has integrated bound
+\begin{equation}\label{eq:gramcost}
+       \int_0^s a(t)\dd t
+           \ll U^2 V^2 \int_0^s\min(D^2,(s-t)^{-1})\dd t .
+\end{equation}
+Use the sum of the heat extensions of the separate matrices. For the derivative with respect to a driver, differentiate either the column product or the heat kernel. For the former, on applying $w_i'w_i^*+w_i(w_i')^*$ to $v$ and summing the squared norms, the two bounds give $O(U^2 V^2 D^2)\|v\|^2$. The latter uses absolute Gaussian derivative averages, of mass $O((s-t)^{-1/2})$, on the outer products themselves. The bounds persist under these averages by Jensen, since each input may be chosen separately. This proves~\eqref{eq:gramcost} including the bounded block dimension.
+
+We will take $w_i$ to be a heat derivative of a Lipschitz vector of terminal scores. The bounds $U,V$ are obtained for a.e.\ first derivatives before heat averaging. The derivative bounds follow by one more heat differentiation, giving $D=O((1-s)^{-1/2})$ with the same argument for absolute averages. Thus for $s\le1-L^{-D_1}$ the integral in~\eqref{eq:gramcost} contributes a factor $O(1+D_1\log L)$. Moreover
+\[
+                 \E G\ge\sum_i(\E w_i)(\E w_i)^*,
+\]
+and the column means are the mean derivatives of the original functions on independent standard normal inputs within the respective blocks. This follows from heat composition on each block. A lower bound for the matrix on the right and~\eqref{eq:trace} therefore give the needed lower bound outside an exceptional event.
+
+For later use, if $z(y)$ is a trigonometric polynomial on a period $R\ge2$ with frequencies $|\xi|\le K$, and $I_i$ are intervals of bounded lengths whose unit neighborhoods have multiplicity at most $M_1$ after folding onto the circle of length $R$, then
+\begin{equation}\label{eq:localsob}
+       \sum_i\sup_{I_i}|z^{(j)}|^2
+           \ll M_1 (1+K)^{2j+2}\|z\|_2^2
+\end{equation}
+for $j=0,1$ with unnormalized $L^2$ on the period. At each point apply the fundamental theorem of calculus and Cauchy--Schwarz on a unit interval, and sum using Parseval. This estimate also applies to expectations in which the point is allowed to range through $I_i$.

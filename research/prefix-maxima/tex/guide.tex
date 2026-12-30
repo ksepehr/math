@@ -1,0 +1,69 @@
+% Section guide. Keep titles and anchors synchronized with the body.
+\begingroup
+\setlength{\parindent}{0pt}\setlength{\parskip}{0pt}
+\newcommand{\guideheader}[2]{%
+ {\sffamily\bfseries\Large #1}\hfill{\small\sffamily\color{ocean}#2}\par\medskip
+}
+\newcommand{\guidepart}[2]{%
+ \vspace{11pt}{\sffamily\bfseries\color{ocean}#1}\par\nobreak\vspace{1pt}
+ {\small #2\par}\nobreak\vspace{3pt}
+}
+\newcommand{\guiderow}[2]{%
+ {\normalsize\hyperref[#1]{\makebox[2.1em][l]{\sffamily\bfseries\ref*{#1}}#2\hfill\pageref*{#1}}\par}\vspace{2.4pt}
+}
+\guideheader{Guide to the proof}{01 / 02}
+\guidepart{Question and equivalence}{Section 2 is the locally checked reduction. It describes how to preserve every earlier point while improving the bound at a later cutoff.}
+\guiderow{sec:start}{The question}
+\guiderow{sec:transfer}{An equivalent finite problem}
+\guidepart{I \quad The finite construction}{Start here for the main idea. Section 4 states the continuous input. Section 5 assembles the three changes of measure needed to obtain actual points.}
+\guiderow{sec:strategy}{Where the error comes from}
+\guiderow{sec:model}{Precise inputs to the construction}
+\guiderow{sec:implication}{Three steps from the model to points}
+\guidepart{II \quad Probability estimates}{The same estimates for constrained choices and simultaneous tests enter several different parts of the proof.}
+\guiderow{sec:prob}{Constrained changes with the right marginals}
+\guiderow{sec:weakbounds}{Small Fourier subsets and simultaneous tests}
+\guidepart{III \quad Rounding the ordinary measure}{Sections 8--11 control the quadratic error of dependent choices. Sections 12--16 apply those estimates and bound the discrepancy of the resulting points.}
+\guiderow{sec:covariance}{A covariance with small sums on antidiagonals}
+\guiderow{sec:selection}{Labels and a selection preserving first moments}
+\guiderow{sec:product}{The variance of a changing quadratic test}
+\guiderow{sec:walk}{Simultaneous tests in a stage}
+\guiderow{sec:coarse}{Coarse concentration of the individual laws}
+\guiderow{sec:blocklaw}{Continuous samples with the prescribed marginals}
+\guiderow{sec:fine}{Suppressing the designated frequencies}
+\guiderow{sec:last}{One fine selection and the last individual draws}
+\guiderow{sec:ordinaryend}{The actual discrepancy after ordinary rounding}
+\guidepart{IV \quad A signal on the reserved triples}{The square of a small signed correction cancels the remaining error. Each step must also control the interaction with all earlier changes.}
+\guiderow{sec:signal}{A Fourier square root on pairs of masks}
+\guiderow{sec:waves}{The interaction with the current measure}
+\guiderow{sec:feedback}{Real signs and the smaller next signal}
+\clearpage
+\guideheader{Guide to the proof}{02 / 02}
+\guidepart{V \quad Turning the triples into points}{These sections keep the required cancellations as the joint laws of the triples are concentrated, then draw the last points.}
+\guiderow{sec:localinverse}{A local inverse on the designated bands}
+\guiderow{sec:refinement}{Refining the joint laws}
+\guiderow{sec:triplewalk}{Protecting the comparisons}
+\guiderow{sec:drift}{The projection drift and two error budgets}
+\guiderow{sec:terminal}{The last three points of each triple}
+\guidepart{VI \quad Constructing the continuous model}{This part can be read directly after Section 4. Sections 25--30 construct and estimate the Fourier series on each family. Sections 31--35 combine the families and reserve the triples.}
+\guiderow{sec:carriers}{The continuous construction and its Fourier coordinates}
+\guiderow{sec:delays}{Which terms occur at which times}
+\guiderow{sec:coding}{Frequency digits and the phase choices}
+\guiderow{sec:masks}{Producing the prescribed terms and covering the others}
+\guiderow{sec:localization}{Removing slow oscillations and controlling the primitive}
+\guiderow{sec:estimates}{Uniform inversion and the choice of powers}
+\guiderow{sec:packing}{Fitting phases to the model}
+\guiderow{sec:auxiliary}{Auxiliary angles and the reserved triples}
+\guiderow{sec:assembly}{Removing the triples from the one-point density}
+\guiderow{sec:separation}{Separation of the bands and a choice of three classes}
+\guiderow{sec:geometry}{Convolution and concentration of the test masks}
+\guidepart{VII \quad Simultaneous parameter bounds}{The size of the last scale controls the number of coarse rounding steps. The final estimates track both the powers saved and the constants lost along the way.}
+\guiderow{sec:parameters}{Finite choices before the last scale}
+\guiderow{sec:analytic}{Quantitative smooth estimates}
+\guiderow{sec:costs}{The last scale and the time horizon}
+\vspace{14pt}
+\noindent\textbf{\sffamily\color{ocean}Where to check the main implications}\par
+\smallskip
+{\small
+For the passage to one fixed set, compare Section~\ref{sec:transfer} with the accompanying Lean source. For the proposed counterexample, the finite statement is Proposition~\ref{prop:finite}. Section~\ref{sec:implication} proves it from the statements in Sections~\ref{sec:model}--\ref{sec:implication}. Each subsequent part proves or supplies estimates for one of those statements. The verification of the reduction alone leaves the finite statement open.\par}
+\endgroup
+\clearpage

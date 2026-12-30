@@ -1,0 +1,63 @@
+\section{Convolution and concentration of the test masks}\label{sec:geometry}
+
+In this section $i$ denotes a class and $X$ denotes $A$ or $B$. Fix $W$ smooth and supported inside $(a,b_*)$. We use two descriptions of $M_{i,X}(t)=W(t/T)m_{i,X}(t)$.
+
+\subsection{Angular and digit frequencies}
+In \eqref{eq:actualmask} the periodized function of the high angle has Fourier coefficients $\widehat V_1(n\lambda_i)$. Its coefficient at zero is one. Since the weights sum to one, the total zero harmonic is exactly $W(t/T)$. For $n\ne0$ we have smooth slow weights times the high harmonics $e(n\Theta_+(t))$, including the factor $e(n\gamma_{r,y})$ in each weight. The derivative bounds of Section~\ref{sec:auxiliary} hold uniformly in $n$ for these weights.
+
+Expand a weight times this grid phase on the torus of the translated digits, leaving the macroscopic factor outside. This series is absolutely summable with any prescribed polynomial weight in the indices, at polynomial cost in $L$. Indeed in unit-period coordinates each differentiation costs at most a factor $P_j$ times a fixed derivative bound. For a polynomial weight of order $m$ integrate by parts $m+3$ times in each needed coordinate, using
+\[
+             (1+\|\mathbf k\|_1)^m\le\prod_j(1+|k_j|)^m .
+\]
+The angular coefficients permit the same estimate in $n$ by smoothness of $V_1$. Physical differentiation through any fixed order adds only polynomial costs in the indices and $L$. After expansion every nonzero angular harmonic is a sum of terms with quadratic phase in fractional time. After removing the factor $T$, its curvature is
+\begin{equation}\label{eq:maskcurvature}
+          \theta_X(n+\beta),\qquad
+              \beta=\sum_j k_j\nu_j/P_j=c_* r',\quad r'\in\Q .
+\end{equation}
+The numerator and denominator of $r'$ are bounded by powers of $L$ and $1+\|\mathbf k\|_1$ by Section~\ref{sec:separation}. In particular $n+\beta\ne0$ for $n\ne0$ since $c_*$ is irrational.
+
+The delay lists will use distinct square roots of primes $p_j>3$. Put
+\[
+           F_0=\Q(\sqrt3,\sqrt{p_j}:j\text{ in either delay list}).
+\]
+The pair $(1,c_*)$ is a basis of $F_0(\sqrt2)$ over $F_0$. All the curvature sums for quadratic phases below lie in this number field. Each nonzero sum has reciprocal bounded by powers of $L$ and the indices. Indeed clear the rational denominators, including the fixed denominators and norms needed to invert delays. The field norm of the resulting nonzero algebraic integer has magnitude at least one and all other conjugates have polynomial bounds. The powers and constants are quantified in Section~\ref{sec:parameters}. Cell centers and the constants in the angles do not enter curvatures.
+
+\subsection{Convolving two masks}
+In fractional time a term of $T^{-1}(M_{i,A}*M_{i,B})(t)$ is an oscillatory integral with no extra scale factor. The zero harmonics give $(W*W)(t/T)$. When at least one angular harmonic is nonzero the curvature of the phase is the sum of the two curvatures, using zero for an absent harmonic. Reflection preserves the second derivative. The sum cannot vanish by \eqref{eq:maskcurvature} and $\sqrt3\notin\Q(\sqrt2)$. The second derivative estimate gives $O(L^C T^{-1/2})$ with a polynomial cost in the indices and fixed norms of $W$.
+
+Indeed on an interval where $|\phi''|\ge\mu>0$, the part where $|\phi'|\le\sqrt{\mu/T}$ has length at most $2/\sqrt{\mu T}$. Integrate $e(T\phi)$ by parts on the at most two remaining intervals, using monotonicity of $\phi'$. The estimate is a numerical constant times $(\mu T)^{-1/2}$ times the sum of amplitude supremum and total variation. This is uniform under adding a linear phase and under restriction to a subinterval. For physical derivatives of the convolution, differentiate one factor \emph{before} the digit expansion. Derivatives in the original digit coordinates of the smooth weights times $e(n\gamma_{r,y})$ cost fixed derivative bounds, uniformly in the primes, because the phase in each weight is constant in those coordinates. The clock derivatives and their first fractional derivatives, after removing the oscillatory phase, are bounded. Differentiating the angular harmonic costs at most further fixed powers of $1+|n|$. Thus we can integrate by parts the same number of times in the unit-period digits as for order zero. The powers of $P_j$ are unchanged and the angular coefficients absorb the extra powers of $n$. This keeps a common exponent of $L$ in \eqref{eq:twomask}, with constants and derivative bounds for $W$ allowed to depend on the requested order.
+
+\subsection{Approximation by periodic polynomials}
+For this estimate keep the digit weights unexpanded. At harmonic $n$, demodulate by $e(-n\lambda_i t)$ and denote the remaining factor, apart from the angular coefficient, by $H_n(t)$. Its physical derivatives of order $j$ are bounded by
+\[
+ C_j(1+|n|)^j L^{-5j/2}
+\]
+with the corresponding fixed derivative costs of $W$. The detuning is $O(L^{-5/2})$, the second physical derivative of the residual angle is $O(\theta_a/T)$, digit velocities are $O(L^{-3})$ and a macroscopic derivative contributes $T^{-1}$. Extend by the rule $H_n(t+P)=e(-n\lambda_i P)H_n(t)$. This is smooth by the support margin. The zero harmonic is treated directly as $W(t/T)$.
+
+Convolve this extension on the line with a Schwartz kernel of smooth Fourier multiplier one near zero and supported in $[-L^{-2.45},L^{-2.45}]$, obtained by scaling a fixed multiplier. Remodulation gives a periodic polynomial whose frequencies lie in the corresponding neighborhood of $n\lambda_i$, even when $P\lambda_i$ is not an integer. Indeed the twisted extension has frequencies $k/P-n\lambda_i$. All moments of the kernel of positive order vanish. Taylor expansion to order $j-1$ therefore costs at most
+\[
+                    C'_j(1+|n|)^j L^{-0.05j}
+\]
+in sup, with the same estimate for three derivatives after allowing a further fixed polynomial in $1+|n|$. For $|n|\le L^\sigma$ we have $\sigma<0.01$, so each extra Taylor order gains at least $L^{-0.04}$. The angular tail beyond this threshold costs arbitrary inverse powers by taking enough derivatives of $V_1$. This proves \eqref{eq:harmonics} with the asserted type of dependence on $W$.
+
+\subsection{A weaker concentration bound at every frequency}
+The class for \eqref{eq:weakf} may differ from that for \eqref{eq:avoid}. Let $K_0$ bound all auxiliary high harmonics in $f$. For a frequency $\omega$ choose a class $i$ for which $\omega$ avoids small fixed neighborhoods of
+\begin{equation}\label{eq:resonance}
+             n(\lambda_i+\lambda_{i'}),\qquad
+             1\le i'\le3,\quad 0<|n|\le K_0.
+\end{equation}
+Take the radii less than one quarter of the minimum distance between distinct formal combinations on this finite list, using the radical norm bound. A single combination uses at most two classes. Thus some class works, and taking the least such class gives invariance under sign change.
+
+Fix $r\le T$ indices assigned to this class and take $1\le r$ since an empty sum is zero. Expand $f(t-y)$ in its exact differentiated packets and $M_{i,X}^{(l)}(y)$, $0\le l\le3$, in the angular and digit series. Consider the contribution of one pair to the left side of \eqref{eq:weakf}. We allow polynomial factors in $L$ and the indices of the expansion, to be summed with the absolute coefficient bounds. The interval of integration in $y/T$ is inside both charts after reflection and translation. Each amplitude costs at most such a factor in sup and total variation, with a fixed power of $1+\|W\|_{C^4}$. The factor $e_k$ contributes $P^{-1/2}$ and a linear phase.
+
+If the mask term is the zero harmonic, every packet of $f$ has an inverse-polynomial lower bound for the magnitude of its second derivative in the fractional phase. The second derivative estimate gives a unitary coefficient bound $O(L^C)$, and squaring and summing gives a factor $r/T\le\sqrt{r/T}$.
+
+For a nonzero mask harmonic and an ordinary high packet, the fractional third derivative of the combined phase has constant sign and magnitude at least $L^{-C}$ on the chart by Section~\ref{sec:packing}, also after reflection and dilation. Where the second derivative has magnitude below $L^{-C}\sqrt{r/T}$ the region is an interval of fractional length $O(\sqrt{r/T})$ independent of the selected index $k$. Parseval bounds this part of the normalized sum of squares by $O(L^{C'}\sqrt{r/T})$. On the at most two remaining intervals the second derivative estimate gives a bound $O(L^{C'}(T/r)^{1/4})$ per unitary coefficient. Squaring, summing and dividing by $P$ gives the same required bound.
+
+All other $f$ packets are quadratic. If the curvature sum is nonzero, the norm bound and the second derivative estimate suffice. A low packet has curvature in $c_* F_0$, while the mask curvature has a nonzero coefficient on the first vector of the basis $(1,c_*)$ over $F_0$. Thus cancellation with a low packet is impossible. For an auxiliary high packet of type $X'$ and signed harmonic $k'\ne0$ at delay $\rho$, equality forces
+\[
+                          \theta_X n+\theta_{X'}k'/\rho=0
+\]
+by comparison in that basis. Independence of $\sqrt3$ from the delay radicals forces $X=X'$. Every unbalanced delay is irrational, and the only surviving balanced high delay is one. Hence $\rho=1$, $k'=-n$ and the digit offsets must be opposite. In particular both offsets are $O(L^{-3})$, using the finite digit support on the $f$ side. Before multiplication by $e_k$ the physical derivative of the combined phase in $y$ is within $o(1)$ of $n(\lambda_i+\lambda_{i'})$, uniformly in $t$, since the $f$ packet is reflected. This includes the small speed splits and curvature drift. The choice \eqref{eq:resonance} excludes both signs of this value by a fixed margin, so one integration by parts suffices.
+
+Sum these estimates by the triangle inequality for the restricted coefficient norm, using the absolute weighted sums and the polynomial count of packets of $f$. This proves \eqref{eq:weakf}. All arguments used different choices of the test class only where allowed by Proposition~\ref{prop:real}.

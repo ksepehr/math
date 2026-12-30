@@ -1,0 +1,107 @@
+\section{Precise inputs to the construction}\label{sec:model}
+
+\subsection{Conventions and order of choice}
+Use physical time $t$, fractional time $x=t/T$ and frequency in cycles. Put $e(y)=\exp(2\pi i y)$. All physical functions and measures are extended by zero. Use ordinary convolution, without division by a period. For the real-line Fourier transform use $\widehat g(\xi)=\int g(t)e(-\xi t)\dd t$. For series on a period $P=4T$ use
+\[
+  \omega_k=k/P,\quad e_k(t)=P^{-1/2}e(\omega_k t),\quad
+  \cF g(k)=\int_0^P g(t)\overline{e_k(t)}\dd t .
+\]
+The unitary coefficient of a periodic convolution is $\sqrt P$ times the product of the coefficients. The ordinary convolutions used below have the same values as these periodic computations on the ranges in question. In particular both factors supported in $[0,T]$ have their sum in $[0,2T]$. For a translated test $g(t-s)$ against a mask supported in $[0,T]$, with $0\le t\le T$, a negative argument can be reduced modulo $4T$ when $g$ has the same support restriction.
+
+Write $\br{\omega}=1+|\omega|$. In physical integrals and Euclidean spaces $\|\cdot\|_2$ is unnormalized. Put
+\begin{align}
+ \|g\|_{s,T}^2&=P^{-1}\sum_k\br{\omega_k}^{2s}|\cF g(k)|^2,\label{eq:sob}\\
+ S_s(g)&=\sup_k\br{\omega_k}^{s}|\cF g(k)|,\qquad
+ Z_s(g)=P^{-1}\sum_k\br{\omega_k}^{s}|\cF g(k)|.\label{eq:sz}
+\end{align}
+In particular $\|g\|_{0,T}$ is the root mean square. A statement that $g$ has leakage at most $\eta$ on a frequency set $\Lambda$ means
+\begin{equation}\label{eq:leak}
+        P^{-1/2}\|\ind_{\omega_k\in\Lambda}\cF g(k)\|_2\le \eta .
+\end{equation}
+
+We distinguish the following choices.
+\begin{enumerate}
+\item For the desired accuracy $\delta$, take a small fraction $a>0$, then fix an interval $[a,b_*]$ with $1/8<b_*<1/2$ and the finite geometry of the triple centers. A sufficiently small pulse width $w$ comes next. All fixed smoothing and initial correction tolerances are chosen here as well. Call these the early data.
+\item Take the ordinary tolerance $\ep>0$ small in terms of the early data. This determines finite lists, exponents, and a frequency limit $K$. A constant $C_*$ may depend on these late choices also. An unmarked constant may depend on the early data only unless stated to be numerical.
+\item Take $L$ large with the exponents just chosen, and
+\begin{equation}\label{eq:time}
+               T=\exp((\log L)^2)(1+o(1)).
+\end{equation}
+Round $T$ to an integer with the needed polynomial divisibility. We will need dyadic block lengths within a factor of two of prescribed powers of $L$, all much smaller than $T$. The integer can be a multiple of the largest one.
+\end{enumerate}
+
+Write $\exp_0 z=z$, $\exp_{h+1}z=\exp(\exp_h z)$. We require a \emph{numerical} bound $h_0$ so that $L$ can be chosen below $\exp_{h_0}(1/\ep)$, for sufficiently small $\ep$. Call a cost elementary if it is bounded in this way with some numerical height. At the same time we need powers $L^C$ with given late exponents to be $T^{o(1)}$ and inverse powers $L^{-c}$ to beat any of the prescribed powers of $\log T$. Given elementary bounds on the exponents, their required reciprocals, and constants in the estimates, these comparisons cost a bounded increase in height. Indeed it suffices to make $\log L$ larger than fixed powers of a common elementary upper bound. We give the quantitative checks in Sections~\ref{sec:geometry}--\ref{sec:costs}. All small-order statements use this choice as $\ep\downarrow0$. Every requested power is specified before choosing $L$.
+
+\subsection{The model and its reserved triples}
+Fix a smooth nonnegative probability density $g$ supported inside $[-w_1,w_1]$, by scaling a fixed smooth bump, with $w_1$ a sufficiently small numerical multiple of $w$. Use the joint density $r(u,v)$ given by two independent copies of the sum of 51 independent centered uniforms, scaled so each sum has support $[-w/3,w/3]$. This is a product of cardinal B-splines of degree 50. In particular it is positive on $[-3w_1,3w_1]^2$. For a center $z$ use positions
+\begin{equation}\label{eq:triple}
+                        z+u,\quad z+v,\quad z-u-v .
+\end{equation}
+Their one-point measure means the sum of the three marginals. It has density $B_*(t-z)$ of integral three, supported inside $(-w,w)$ in the offset variable.
+
+\begin{lemma}[A local change]\label{lem:tangent}
+For a $C^2$ function $V$ supported in $(-w_1,w_1)$ the change
+\[
+                \partial_u(\partial_u-\partial_v)\big(V(u)g(v)\big)
+\]
+to a joint density changes the one-point density at $z+y$ by exactly $V''(y)$. Its total mass and total first moment are unchanged.
+\end{lemma}
+\begin{proof}
+Integrating over $v$ gives $V''$, integrating over $u$ gives zero, and integrating on each line $u+v=\mathrm{constant}$ gives zero by the tangential derivative. The three positions always sum to $3z$. The signed perturbation is supported in the interior box and costs at most a fixed multiple of $\|V\|_{C^2}$ in sup. It can therefore be used on any joint law with an adequate interior density.
+\end{proof}
+
+\begin{proposition}[Analytic input]\label{prop:real}
+With the above choices one can construct $p=b+f$ on $[0,T]$ with the following properties. Fix all required derivative orders and inverse powers before the final choice of $L$. In the statement $A_1$ is a sufficiently large late exponent and $\alpha>0$ a sufficiently small late exponent.
+\begin{enumerate}
+\item The function $f$ is smooth with compact support in $(0,T)$ and integral zero. We have
+\begin{equation}\label{eq:real}
+   \sup_{0\le t\le T/3}\left|(p*p)([0,t])-Tt\right|=o(\sqrt T).
+\end{equation}
+There are reserved triples at centers $z_i\in[aT,b_*T]$, at most $M$ centers per unit interval with $M$ fixed before $w$. The ordinary density
+\begin{equation}\label{eq:ordinaryp}
+       p_o=p-\sum_i B_*(\,\cdot-z_i)
+\end{equation}
+is $\gg\ep$ almost everywhere, with primitive $P_o(t)=\int_0^t p_o$. For every interval $I\subset[0,T]$,
+\begin{equation}\label{eq:ordinaryinput}
+  p_o(I)\ge\tfrac1{20}\int_I b(t)\dd t-1,\qquad
+     T^{-1}\int_0^T\dist(P_o(t),\Z)\dd t\ll\ep .
+\end{equation}
+Here and below we use the same notation for a density and its measure.
+\item For $1\le q\le12$ there are nested symmetric sets $\Omega(q)$ containing zero and a smaller band set $\Gamma\subset\Omega(1)$. They consist of at most $L^{A_1}$ intervals in $[-K,K]$, with total length at most $L^{-\alpha}$ and $1\le K\ll \ep^{-4}$. For $q'>q$ the distance from $\Omega(q)$ to the complement of $\Omega(q')$ is at least $(q'-q)L^{-2.4}$.
+
+The transform of $f$ satisfies
+\begin{equation}\label{eq:fbound}
+  \sup_\xi|\widehat f(\xi)|\le L^{A_1}\sqrt T,\qquad
+  |\widehat f(\xi)|\le L^{A_1}T^{-m}\br{\xi}^{-m}\quad(\xi\notin\Gamma)
+\end{equation}
+for any fixed $m$, with an enlargement of $A_1$ if necessary. Also $\int_0^T|f'|\ll KT$. Physical derivatives of any fixed order have polynomial bounds in $L$. On any interval of physical length $R\ge1$ that is at most a fixed power of $L$, $f$ is within $L^{A_1} R^2/T$ in sup of a sum of exponentials of frequencies in $\Gamma$ with sum of absolute amplitudes at most $L^{A_1}$. These estimates hold for the zero extension.
+\item There are three classes $i=1,2,3$ of nonnegative smooth functions $m_{i,A},m_{i,B}$, called masks. They are supported in $[0,T]$, with all fixed-order physical derivatives bounded in terms of early data. Through order 30 we require polynomial bounds in $1/w$, including the component bounds below, with constants and powers fixed before $w$. On $[aT,b_*T]$ each has a smooth component for each triple, possibly zero, supported in $z_j+(-w_1,w_1)$. These components sum to the mask there and obey the same bounds individually. They have a smooth extension as test functions just past the ends, where no triple is required. For each mask every interval of sufficiently large fixed length in the central range contains a subinterval of fixed positive length where the mask is bounded below by a fixed positive constant. This remains true on removing the components crossing the two ends of a block, with a possible increase of the required length.
+
+For smooth $W$ supported in $(a,b_*)$, let $M_{i,X}(t)=W(t/T)m_{i,X}(t)$, $X=A,B$. Then
+\begin{equation}\label{eq:twomask}
+ T^{-1}(M_{i,A}*M_{i,B})(t)=(W*W)(t/T)+O(L^{A_1}T^{-1/2})
+\end{equation}
+also through any fixed number of physical derivatives. The implicit factor may be polynomial in a fixed number of derivative bounds of $W$.
+
+\item For fixed base speeds $\lambda_i>0$ and a late exponent $\sigma>0$, the periodizations of the two $M_{i,X}$ of class $i$ are approximable to arbitrary inverse powers of $L$ in $C^3(\R/P\Z)$ by trigonometric polynomials of period $P$ with frequencies in
+\begin{equation}\label{eq:harmonics}
+             \bigcup_{|n|\le L^\sigma}
+        \{\,\xi:|\xi-n\lambda_i|\le L^{-2.45}\,\}.
+\end{equation}
+Here $n$ ranges over integers. The error can carry a fixed polynomial cost in the corresponding derivative bounds for $W$, including higher orders depending on the requested power. If $q'-q\ge L^{-0.01}$ and $\omega\notin\Omega(q')$, some class $i$ satisfies
+\begin{equation}\label{eq:avoid}
+         \dist(\omega+n\lambda_i,\Omega(q))\ge3L^{-2.45}
+                     \quad(|n|\le L^\sigma).
+\end{equation}
+\item Independently of this choice, each $\omega$, even in the bands, can be assigned to some class invariantly under sign change. For any $S$ of at most $r_0\le T$ indices $k$ assigned to class $i$, $X=A,B$, $0\le l\le3$, $0\le t\le T$,
+\begin{equation}\label{eq:weakf}
+  \frac1P\sum_{k\in S}
+  \left|\int f(t-y) M_{i,X}^{(l)}(y)e_k(y)\dd y\right|^2
+   \ll L^{A_1}(r_0/T)^{1/2}.
+\end{equation}
+The implicit factor can cost a fixed power of $1+\|W\|_{C^4}$.
+\end{enumerate}
+The indicated bounds, including the costs of fixed-order approximation, can be obtained with elementary parameter sizes in the sense above.
+\end{proposition}
+
+We prove this proposition in Sections~\ref{sec:carriers}--\ref{sec:costs}. The first two properties are used for the ordinary rounding. The other three are used when a subsequent change has to be supported inside the triples. Property \eqref{eq:weakf} covers a part of the signal too small to require complete avoidance of $\Omega(q)$.

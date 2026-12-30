@@ -1,0 +1,87 @@
+\section{Protecting the comparisons}\label{sec:triplewalk}
+
+In this part $C_M$ may also depend on the incoming sup bound $A_0$ of Proposition~\ref{prop:triples}. In particular it is fixed before $w$. Powers $h^{-C}$ or $x^{-C}$ with no late factor allow polynomial dependence on $1/w$ fixed before $w$. Both $1/h$ and $1/v$ are bounded by powers of $\log L$. Thus $C_* L^{-c}$ for any fixed late $c>0$ can absorb any of the polynomial losses in $1/x$. We do not absorb a late constant using $w$ alone.
+
+\subsection{Control of the unused parts}
+Monitor every prefix of the inverse contribution of~\eqref{eq:virtualtrip}, on each individual pulse component through derivative eleven. Each evaluation row has squared norm at most $C_* h^{-C}L^{-e_0}$ by~\eqref{eq:sparsecount}, the evaluation bound after~\eqref{eq:right} and the synthesis bound of $F$. The total duration in a transition is bounded by a fixed power of $\log L$ by the operation count and the dyadic pieces. Hence~\eqref{eq:tail} with threshold $L^{-e_0/4}$ has exponent at least $L^{e_0/2}/(C_*(1+\log L)^C)$. This permits a grid of spacing $T^{-10}$ on every pulse, since $\log T\asymp(\log L)^2$. For interpolation use one further derivative. The accumulated change within each operation has a deterministic polynomial bound in $L$ per pulse for this derivative, since its stencils are fixed, the inverse acts within a block, and the net changes of each scalar within an operation are bounded. This calculation involves derivatives of the smooth masks, without differentiating a candidate twelve times.
+
+By Lemma~\ref{lem:tangent} the inverse correction costs at most $L^{-e_0/5}$ on each unused joint law, including in $C^{8,\beta_{j+1}}$ after division by $r$ on the interior box. The extra derivative gives the H\"older estimate. This is smaller than any fixed power of $H$. We also use corrections at the ends of pieces, proved in Section~\ref{sec:drift} to have a summably small cost in the same norm. With both estimates imposed as stops we maintain~\eqref{eq:unused} for the next index throughout the successful transition. Starting with the new unused floor $\alpha_{j+1}r$, it suffices to charge at most $\alpha_{j+1}/200$ in the ratio norm to each kind of correction. All estimates on the incoming state for a sign step are made before that step. A failure need not leave an admissible input for further steps.
+
+\subsection{Weak bounds through the comparison}
+The actual cumulative discrepancy $D_c$ has sup bound $A_0+O_M(1)$ throughout. All triple masses stay fixed within their original pulses, which have bounded overlap, and the laws remain positive. We claim the weak estimate~\eqref{eq:weak} for $D_c$ with exponent $1/4$ and constant at most $C h^{-C}$ with no late factor, except on a set of probability $o(1)$.
+
+For the raw cumulative changes in one piece use Lemma~\ref{lem:net}. The synthesis of $F'$ has bounded $L^2$ operator norm by overlap, $|F_i'|\le3$ and the bounded lengths. The sign increments use a contraction, so a variance parameter for the net is $C_M h^{-C}(1+|\log v|)$ by the duration. The columns may be chosen predictably at each operation. Except for the negligible raw clamp terms this is a linear martingale statistic for any fixed test of the cumulative. There is also a deterministic bound $C_M v$ on the normalized squared $L^2$ norm, by support in the piece of physical length $vT$ and the bounded cumulative of the difference between two positive virtual mixtures. The clamps have total variation $O(T^{-30})$ and make negligible contributions by Parseval, even at $r_0=\lceil\sqrt T\rceil$. Interpolation in Lemma~\ref{lem:net} gives a weak \emph{norm} increment at most
+\[
+                 C h^{-C} v^{1/4}(1+|\log v|)^{1/4}.
+\]
+Here the mask derivative costs are polynomial in $1/w$ by the model hypothesis.
+
+For the inverse part there is an additional factor $C_*$ in the net estimate. Its normalized squared $L^2$ bound is $O_M(L^{-2e_0/5})$ by the stopped individual estimates just proved, taking the difference of two prefixes. Interpolation makes this contribution negligible even summed over all pieces and stages. By~\eqref{eq:pieces} the raw bounds sum to a polynomial in $h^{-1}$ in each transition, and still do so after adding earlier transitions since their widths decrease geometrically. The signal corrections of Section~\ref{sec:drift} add summably small weak constants by Proposition~\ref{prop:signal}. This proves the claim inductively through all the stops. These net estimates use the full $0\le t\le T$ and no protected rows.
+
+\subsection{Short intervals at the start of a transition}
+Let $\nu_0=p+D_0'$ denote the measure at the start of the transition. Maintain~\eqref{eq:inputtrip} on the current observation range with an enlargement of its late exponent as needed. Initially this is the given hypothesis. At each transition shorten the right end of the range by $C h$ before testing pair counts, leaving room for all neighboring intervals in the following estimates. Allow a further $C H$ shortening at the final draws. The sum of all these losses is $O(w)$ in physical length, so the range still covers $[0,T/5]$. Taking $C$ a sufficiently large numerical constant leaves room for any extension of the final grids by one mesh interval.
+
+For the pair tests within this shorter range, we have
+\begin{equation}\label{eq:T5}
+         ((\nu_0+p)*(\nu_0+p))([t-C' h,t+C' h])
+                            \ll hT
+\end{equation}
+with a numerical constant for each needed fixed $C'$. Expand the convolution as $\nu_0*\nu_0+3p*p+2p*D_0'$ and take cumulative differences, including the left limit at the lower endpoint. By~\eqref{eq:inputtrip} and~\eqref{eq:real} the error is $O(L^{C_*}\sqrt T)=o(hT)$, uniformly since $h\ge H$. This argument includes intervals touching zero. We justify persistence of the input at the end of each transition below.
+
+\subsection{Linearized scores in a piece}
+The two gradients we monitor are indexed by current comparisons and given by
+\begin{equation}\label{eq:trigrad}
+           2(f*G_i')(t)/\sqrt T,\qquad
+                      2(D_c*G_i'')(t)/\sqrt T.
+\end{equation}
+We treat the part with $b$ once at the end. The first gradient and the part of the second using $\cR F$ have squared sums at most $C_* h^{-C}L^{-c}$, also for their first derivatives in $t$, by~\eqref{eq:T3} and~\eqref{eq:T4}. All these costs are negligible after multiplication by the durations. A raw entry in the second gradient is $O_M(T^{-1/2})$ by the sup bound and the total variation of the difference of two one-point measures of mass three.
+
+For operations after the initial comparisons, the integrated sum of these latter squared bounds is at most
+\[
+                 C_M h^{100}+C_M x^{-C}\exp(-x^{-\tau})
+\]
+by the integrated trace and rank allowances. It is also at most $C_M h^{-3}v(1+|\log x|)$, counting the $O_M(vT)$ centers of the piece. The geometric mean of the two bounds is $O_M(x^{1/4})$ for small $w$. We used that the exponential defeats any fixed negative power, uniformly for $0<x\le w$.
+
+In the initial comparisons of children of a marked parent on a previously finished triple, $F_i'$ is supported on three intervals $J_{i,k}$ of lengths $O(h)$ containing the three coordinate ranges of that parent. Indeed the two laws differ by replacements within those ranges, preserving one unit in each. By integration by parts and $|F_i'|\le3$,
+\[
+      |(D_c*F_i'')(t)|\le 3\sum_{k=1}^3(\nu_c+p)(t-J_{i,k}),
+                         \qquad \nu_c=p+D_c'.
+\]
+Combining with the uniform bound before normalization gives a squared gradient entry at most $C_M/T$ times the sum on the right. The previous exceptions have total cost $O_M(h^{1400})$ in the squared sum by counting them.
+
+Each designated range $J_{i,k}$ carries a coordinate summand of mass at least $1-\alpha_j\ge1/2$ in $\nu_0$. The summands are distinct parts of the measure even when the intervals overlap. Apart from mass $O_M(h^{80}T)$, the current measure can be matched to the incoming one by moves of length $O(h)$. Indeed match the fixed ordinary points identically and the common mass of the marked children to their original parent separately in each of its three positions. Weight lost to outsiders is bounded by the escape allowance, and the possible excess above the old marked weight is at most $\alpha_j$ on a previously finished triple. Charge old exceptions in full, and likewise the unused positive parts on both sides with their respective small masses. This proves the matching assertion at every pre-step state. The exceptional mass can appear in only $O_M(1)$ of the reflected intervals at any given location, by bounded overlap.
+
+For a matched point contributing on $t-J_{i,k}$, every point of the old coordinate summand in $J_{i,k}$ has sum with the old matched location within $C'h$ of $t$. Use the identity match for $p$ as well. Thus
+\[
+   \sum_{i,k}(\nu_c+p)(t-J_{i,k})
+    \le 2((\nu_0+p)*(\nu_0+p))([t-C'h,t+C'h])
+                           +O_M(h^{80}T)
+\]
+on the indicated nonexceptional triples, using only the designated summands of $\nu_0$ for the first factor. By~\eqref{eq:T5} the squared gradient sum in an initial operation is $O_M(h)$ and it is also $O_M(v)$ by counting. There are at most $52^2$ such operations, so the total variance cost is $O_M(\min(h,v)(1+|\log x|))=O_M(x^{1/4})$.
+
+\subsection{Counting protected rows}
+We have predictable variance at most $C_M x^{1/4}$ for each of the two linearized sums over the piece. The constants in these point estimates are independent of $w$. For the raw term we have $\|F_i'''\|_1=O(h^{-1})$. Indeed each first partial derivative of a scaled product spline has this $L^1$ bound. The single ancestor factor has bounded first derivatives and the normalization is bounded below. Integration gives the bound on each marginal, also on lines of constant coordinate sum by putting the derivative on one coordinate. With $O_M(vT)$ columns in each of $O(h^{-3})$ operations, the integrated squared derivative cost of the raw gradient in~\eqref{eq:trigrad} is at most
+\[
+           C_M v h^{-5}(1+|\log x|)\ll_M x^{-6}.
+\]
+All inverse and $f$ costs are negligible by taking $L$ sufficiently large. For differences at distance $O(2^{-l})$, interpolate the bound $C_M x^{-6}2^{-2l}$ with the point estimate, giving weight $1/64$ to the former. Since $63/256-6/64=39/256>1/8$, this gives
+\begin{equation}\label{eq:tridiff}
+                    C_M x^{1/8}2^{-\zeta l}
+\end{equation}
+with $\zeta=1/32$.
+
+Start a fresh list of protected rows at the beginning of the piece and retain it over all its operations. On the pair observation range start at spacing one and use dyadic refinements up to the first level of spacing at most $T^{-20}$. Include the right endpoint at each level. Monitor the first-order sums for the two scores~\eqref{eq:trigrad}, testing values and differences as in~\eqref{eq:chain}. Starting on the \emph{next mesh increment} after reaching absolute value
+\[
+                          x^\tau 2^{-\zeta l/4},
+\]
+impose the current gradient of each such test for the rest of the piece, including later steps of the same operation. Count all crossings on a step and stop before another step if this would exceed $r_x$. Use a variance stop with the estimates above through its first trigger, as in Section~\ref{sec:walk}. Those estimates hold on every prefix with the preceding budgets, so a slightly enlarged variance budget is sufficient. Single-step overshoots are negligible by the mesh.
+
+By~\eqref{eq:tridiff} and~\eqref{eq:chain}, the expected number of protected tests required before a stop is at most
+\[
+         C T\sum_{l\ge0}2^l
+              \exp(-c_M x^{2\tau-1/8}2^{\zeta l/2})
+                  \le T\exp(-x^{-2\tau})
+\]
+for $w$ small enough. Divide by $r_x+1>T\exp(-x^{-\tau})$ to bound the failure probability. This also works for $r_x=0$. The bounds sum to a quantity arbitrarily small with $w$ over the dyadic pieces and stages by~\eqref{eq:pieces}. Chaining costs $O_M(x^\tau)$ per piece, summing to $O_M(w^\tau)$.
+
+The centered quadratic increments are negligible as in Section~\ref{sec:feedback}. Their sizes are bounded by $C_*h^{-C}\sqrt T\,\Delta$ by splitting the three derivatives, using the synthesis bounds and $O_M(T)$ coordinates. Thus $T^{-5}$ suffices for the cumulative centered errors even over every grid point and all operations. Interpolate the total change minus its integrated predictable drift from the final grid. For each operation the total uses bounded net changes of its weights on the fixed columns, the bounded incoming discrepancy and derivative bounds on $G$ through order four. The same derivative bounds and the trace bound by dimension times duration suffice for the integrated drift. In particular $T^{3+o(1)}$ bounds the needed physical derivatives after addition over the operations. Raw clamps contribute negligibly by their total variation and the $O(T)$ total mass. We next account for the remaining drift.

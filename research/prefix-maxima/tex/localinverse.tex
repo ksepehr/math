@@ -1,0 +1,83 @@
+\major{V\quad /\quad TURNING THE TRIPLES INTO POINTS}
+\section{A local inverse on the designated bands}\label{sec:localinverse}
+
+We prove Proposition~\ref{prop:triples}. The triples still have smooth joint laws, including a small perturbation on an interior box. They must finally give three actual points each. In the comparisons between finer candidate laws we can cancel the dangerous linear frequencies by adding an interior correction. There are two constraints on such a correction. Its effect on each triple must be very small, and it must be local enough to bound the unprojected quadratic drift.
+
+\subsection{Regular triples}
+Use aligned blocks of dyadic length $R\asymp L^{D_R}$, dividing the period $P$. Here and below we choose $D_R$ as large as needed after prescribing the inverse powers for the frequency comparisons. Use complete blocks in $[aT,b_*T]$, and call a triple regular if its entire pulse $[z_i-w,z_i+w]$ lies in the interior of one such block. There are
+\[
+                         O_M(T/R+R)
+\]
+irregular triples, counting boundary crossings and the two incomplete blocks. These skip the comparison walks, but their pulse interiors remain available for the signal construction of Part IV. The local inverse and a terminal Gaussian coupling use regular triples only.
+
+On each complete block let $\Pi$ be the orthogonal projection on the Fourier modes of period $R$ whose physical frequencies are in $\Omega(10)$. Write $d_0$ for their count. We may assume, with a small fixed late exponent $e_0>0$,
+\begin{equation}\label{eq:sparsecount}
+ d_0/R\le L^{-e_0},\qquad
+ P^{-1}\#\{k:\omega_k\in\Omega(11)\}\le L^{-e_0}.
+\end{equation}
+This follows from the length and interval count in Proposition~\ref{prop:real}. Take $e_0<\min(\alpha/2,1/4)$ with $\alpha$ the bandwidth exponent there.
+
+Take one of the nonnegative masks, retaining just regular pulse components on the block and cutting off smoothly to zero within distance two of its boundary. In particular the cutoff kills the region affected by deleting crossing pulses, so the retained mask is still nonnegative. Denote the result by $m$. By Proposition~\ref{prop:real} and bounded widths, each interval of fixed sufficiently large length $G_0\ge1$ in the block contains a subinterval of fixed positive length $g_0$ where $m$ has a fixed positive lower bound. Allow an enlargement of $G_0$ for the cut at the edges. The same assertion holds on intervals crossing a block endpoint on the circle, with at most a further doubling of $G_0$.
+
+\begin{lemma}\label{lem:thick}
+There is a lower bound $\Pi m\Pi\ge c_*\Pi$, with $c_*>0$ independent of block length and $L$. Its reciprocal is elementary in the indicated data.
+\end{lemma}
+\begin{proof}
+Partition a period into intervals $I$ of lengths in $[G_0,2G_0]$. Let $z$ be any trigonometric polynomial on the period with frequencies bounded by $K+2$. With $B=C(K+2)$, call $I$ bad if at some $n\ge1$,
+\[
+          \|z^{(n)}\|_{L^2(I)}> B^n\|z\|_{L^2(I)}.
+\]
+By Parseval the mass $\int |z|^2$ on bad intervals is at most $\sum_{n\ge1}(2\pi/C)^{2n}$ times the total, less than half for $C$ large. On a good interval normalize its $L^2$ norm to one, omitting zero intervals. The supremum of $|z^{(n+1)}|$ there is at most $C_{G_0}B^{n+2}$ by the fundamental theorem of calculus and Cauchy--Schwarz. In the given subinterval $J$ of length $g_0$ divide into $2n+2$ equal parts. In alternate parts pick $n+1$ points with $|z|\le\sqrt{(2n+2)/g_0}\|z\|_{L^2(J)}$.
+
+For Lagrange interpolation the denominator at point $i$, numbering from zero, is at least $(g_0/(2n+2))^n i!(n-i)!$ in modulus. Thus the sum of absolute interpolation coefficients throughout $I$ is at most $(C G_0/g_0)^{n+1}$. For the real and imaginary parts the total remainder is at most
+\[
+              2C_{G_0}B^{n+2}(2G_0)^{n+1}/(n+1)!.
+\]
+Take $n$ large enough that this is below $1/(2\sqrt{2G_0})$, for example a sufficiently large multiple of $1+G_0 B+\log(2+C_{G_0})$. Since $\sup_I |z|\ge1/\sqrt{2G_0}$, this forces a positive lower bound for $\|z\|_{L^2(J)}$. Undo the normalization and sum on good intervals to prove the lemma.
+\end{proof}
+
+Set
+\begin{equation}\label{eq:right}
+             \cR=m\Pi(\Pi m\Pi)^{-1}\Pi
+\end{equation}
+with inverse on the range of $\Pi$. Use the direct sum of these maps on the complete blocks. They are real on real data by conjugation symmetry. We have $\Pi(\id-\cR)=0$ on each block. Output is supported within the regular triple interiors. The operator norm from $L^2$ to $L^2$ of each fixed-order derivative is bounded by $C_*$ by Parseval, the frequency limit, the product rule and Lemma~\ref{lem:thick}. Moreover the point evaluation norm of each such derivative, also on an individual pulse component, is at most $C_*\sqrt{d_0/R}$. Indeed evaluating the polynomial factor in~\eqref{eq:right} after $l$ derivatives costs at most $(2\pi(K+2))^l\sqrt{d_0/R}$ on its coefficient vector. All derivatives vanish near the block endpoints.
+
+\subsection{Comparing the two frequency grids}
+Use smooth cutoffs $\zeta_q$ on the consecutive length-$R$ blocks of the period. Each is the translate of the same function, zero within $\sqrt R$ of either edge and one farther than $2\sqrt R$ from the edges, with transitions by scaling. Consider the map first multiplying by these cutoffs, then extracting local Fourier coefficients in the unitary convention. For any fixed $A_5>0$ the following two restricted maps have norm at most $L^{-A_5}$ for $D_R$ and $L$ sufficiently large.
+\begin{enumerate}
+  \item The input has global frequencies outside $\Omega(11)$ and the output takes local rows in $\Omega(10)$.
+  \item The input has global frequencies in $\Omega(9)$ and the output takes local rows outside $\Omega(10)$.
+\end{enumerate}
+Indeed take all blocks first and put $n=P/R$. The entries for global index $k$ and local index $l$ in block $q$ are
+\[
+        n^{-1/2}e(kq/n)\frac1R\int_0^R
+                         \zeta_0(y)e((k/P-l/R)y)\dd y .
+\]
+Apply the unitary discrete Fourier transform over $q$. This splits the matrix into parts indexed by $k\bmod n$, and in each part both frequency grids have spacing $1/R$. With $v=k/P-l/R$ the integral factor including $1/R$ has bound
+\[
+                  C_m R^{-1}(\sqrt R)^{1-m}|v|^{-m}
+\]
+by integration by parts, for $m\ge2$. We have $|v|\ge L^{-2.4}$, so both the absolute row sums and column sums are $\ll_m (\sqrt R\,L^{-2.4})^{1-m}$. This proves the assertions by Cauchy--Schwarz. We may then delete any whole blocks on the local side.
+
+\subsection{Using the local inverse}
+In one simultaneous operation let $F$ be a list of second primitives $F_i$, at most one per regular triple, each supported in its original pulse with derivatives through order three bounded by fixed powers of $h^{-1}$. Here $h$ is a refinement scale between a fixed small constant and a negative power of $\log L$. Extend by zero off the complete blocks being used. Let
+\[
+                        G=(\id-\cR)F
+\]
+as a map from the Euclidean space of the columns. Both $F$ and its first three derivatives have operator norm to $L^2$ bounded by $C_M h^{-C}$ by overlap. For $G$ the bound is $C_* h^{-C}$. Each column of $G$ remains in the block of its own pulse. The local rows in $\Omega(10)$ vanish on $G$, also on its first two derivatives by integration by parts. For any required $A_5$, with $D_R$ sufficiently large,
+\begin{align}
+ P^{-1/2}\|\ind_{\Omega(9)}\cF G\|_{\HS}
+              &\le C_* h^{-C} L^{-A_5}, \label{eq:T2}\\
+ P^{-1}\sum_i |(f*G_i^{(l)})(t)|^2
+              &\le C_* h^{-C} L^{-A_5}
+                            \quad(l=1,2).\label{eq:T3}
+\end{align}
+In the first line apply the second frequency comparison by duality, moving the cutoffs onto a global test and pairing against the uncut columns. The Hilbert--Schmidt norm of the columns before comparison is $O(C_* h^{-C}\sqrt P)$ by their number and operator bound. The omitted collars have total length $O(P/\sqrt R)$ and cost at most this quantity times $C_*h^{-C}$ in squared Hilbert--Schmidt norm by the point evaluation bounds. Increase $D_R$ to pay that cost. In the second line apply the same comparison to $f(t-y)$ since its global frequencies are in $\Gamma$ up to the negligible tails in~\eqref{eq:fbound}. On the collars apply the operator norm bound on $G^{(l)}$ and $\|f\|_\infty\le L^{C_p}$. Thus the first collar cost after division of the Hilbert--Schmidt norm by $\sqrt P$ is $O(C_*h^{-C}R^{-1/4})$. The second, in the squared estimate divided by $P$, is $O(C_*h^{-C}R^{-1/2}\|f\|_\infty^2)$. Use additional fixed powers in the frequency comparisons to absorb these losses.
+
+If the current cumulative $D_c$ satisfies $\mathscr W(D_c;C_*h^{-C},1/4)$, then for some fixed late $c>0$ we have
+\begin{equation}\label{eq:T4}
+     P^{-1}\sum_i |(D_c*(\cR F_i)^{(l)})(t)|^2
+                              \le C_* h^{-C} L^{-c},
+                           \qquad l=2,3.
+\end{equation}
+Indeed differentiate $m$ times the block polynomial in~\eqref{eq:right}. The inverse and the frequency multipliers on the local band have bounded norms $C_*$ and the synthesis $F$ costs $O_M(h^{-C})$. Thus it suffices to bound the sum of local $\Omega(10)$ energies of $D_c(t-y)m^{(q)}(y)$ with $q\le l$, divided by $P$. The collars cost $O(C_*h^{-C}R^{-1/2})$ by sup bounds. With the cutoffs in place $m$ agrees on their support with the fixed global mask, including all derivatives. Apply the first frequency comparison to the global part outside $\Omega(11)$. On the remaining part use~\eqref{eq:weak}, with reflections of frequencies as necessary. Removing the weight costs at most $(1+K)^2$ and we may take $r_0\le C P L^{-e_0}$ by~\eqref{eq:sparsecount}, padding to $\lceil\sqrt T\rceil$ if necessary. This proves~\eqref{eq:T4}. All estimates hold for $0\le t\le T$.

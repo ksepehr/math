@@ -1,0 +1,140 @@
+\section{Producing the prescribed terms and covering the others}\label{sec:masks}
+
+At this point the location of each term and its line labels are fixed. We next choose the scalar amplitudes. The important estimates are uniform in the number of carriers, although the frequency intervals will be fixed before $T$ tends to infinity.
+
+\subsection{Windows with two-sided bounds}
+For depths $r\ge1$ choose large integers $m_r'$ increasing rapidly \emph{towards the root}. Take $m_r'>100(m_{r+1}'+1)$. The final integer may be as large as needed. Use real even nonnegative windows $W_r$ supported on $[-1/8,1/8]$ with $W_r(0)=1$, such that
+\begin{equation}\label{eq:window}
+ \vartheta_r(y)=\check W_r(y)\asymp (1+|y|)^{-2m_r'},\qquad
+        W_r^s\in C^{\lfloor m_r'/2\rfloor}\quad(s\ge0.45).
+\end{equation}
+For example with $m=m_r'$ and $A_0=8m$ put
+\[
+ w(y)=\left(\frac{\sin(\pi y/A_0)}{\pi y/A_0}\right)^{2m}
+\]
+and normalize $3w(y)+w(y-A_0/2)+w(y+A_0/2)$ to have integral one. The sine and cosine cannot both be small. The Fourier transform is a positive multiple of a convolution of $2m$ interval indicators times $3+2\cos(\pi A_0\xi)$. The convolution is positive on the interior, piecewise polynomial of class $C^{2m-2}$, and vanishes to order $2m-1$ at each outer endpoint. These properties give \eqref{eq:window}.
+
+For a pair of real arguments $z$ modulo $p$ and an integer $l\ge1$, write
+\begin{align}
+ K_{r,l,p}(z)&=\prod_{i=1}^2\sum_{n\in\Z}\vartheta_r^{*l}(z_i+np),&
+ \cD_{r,p}(z)&=\prod_{i=1}^2\sum_{n\in\Z}(1+|z_i+np|)^{-2m_r'} .
+ \label{eq:K}
+\end{align}
+Then $K_{r,l,p}\asymp\cD_{r,p}$ uniformly for each fixed $l$. For the upper bound, in a convolution on the line one of the summands has magnitude at least $|y|/l$, so bound that factor and integrate the others. For the lower bound restrict the other summands to a bounded interval. The Fourier coefficients of $K$ at a pair $m$ are
+\[
+                 p^{-2}\prod_{i=1}^2 W_r(m_i/p)^l.
+\]
+It follows by summing the Fourier series that all integral translates over the grid modulo $p$ sum identically to one.
+
+\subsection{Scalar choices for the inputs}\label{sec:scalar}
+The size parameter $U$ will be a fixed positive power of $L$, different in the repeated and single cases. Write $p_w\asymp U^{b_r'}$ for the primes of assigned coordinates at depth $r$. Define
+\begin{equation}\label{eq:amplitude}
+ \lambda_0=1,\qquad \lambda_{r+1}=U^{-b_r'/2},\qquad
+                         R_*=\frac{A_*\lambda_r}{D_r}
+\end{equation}
+at depth $r$. We will have $R_*\to\infty$ at every depth. Recall that we synthesize the expansion of the \emph{ratio} $D(\xi)/M_\xi$. Write
+\[
+                  J^\natural=\sqrt\kappa\,J_m(u)/M_\xi,\qquad
+                                      \xi=\phi_m'(u).
+\]
+The part of the inverse factor \eqref{eq:inversefactor} apart from the grid and its character is $1/(A_*\sqrt\rho\,J^\natural)$.
+
+Temporarily omit the labels and translation factors in the formulas for $A_i,B_i$. At the root choose two smooth outer cutoffs $W^+$ and $\Lambda^+$. The former is a product in the normalized digits supported inside the enlarged box $|m_i|<R_1 P_i$, equal to one on the support of $\prod W_0$. The latter is one on the support of $\Lambda$ and compactly supported on a fixed enlargement. For the prescribed harmonic $k$ take
+\begin{align*}
+ A_i&=u_i R_*^{a_i} W^+\Lambda^+(u/\ell),\\
+ B_i&=R_*^{b_i}\,(2\pi i\xi)\,a_k^{\rm F}e(k\gamma_0)J^\natural
+                         \Lambda(u/\ell)\prod_j W_0(m_j/P_j).
+\end{align*}
+Choose $u_i$ by Lemma~\ref{lem:newton} for targets $1,0,\ldots,0$. The balanced term at delay one is exactly the leading transform for \eqref{eq:prescribed}, by \eqref{eq:rootinterp} and \eqref{eq:inversefactor}. All further balanced terms vanish. For a copy with digit shift $\eta$ multiply \emph{every} $B_i$ at this root harmonic by $e(\sum_j m_j\eta/P_j)$, leaving all $A_i$ unchanged. This common multiplier factors out of each balanced equation to its proper power. In particular no fractional power of the possibly signed $W_0$ is used.
+
+At a nonroot stage with leading set $S$, put
+\[
+    W=\prod_j W_r(m_j/P_j),\qquad R=R_* W^{L_S},
+    \qquad A_i=u_i R^{a_i},\quad B_i=R^{b_i}.
+\]
+The product is over the leading and remaining digits. Multiply both inputs also by the child time taper of Section~\ref{sec:taper}. The balanced output we want at multiple $k$ has \emph{physical} intensity coefficient
+\begin{equation}\label{eq:masktarget}
+            \frac{\lambda_r}{D_r} W^{kL_S}d_k(\beta_m)
+\end{equation}
+apart from the labels and common grid and time factors. Here $d_k$ is a bounded multiplier specified below. Using $R^k$ as the common product factor in \eqref{eq:bessel}, choose $u_i$ by Lemma~\ref{lem:newton} with targets
+\begin{equation}\label{eq:targetpowers}
+                    R_*^{1-k}\sqrt{k}\,J^\natural d_k(\beta_m).
+\end{equation}
+Use zero targets for unwanted multiples. Formula \eqref{eq:inversefactor} gives exactly \eqref{eq:masktarget}. The targets are bounded because $J^\natural$ is bounded, $R_*\ge1$, and only finitely many $k$ occur.
+
+\subsection{Bounds on a signed row}\label{sec:boundsigned}
+In the following estimates a constant may depend on the outer parameters. We write $U^{C_r}$ for a possible loss with exponent controlled by the \emph{earlier} fields through the leading tuple. It will not depend on the size of the extra field just after that tuple, nor on the current or later field sizes. Section~\ref{sec:estimates} verifies this order of choices.
+
+For a fixed leading tuple, a monomial of row $(M,n)$ with ratio $\rho$ contains the factor $R_*^\rho$, because
+$\sum_i(a_iN_i+b_iM_i)=\rho$. Its physical amplitude after removing the grid envelope, phases and characters is bounded by
+\begin{equation}\label{eq:pertuple}
+                  C U^{C_r} R_*^\rho/A_* .
+\end{equation}
+We need the same bound for a fixed number of mixed derivatives in the remaining normalized digits, with the exponent in each variable through $\lfloor m_r'/2\rfloor$ for $r\ge1$, and arbitrarily many fixed derivatives at the root. We take these derivatives with $u$ fixed \emph{in the inverse formula}. In particular we are not differentiating the main chirp.
+
+To see the bounds, at the root the normalized $J^\natural$ and its reciprocal are smooth with bounded derivatives in the small modulation parameter. The factors involving $f_\pm''$ occur divided by the common $\kappa$, with absolute value bounded above and below. On all other bands the dependence on $|\beta_m|$ in $J^\natural$ cancels. The derivatives of $d_k$ in the remaining normalized digits will be bounded as shown after \eqref{eq:filtered}. Only their values on the fixed leading tuple are needed. Now apply the analytic choice in Lemma~\ref{lem:newton} and the window bounds \eqref{eq:window}. These arguments apply also on real neighborhoods in the normalized digits. For the exact primitive there is the additional factor $1/(2\pi i\xi)$ in \eqref{eq:primitive}. It and the indicated derivatives are bounded by fixed powers of the reciprocal minimum band frequency, determined by the leading tuple. All estimates are for the leading intensity or the exact primitive. The $O_L(T^{-1})$ errors upon differentiating are summed after $L$ is fixed.
+
+\subsection{Interpolation of a spatial sum}
+For clarity consider $n$ individual digits with moduli $P_i$, periodic coefficients $b_m$ in $m$, and a smooth compactly supported multiplier $V$ in the normalized digits. Let
+\[
+       B(y)=\sum_{m\bmod P} b_m e\left(\sum_i m_i y_i/P_i\right)
+                         \quad(y\text{ integral}).
+\]
+Fourier inversion and periodization give the exact formula
+\begin{equation}\label{eq:interp}
+ \sum_{m\in\Z^n} V(m/P)b_m e\left(\sum_i m_i z_i/P_i\right)
+   =\sum_{y\bmod P} B(y)
+               \sum_{k\in\Z^n}\check V(z-y+Pk),
+\end{equation}
+with coordinatewise products and quotients. Indeed insert the inverse grid transform for $b_m$ on the left and apply Poisson summation. If mixed derivatives through order $a$ in each variable are bounded by $C$, integration by parts bounds the kernel before periodization by $C'\prod_i(1+|z_i-y_i|)^{-a}$. This needs only the bounded support and the stated finite regularity. Derivatives in any untouched variables obey the same estimate under the corresponding mixed bounds.
+
+
+Apply this first to the strictly deeper fields, holding the current integer digits fixed. The periodic coefficients there are line phases on nonzero pairs. Their unnormalized transforms are $p_t$ times phases at $y_t\ne0$, and zero at $y_t=0$, by \eqref{eq:line}. After extracting the translation \eqref{eq:center} the remaining multipliers are smooth in the current normalized digits, with bounds inherited from \eqref{eq:pertuple}. This order is important. The translation before transformation depends on the integer lifts of the current digits. It is not assumed to be periodic in those digits. After transformation it is simply a shift of the argument in \eqref{eq:interp}.
+
+Perform the current sums next. A nonactive field contributes a factor $O(p_w)$ by \eqref{eq:line} and summability of the kernels, uniformly in any shift. A shifted root copy translates the interpolation argument in each digit by $M\eta$, where $M$ is the row's total multiplicity of $B_i$. It changes the kernels, leaving the grid residues in \eqref{eq:center} unchanged. For bounded $v$, $(1+|z+v|)^{-s}\le(1+|v|)^s(1+|z|)^{-s}$, so all copies obey the same upper estimates with fixed factors. An active field contributes at most
+\[
+             C\left(p_w^2\cD_{r+1,p_w}(z_w-Z_{w,l})+1\right)
+\]
+by the unnormalized version of \eqref{eq:collapsed}. We used $\lfloor m_r'/2\rfloor\ge2m_{r+1}'$ for the kernel decay. At the root the outer windows are smooth to any required order. The mixed derivative estimate allows these bounds to be multiplied even for a nonproduct multiplier. A terminal stage needs only the nonactive bound. All inactive pairs that have no assigned role, including $E_r$, obey that bound as well.
+
+Let $\mathcal Y$ be the grid of strictly deeper spatial pairs, excluding zero in each field. For a row $lv$ with active coordinates $W_l$, write $\rho=l\rho_v$, and take each $z_i=\nu_i T\tau_{h/\rho}(z)$ at displacement $z$ within the lifted cell. Summing the monomials of this row and both signs, and then the leading tuples, gives the upper bound in absolute value
+\begin{equation}\label{eq:majorant}
+\begin{split}
+ C U^{C_r} (A_*/D_r)^{\rho-1}
+ \sum_{y\in\mathcal Y}
+  &\prod_{t\in\cR_{r+1}}\cD_{r+1,p_t}(z_t-y_t)\\
+  {}\cdot &\prod_{w\in W_l}
+      \left(p_w\cD_{r+1,p_w}(z_w-Z_{w,l}(y,j))+p_w^{-1}\right).
+\end{split}
+\end{equation}
+Indeed taking out one factor per field multiplies \eqref{eq:pertuple} by $D_r$. We used $\lambda_r\le1$ and included the number of leading tuples in the previous-level loss. The bound is multiplied also by the grid envelope $g_{lv}(j/H)$ when present. The estimates hold for the primitive too, with the inverse-frequency loss allowed in $C_r$. At the root $C_0=0$ in both bounds. The distinct finitely many carrier harmonics at a given parent cost only a constant.
+
+Earlier unbalanced rows have no active factors. Their uniform bound is $C U^{C_r}(A_*/D_r)^{\rho-1}$ since the sum of products of $\cD$ is bounded. For later unbalanced rows the product over $W_l$ has at least one factor. Each localized part of this product must be covered, including those in which some of the fields contribute only the constant $p_w^{-1}$.
+
+\subsection{Positive corrections on the clock}
+At this lifted cell let $s=T\tau_{h/\rho}(z)$ and regard all $z_i=\nu_i s$ as functions of $s$. Put
+\begin{align*}
+   G_w(s,y)&=p_w^2 K_{r+1,l,p_w}\big(z_w-Z_{w,l}(y,j)\big),\\
+   B_y(s)&=\prod_{t\in\cR_{r+1}} K_{r+1,l,p_t}(z_t-y_t),\\
+   G_S(s)&=\sum_{y\in\mathcal Y} B_y(s)\prod_{w\in S}G_w(s,y)
+                \qquad(\varnothing\ne S\subset W_l).
+\end{align*}
+These are nonnegative and $\sum_y B_y\le1$. At a temporal puncture we omit the entire expression, as for the corresponding parent. Supplying
+\begin{equation}\label{eq:allpositive}
+                   \lambda_{r+1}\sum_{\varnothing\ne S\subset W_l} G_S
+\end{equation}
+times the common child envelopes from Section~\ref{sec:taper} suffices for positivity up to a small uniform loss. In fact expand the last product in \eqref{eq:majorant} according to the subset $S$ of localized factors. For nonempty $S$ the corresponding sum over $y$, before the common prefactor, is
+\[
+  \frac{\displaystyle\sum_{y\in\mathcal Y}
+  \prod_{t\in\cR_{r+1}}\cD_{r+1,p_t}(z_t-y_t)
+  \prod_{w\in S}p_w^2\cD_{r+1,p_w}(z_w-Z_{w,l}(y,j))}
+  {\displaystyle\prod_{w\in W_l} p_w}
+  \ \ll\ \frac{G_S(s)}{\prod_{w\in W_l}p_w}
+\]
+by \eqref{eq:K}. Even a field contributing only the constant term supplies its denominator. The child grid and time envelopes dominate the parent envelopes up to fixed constants. Thus it suffices that
+\begin{equation}\label{eq:pay}
+           U^{C_r}(A_*/D_r)^{\rho-1}
+               =o\left(\lambda_{r+1}\min_{w\in W_l}p_w\right).
+\end{equation}
+The term for $S=\varnothing$ in the expansion of the bound costs at most $C U^{C_r}(A_*/D_r)^{\rho-1}\prod_{w\in W_l}p_w^{-1}$, which then tends to zero. We will never need to generate the mean or very low frequencies of \eqref{eq:allpositive}. The next step shows how to remove them with a small uniform cost, and why this also fixes the primitive.
+

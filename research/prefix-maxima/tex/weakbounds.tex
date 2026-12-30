@@ -1,0 +1,35 @@
+\section{Small Fourier subsets and simultaneous tests}\label{sec:weakbounds}
+
+\begin{lemma}[Fourier subsets]\label{lem:net}
+Suppose a random increment $G$ supported in $[0,T]$ has the tail bound~\eqref{eq:tail} for every real $\int G\varphi$, with $V=A_2\|\varphi\|_2^2$. It suffices to have this for any prescribed finite list with negligible total additional error. Suppose $T^{-1}\le A_2\le T$, and $\|G\|_2\le T^2$ deterministically. Then outside a set of probability $O(T^{-3})$, simultaneously for the tests in~\eqref{eq:weak} and all their indicated parameters, the left side there with $G$ in place of $D$ is at most
+\begin{equation}\label{eq:net}
+                     C A_2(r_0/T)^{1/2}.
+\end{equation}
+The constant costs at most a fixed power of the physical mask bounds through order four. For a walk the estimate holds through every step if the tails hold maximally. One may interpolate with the trivial bound $C\|G\|_{0,T}^2$, replacing \eqref{eq:net} by
+\[
+             C\sqrt{A_2}\,\|G\|_{0,T}(r_0/T)^{1/4}.
+\]
+\end{lemma}
+\begin{proof}
+Work first in each unit frequency interval $[j,j+1)$ with $|j|\le T^{10}$. The squared norm on a subset of at most $r_0$ indices is a supremum squared over a complex unit sphere. After the substitution $v=t-y$, absorb the phases $e(\omega_k t)$ into that unit vector. The only translation left in the test on $G$ is of $m^{(l)}(t-v)$. The real and imaginary parts have bounded $L^2$ norms by the mask bound and orthogonality. The norm of the projected vector is Lipschitz in $t$ with constant $O(T^2)$ by Parseval and the derivative bound.
+
+Use a mesh of width $T^{-10}$ in $t$. A half-net in a complex unit sphere has size at most $5^{2r_0}$ by volume comparison. A maximum over the net costs a factor of two in the norm. The choice of subsets costs at most $(C T/r_0)^{r_0}$. Thus by \eqref{eq:tail} all the squared norms are
+\[
+          O\big(A_2(r_0\log(C T/r_0)+\log T)\big)
+\]
+simultaneously with the stated probability. A sufficiently large constant covers the polynomial number of bands, mesh points, masks and sizes. Divide by $P$ and sum with weights $O((1+|j|)^{-2})$, using $x\log(C/x)\ll\sqrt x$ for $0<x\le1$. Beyond the indicated bands use the weight and deterministic $L^2$ bound. Parseval without the weights gives the other bound.
+\end{proof}
+
+A product by a smooth cutoff $W(y/T)$ inside the integral in \eqref{eq:weak} preserves the estimate up to a factor $O((1+\|W\|_{C^4})^2)$ when $W$ is supported in $(0,1)$. Expand in period-$P$ Fourier series. A frequency shift by $h/P$ costs at most $1+|h|/P$ on the weighted norm, and the corresponding Fourier series coefficients are absolutely summable with this weight by integration by parts. Use the triangle inequality over shifts. In applying the bound to derivatives of $W(y/T)m(y)$ use the product rule and the additional cutoff derivatives. The same translation argument on Fourier coefficients gives, for multiplication by a macroscopic cutoff, a bound on $S_s$ and $Z_s$ with the weighted $\ell^1$ norm of the cutoff series, using weight $\br{\omega_h}^{s}$. For $s\le22$ a fixed number of derivatives suffices.
+
+\subsection{Passing from a mesh to all thresholds}
+Here and below a threshold is a time argument of a cumulative count or a smoothed test. Use a starting grid of spacing $h$ with $h^{-1}\ge1$ on the interval in question. At level zero monitor the values. At each finer dyadic level $l\ge1$ monitor differences between new grid points and their closest parent on the preceding level. Clip each grid to the observation interval. On $[0,U]$ take the points $jh2^{-l}\le U$ with $j\ge0$ and include $U$ at every level. A new point has a parent at distance at most $h2^{-l}$, and no test uses any margin beyond $U$. There are at most $C T h^{-1}2^l$ tests of each kind at level $l$. We apply this to partial sums of linearized changes, protecting individual values and differences as in Section~\ref{sec:prob}. If the variance sums on this list have bounds $V2^{-\beta l}$, protecting on reaching $z2^{-\beta' l}$ with $0<2\beta'<\beta$ gives expected total number of protections at most
+\begin{equation}\label{eq:chain}
+         CTh^{-1}\sum_{l\ge0}2^l
+           \exp\big(-\tfrac12(z^2/V)2^{(\beta-2\beta')l}\big).
+\end{equation}
+Use the tails up to a stop before violation of the variance bounds. On a successful walk, summing over the chain from a fine point to its initial parent gives $O(z/(1-2^{-\beta'}))$ for the full contribution there. A negligible mesh overshoot is understood.
+
+For H\"older bounds include adjacent grid differences on each level. If $h=1$ and the bounds are $z2^{-\beta'l}$, $1/4\le\beta'\le3/4$, the same chaining gives a $C^{0,\beta'}$ norm $O(z)$, provided that below the last mesh the estimate follows from a derivative bound. For two points at distance between $2^{-l-1}$ and $2^{-l}$, connect each to its level-$l$ parent and compare the at most four intervening adjacent steps there. If $\beta-2\beta'$ is small, the sum in~\eqref{eq:chain} is still $\ll \exp(-z^2/(2V))$ as soon as $(\beta-2\beta')z^2/V\ge6$. Use $2^u\ge1+u\log2$ termwise.
+
+Each application specifies the finest tested mesh. In using interpolation it suffices to bound the derivative of the \emph{final expression} and those of any terms subtracted from it. In particular there is no need to bound the sum of the absolute first-order increments of a fine random walk.

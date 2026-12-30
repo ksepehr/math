@@ -1,0 +1,135 @@
+\major{IV\quad /\quad A SIGNAL ON THE RESERVED TRIPLES}
+\section{A Fourier square root on pairs of masks}\label{sec:signal}
+
+We prove Proposition~\ref{prop:signal}. The input $J$ is small in a weighted sum of absolute coefficients and bounded in the corresponding supremum. We want a small smooth function $U$, localized within the available pulses, whose convolution square supplies $J$ after three differentiations and normalization. The terms linear in $U$ must be controlled at the same time. The basic calculation is a diagonal identity with \emph{two} real variables for each positive frequency. Off the diagonal we will use a walk. A predictable drift from protecting the walk leaves a new, smaller prescribed signal.
+
+\subsection{Iteration and support}
+Put
+\[
+           g_1=\theta/1000,\qquad d_j=d^{2^j},\qquad
+          j_*=\min\{j:d_j\le L^{-B_0}\}.
+\]
+We will take $\gamma=g_1$. Here $L^{-B_0}\le d\ll1$, so $L^{-2B_0}\le d_{j_*}\le L^{-B_0}$ and $j_*=O_{B_0}(1+\log\log L)$. The weight $s=20+2\alpha$ is kept throughout. At step $j$ we suppose we have a real target $J_j$, starting with $J_0=J$, with
+\begin{equation}\label{eq:stepdata}
+           Z_s(J_j)\le d_j,\qquad S_s(J_j)\le A_j,
+                    \qquad A_0^{\rm sig}=A .
+\end{equation}
+For this part write $A_0=A_0^{\rm sig}$, independently of the sup constant in Proposition~\ref{prop:triples}. A leakage condition during the first steps is specified below.
+
+Use fractional support intervals $I_j$ starting with the given interval and enlarging each end by $\rho_j=2^{-j-3}\rho$ at step $j$. These intervals remain inside $(2a,2b_*)$, and we keep $\supp J_j\subset T I_j$. Take a smooth cutoff $W_j$ supported in the interior of $\frac12 I_{j+1}$, with values in $[0,1]$ and equal to one except within $\rho_j/8$ of the ends there. Then $W_j*W_j\gg\rho_j$ on a neighborhood of $I_j$ by overlap of the two plateaus. Write
+\[
+         W^d(t)=W_j(t/T),\qquad
+         \Psi_j(t)=\sqrt{T/P}\,(W_j*W_j)(t/T),
+               \qquad H=J_j/\Psi_j .
+\]
+Use a smooth reciprocal on the required neighborhood cut off before the lower bound fails. All fixed derivative bounds in fractional coordinates on the cutoff and reciprocal cost fixed powers of $1+\rho_j^{-1}$.
+
+Below $M_j$ denotes a bound of the form $C (1+\rho_j^{-1}+\mathcal M)^C$, where $\mathcal M$ bounds the physical derivatives of the masks and their individual components through order 30. It may increase a fixed number of times in a step. In particular it contains no factor $A_j$. We use $C_j$ for bounds also allowing fixed powers of $1+A_j$, the current weak and sup constants and the inverse H\"older gap. We write explicit powers of $L$ for costs of the late analytic estimates. These conventions apply to fixed orders of differentiation. Where arbitrary approximation orders are requested, constants may also depend on those orders. We track their use separately. By the cutoff estimates in Section~\ref{sec:weakbounds},
+\begin{equation}\label{eq:Hbounds}
+     Z_s(H)\le M_j d_j,\qquad S_s(H)\le M_j A_j,\qquad
+        \|H\|_{s,T}^2\le M_j A_j d_j ,
+\end{equation}
+the last bound by multiplying the first two.
+
+\subsection{The two columns at each frequency}
+Take $\Lambda_0=T^{1/16}$. For each $0<\omega_k\le\Lambda_0$ choose any complex square root $a_k$ with $a_k^2=\cF H(k)$. Assign this frequency to a class $i$ by the rule of Section~\ref{sec:waves} and use that same class for the conjugate. Write $M_A,M_B$ for $W^d m_{i,A}, W^d m_{i,B}$. With $\mathrm i=\sqrt{-1}$ put
+\begin{align}
+   F_{k,1}&=\tfrac12 a_k e_k(M_A+M_B),&
+   F_{k,2}&=\tfrac{\mathrm i}{2} a_k e_k(M_A-M_B),
+                         \label{eq:rootcol}\\
+   G_{k,l}&=F_{k,l}+\overline{F_{k,l}}. \notag
+\end{align}
+The real columns $G_u$, $u=(k,l)$, give a linear map $Gz=\sum_u z_uG_u$. Let $\cB(V,W)=T^{-1/2}(V*W)$. For the products of positive frequencies the difference of the two squares cancels the two terms with identical masks. Exactly,
+\[
+    \sum_{l=1,2}\cB(F_{k,l},F_{k,l})(t)
+       =a_k^2 e_k(t)\frac{(M_A*M_B)(t)}{\sqrt{PT}}.
+\]
+The negative products give the conjugates.
+
+Write $H_i$ for the partial series of $H$ on the retained modes assigned to $i$, including conjugates. The same-sign part of $\sum_u\cB(G_u,G_u)$ is
+\begin{equation}\label{eq:like}
+ J_j-\Psi_j(H^{[0]}+H^{\rm tail})+E_j,\qquad
+ E_j=\sum_i R_i H_i,\qquad
+ R_i=\frac{M_{i,A}*M_{i,B}-W^d*W^d}{\sqrt{PT}}.
+\end{equation}
+Here $H^{[0]}=\cF H(0)/\sqrt P$ and the tail has $|\omega_k|>\Lambda_0$. By absolute summation through three derivatives their contribution after multiplication by $\Psi_j$ costs at most
+\[
+     C_j\big(T^{-1/2}+\sqrt P\,\Lambda_0^{4-s}\big)
+                               \ll C_j T^{-1/2},
+\]
+since $s\ge20.5$. The zero mode need not vanish.
+
+For mixed signs the third derivative has sup at most $C_j\sqrt{d_j}$. Indeed at fixed $t$, group by common masks and derivative orders. For any of the resulting masks $M,N$ the sequence in $k$ of
+\[
+          P^{-1}\int M(y)N^{(q)}(t-y)e(2\omega_k y)\dd y,
+                            \qquad 0\le q\le3 ,
+\]
+has squared sum at most $M_j$ by Bessel's inequality on the indices $2k$. The remaining coefficients have modulus at most $C|a_k|^2\br{\omega_k}^{3-q}/\sqrt T$. Use Cauchy--Schwarz and~\eqref{eq:Hbounds}. This argument covers even the smallest nonzero frequencies.
+
+\subsection{Putting the multiplier error back into the iteration}
+We use
+\begin{align}
+ S_s(E_j)&\le M_j A_j, &
+ Z_s(E_j)&\le L^{C_*}M_j T^{-11/32}\sqrt{A_jd_j},\label{eq:Eweights}\\
+ \|E_j\|_{0,T}&\le L^{C_*} M_j T^{-1/2}\sqrt{A_jd_j},&
+ \|E_j\|_{C^3}&\le L^{C_*} M_j d_j .\label{eq:Esizes}
+\end{align}
+Allow a fixed larger derivative order in the bounds on $W_j$ for~\eqref{eq:twomask}, always costing a fixed power of $1+\rho_j^{-1}$. The first bound in~\eqref{eq:Eweights} has no late cost. To prove it let $c_h(F)=\cF F(h)/\sqrt P$ be the ordinary series coefficients. Periodic convolution agrees with convolution on the line here, so
+\[
+         c_h(R_i)=\sqrt{P/T}
+             \big(c_h(M_{i,A})c_h(M_{i,B})-c_h(W^d)^2\big).
+\]
+Consequently
+\[
+ \sum_h\br{\omega_h}^s |c_h(R_i)|
+  \le 2\big(\|M_{i,A}\|_{s/2,T}\|M_{i,B}\|_{s/2,T}
+                            +\|W^d\|_{s/2,T}^2\big)\le M_j .
+\]
+Eleven physical derivatives suffice here since $s/2\le10.75$. Convolve with the unitary coefficients of $H_i$ and use submultiplicativity of the weight.
+
+For the sum bound, use 23 derivatives. The inequality
+\[
+     Z_s(E_j)\le
+       \left(P^{-1}\sum_k\br{\omega_k}^{2s-46}\right)^{1/2}
+                     \|E_j\|_{23,T}\ll\|E_j\|_{23,T}
+\]
+is uniform up to $s=21.5$. By~\eqref{eq:twomask} and the product rule,
+\[
+   \|R_iH_i\|_{23,T}
+           \ll L^{C_*}M_j T^{-1/2}
+                      (1+\Lambda_0)^{23-s}\|H\|_{s,T}.
+\]
+Use $23-s\le5/2$ to obtain~\eqref{eq:Eweights}. For the first estimate of~\eqref{eq:Esizes} use no derivatives. For the second use $\|H_i\|_{C^3}\ll\sqrt P\,Z_s(H)$. The last estimate need only be used on the final step. All $E_j$ are real and supported in $T I_{j+1}$.
+
+\subsection{The diagonal of a matrix of convolutions}
+Put $\mathcal L=\diag(\br{\omega_k})$ on all Fourier rows. On the input columns let $\mathcal L_{\rm in}$ multiply both columns at $k$ by $\br{\omega_k}$. As maps between Euclidean spaces, with the full square-summable sequence space for the output, we have
+\begin{equation}\label{eq:synthesis}
+ \|\mathcal L^{s/2}\cF G\|_{\op}
+    +\|(\cF G)\mathcal L_{\rm in}^{s/2}\|_{\op}
+                                  \le M_j\sqrt{A_j}.
+\end{equation}
+Indeed without the masks split into the bounded list of classes, signs and types in~\eqref{eq:rootcol}. Use orthogonality and the individual coefficient bounds $\br{\omega_k}^{s/2}|a_k|\le M_j\sqrt{A_j}$. For the first estimate also use boundedness of multiplication by each mask on the space in~\eqref{eq:sob} at order $10+\alpha$. To see uniformity, for $1/4\le\alpha\le3/4$ the sum of the squared norm at order zero and
+\[
+       \int_{|h|\le1}\|v(\cdot+h)-v\|_{0,T}^2
+                            |h|^{-1-2\alpha}\dd h
+\]
+is comparable with $\|v\|_{\alpha,T}^2$. Use Parseval and the substitution $h'=|\omega| h$ on each nonzero frequency. A bounded Lipschitz multiplier preserves this estimate up to its squared bounds, by differencing the product. Apply this to the ordinary derivatives through order ten. The common normalization factor $\sqrt P$ in passing to Euclidean coefficient norms cancels.
+
+For a real matrix $Q$ indexed by the scalar columns define
+\[
+          \cD_G(Q)=\sum_{u,v}Q_{uv}\cB(G_u,G_v).
+\]
+The unitary coefficients are the diagonal of
+$\sqrt{P/T}\,(\cF G)Q(\cF G)^\top$, with ordinary transpose. By~\eqref{eq:synthesis},
+\begin{align}
+         S_s(\cD_G(Q))&\le M_j A_j\|Q\|_{\op},\label{eq:DS}\\
+         Z_s(\cD_G(Q))&\le M_j A_j P^{-1}\|Q\|_* ,\label{eq:DZ}\\
+         \|\cD_G(Q)\|_{0,T}&\le M_j A_j P^{-1/2}\|Q\|_{\HS}.
+                       \label{eq:DR}
+\end{align}
+Here $\|\cdot\|_*$ is the trace norm. Put half the weight on each factor for the first two bounds. The absolute sum of a diagonal is bounded by the trace norm, by testing against a diagonal contraction. For the third use the Hilbert--Schmidt norm of the product. We also have the columnwise bound
+\begin{equation}\label{eq:weights}
+   Z_s(\cD_G(\diag b))\le M_j P^{-1}\sum_u w_u|b_u|,
+        \qquad w_{(k,l)}=\br{\omega_k}^s|a_k|^2 ,
+\end{equation}
+since the squared weighted norm at order $s/2$ of each column of $\cF G$ is at most $M_j w_u$. In particular $\sum_u w_u\le M_j P d_j$ and $\max_u w_u\le M_j A_j$. These two different trace estimates will allow us to handle the projection loss and the missing coordinate squares separately.

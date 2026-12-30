@@ -1,0 +1,49 @@
+\section{Removing the triples from the one-point density}\label{sec:assembly}
+
+Set $P_{\rm all}=B+G$, $p=b+G'$ on $[0,T]$. Each term of $G$ is compactly supported in $(0,T)$, so $\int f=0$. In the convolution and Fourier estimates we always use the full density $p$ and $f=p-b$. For the staircase estimate we instead use
+\[
+   p_o=p-\sum_j B_*(\,\cdot-z_j),\qquad
+   P_o(t)=P_{\rm all}(t)-\sum_j Q_*(t-z_j).
+\]
+Here $z_j$ lists all the selected centers, with repetitions when necessary. No spectral smallness is asserted for $p_o-b$.
+
+\subsection{Pointwise sign and interval mass}
+For each main angle of speed $v$ its contribution to the derivative in \eqref{eq:prescribed} is bounded below by $-v$ for an ordinary member and $-3v$ for an auxiliary member, apart from the following errors. At fixed modulation the interpolation is a convex combination of translates and possibly zero. The derivative costs at most $O(\zeta)$ from motion of the interpolation and $O(L^C/T)$ from the taper. For the designated member the lower bound improves to $-(1-\ep)v$. For an auxiliary member the bound $-3v$ continues to hold after subtracting all its selected pulses with the small errors of \eqref{eq:comparepulse} and the chosen $C^1$ and interpolation errors. At a selected pulse use \eqref{eq:auxprofile} at the nearest vector, and the derivative lower bound on the remaining weights. No taper loss occurs there. Off the selected pulses no subtraction is charged.
+
+At any one point we charge just one ordinary family per pair present and a fixed finite number of auxiliary members. The $\zeta$ errors, \eqref{eq:comparepulse} and taper errors summed over those members, and the negative parts of the extra derivatives from Section~\ref{sec:gather}, can all be made smaller than $\ep/10^4$ together. Hence in the primary cells \eqref{eq:angles} and the designated speed at least $1/20$ give $p_o\ge\ep/100$. Outside the primary cells the lower bound $b-1/16-1/100$ suffices. This argument includes transition strips, since we used the full speed with its multiplicity even on a taper.
+
+To retain mass on \emph{every} interval, let $H_*$ be the entire main primitive of the first ordinary residual member, summed over all primary cells and extended by zero elsewhere. These summands are smooth with disjoint supports. We have $|H_*|\le1/2$ by convexity. At $x_j$ the initial speed of this member is at least
+\[
+      \frac{b(Tx_j)-5/16}{3}
+        \ \ge\ \tfrac13(1-5\sqrt\pi/16)b(Tx_j)>0.14 b(Tx_j).
+\]
+For large $L$ the ratio $b(t)/b(Tx_j)$ is at most $1.01$ on the cell and the speed changes by less than $b(Tx_j)/100$. Keep $H_*$ intact, charging all the other speeds and all extra derivatives as above. This yields $p_o-H_*'\ge b/20$ on the cell and also off the cells. Consequently
+\begin{equation}\label{eq:retainedmass}
+                     p_o(I)\ge\tfrac1{20}\int_I b(t)\dd t-1
+\end{equation}
+on any interval $I$, with a single endpoint loss even if many cells intervene.
+
+\subsection{Mean distance to the integers}
+We describe the exceptional sets in physical time, giving sizes as proportions of $T$. First discard points outside the primary intervals, the auxiliary extensions and taper strips, and the fixed physical collars of width $5w$ at the two coverage ends and the auxiliary strip edges. These cost $O(\ep)+O(L^C/T)$. In the ordinary cells choose the time taper strips to cost at most $\ep$ in total. On a repeated grid the loss per monomial where its grid envelope differs from one is at most $2d\epsilon'+O(d/H)$ by the cube of Section~\ref{sec:taper}. The temporal puncture costs $p_0^{-d}$ since $p_0\mid H$. Sum by cell volume over the fixed digits of a monomial and then over monomials. Take $\epsilon'$ sufficiently small to lose at most $\ep+o(1)$ here, with the $o(1)$ negligible compared with $\ep$ in the final choice.
+
+Next discard points failing the practical nearest-digit tests on any member, also using these tests without translations on the ordinary members. For one digit moving at speed between $\nu_i/2$ and $2\nu_i$ on a physical interval of length $l$, the excluded proportions for strips of width $s_0$ at half-integers, and for nearest integer zero modulo $P_i$, are respectively
+\[
+              O(s_0+1/(\nu_i l)),\qquad
+              O(1/P_i+P_i/(\nu_i l)).
+\]
+Count complete periods and two end pieces. All $P_i/\nu_i$ are bounded by a power of $L$. The end pieces in all cells and lifts thus cost $O(L^C/T)$ in proportion. For auxiliary members also discard the $5w$-neighborhoods of these bad sets. A digit has $O(1+\zeta l)$ changes or strip passages in time $l$, so the extra cost is $O(L^{-3}+L^C/T)$ with a fixed factor. This ensures constancy of the chosen vector through any needed pulse and its $2w$-neighborhood. Taking $s_0$ small in terms of the counts gives total loss at most $O(\ep)$. No joint distribution of digits is used.
+
+With the interpolation smoothing sufficiently narrow the value error against the nearest vector is at most $\ep/(10n_0)$ per ordinary member. The auxiliary comparison has already been made in $C^1$ at fixed modulation. At the chosen vectors the two members of a pair have opposite shifts, including the temporal character for repeated pairs. The unshifted sum \eqref{eq:angles} therefore still holds modulo one for the shifted angles with multiplicities.
+
+For ordinary angles discard also the strips $\dist(z,\Z)<t_i$ for the shifted angle $z$. The shifts need not be small. Subdivide a cell at changes of the nearest integers, assigning any shift where the vector is punctured. On an interval of length $l$ with constant shift and speed between $\lambda/2$ and $2\lambda$, the discarded length is $O(t_i(l+\lambda^{-1}))$ by counting turns and end pieces. Relative to $T$ the number of pieces per component is $O(L/T+\max\zeta)$ with a fixed factor. All lower speed bounds are fixed before $L$. The total strip loss is therefore $O(\sum_i t_i)+o(1)=O(\ep)$, since the small-speed reciprocal costs occur only on end pieces.
+
+Finally discard the exceptional sets from Section~\ref{sec:gather}. On the remaining points the extra primitives total $o(\ep)$ and each ordinary angle contributes, upon adding its shifted angle to its sawtooth, an integer plus $1/2$ up to the prescribed errors. The designated attenuation costs at most $\ep/2$. For each present auxiliary angle, $3z+S_\lambda(z)$ contributes a half-integer after subtraction of its cumulative pulses, again up to small errors. Indeed all completed pulses subtract three. Near an angular or actual pulse the corresponding crossing is within $2w$, passes the practical tests, is on its plateau and is in the central range by the exclusions. Now use \eqref{eq:auxstair} and \eqref{eq:comparepulse}. Absent auxiliary members have only whole completed or future pulses at these points. Pairing the half-integers gives $\dist(P_o(t),\Z)\ll\ep$. Use the bound $1/2$ on all excluded points. Together with \eqref{eq:retainedmass} this proves \eqref{eq:ordinaryinput}.
+
+\subsection{Variation and local Fourier estimates}
+The Fourier calculation in Section~\ref{sec:estimates} gives \eqref{eq:fbound} using the polynomial estimates below. The sign $p\ge0$ and compact support of $G$ give
+\[
+              \|f\|_1\le\int_0^T(p+b)=4T/\sqrt\pi .
+\]
+Choose a smooth $\chi$ equal to one on $[-1,1]$ and supported in $[-2,2]$. Split $\widehat f$ using $\chi(\xi/K)$. The low part differentiated in physical time has $L^1$ norm at most $K\|(\check\chi)'\|_1\|f\|_1$. The differentiated high part has sup norm $O(L^C T^{-4})$ by \eqref{eq:fbound} of order four. Thus $\int_0^T |f'|\ll KT$ with a numerical constant. The removed pulses add at most $O(T)$ to the variation with an early constant. The variation of $b$ from $1/T$ onward is at most $T/\sqrt\pi$.
+
+On an interval of physical length $1\le R\le L^d$ for any required fixed $d$, linearize each intersecting packet at a point of its support there. The enlarged phase chart covers this interval since $R/T$ is smaller than the chart margin. The instantaneous frequency belongs to $\Gamma$. Use the supremum bounds for the first fractional derivative of the amplitude and second fractional derivative of the phase, and Taylor's theorem. Summed over packets the error is at most $L^C(R+R^2)/T$ and the sum of absolute amplitudes is at most $L^C$. Smooth zero extensions are included since the amplitudes vanish near the chart ends. Increasing $A_1$ gives exactly the local expansion in the proposition.

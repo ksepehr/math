@@ -1,0 +1,67 @@
+\begin{center}
+{\small\sffamily\bfseries\color{ocean} RESEARCH PREPRINT\quad / \quad v1\quad / \quad 30 DECEMBER 2026}\\[13pt]
+{\LARGE\bfseries Small prefix maxima for binary\\[4pt] additive representations}\\[13pt]
+{\normalsize Research directed by \textbf{Sepehr Karimi}\quad\href{https://github.com/ksepehr}{\texttt{@ksepehr}}}\\[4pt]
+{\small Mathematics, partial Lean formalization and manuscript by OpenAI Codex (GPT-6.3 Astra)}
+\end{center}
+
+\begin{abstract}
+How small can the largest error in the cumulative count of sums of two elements be up to a given cutoff? Montgomery and Vaughan proved a lower bound of order $(N/\log N)^{1/4}$ for every sufficiently large cutoff $N$. They asked if the logarithm could be removed. We propose a negative answer, even for sets of distinct positive integers. We first give an exact reduction to a problem about finite lists of real numbers. Our proposed construction uses a positive density whose convolution with itself has a nearly linear cumulative on the observed interval. We round most of this density to points, then correct the remaining error by varying the joint laws of triples whose sums are fixed. The conclusion would also answer the unweighted increment question and the binary case of the mean-square conjecture of Chen and Tang.
+\end{abstract}
+
+\medskip
+\noindent{\footnotesize\sffamily\color{ocean}\textbf{Verification status}\quad
+The finite reduction in Section~\ref{sec:transfer} has been checked locally in Lean. The construction of the finite lists is a proposed paper proof for review. There has been no external acceptance.}
+\medskip
+
+\section{The question}\label{sec:start}
+For an infinite set $A$ of positive integers write $A(t)=\#(A\cap[0,t])$ and put
+\[
+ R_A(t)=\#\{(x,y)\in A^2:x+y\le t\},\qquad
+ E_{A,c}(t)=R_A(t)-ct\quad(t\ge0).
+\]
+We count both orders and include the diagonal. Extend $E_{A,c}$ by zero at negative arguments. The sharp pointwise obstruction says that for fixed $c>0$, the error cannot be $o(n^{1/4})$ as $n$ runs through the positive integers. Thus there are arbitrarily large $n$ with $|E_{A,c}(n)|\gg n^{1/4}$. How far apart can such $n$ be?
+
+Montgomery and Vaughan~\cite[Cor.~2]{MV} prove that, for every sufficiently large integer $N$,
+\begin{equation}\label{eq:MV}
+    \max_{0\le n\le N}|E_{A,c}(n)|\gg_{A,c}(N/\log N)^{1/4}.
+\end{equation}
+The maximum runs over integers. They ask immediately after their display (5) for a lower bound of order $N^{1/4}$. Here is our proposed answer.
+
+\begin{theorem}\label{thm:main}
+For every $c>0$ there is an infinite set $A$ of distinct positive integers and there are integers $N_j\to\infty$ with
+\begin{equation}\label{eq:claim}
+    \lim_{j\to\infty}N_j^{-1/4}\sup_{0\le t\le N_j}|E_{A,c}(t)|=0 .
+\end{equation}
+\end{theorem}
+
+The set is fixed once $c$ is fixed. The supremum in \eqref{eq:claim} is over real $t$. Replacing $t$ by its integer part changes the error by at most $c$. There is no restriction on how fast the cutoffs grow. In fact $|E_{A,c}(n)|/n^{1/4}$ must be unbounded. Otherwise Dai and Pan~\cite[Thm.~1.1]{DP} give a set of positive lower density on which $|E_{A,c}(n)|\ge\delta n^{1/4}$ for some $\delta>0$. For a sufficiently small fixed $\eta>0$ there is such an $n$ in $[\eta N,N]$ for every large $N$, contradicting~\eqref{eq:claim}.
+
+\begin{corollary}\label{cor:two}
+For the same $A$ and $N_j$,
+\[
+ \int_0^{N_j} |E_{A,c}(t)|^2\dd t=o(N_j^{3/2}).
+\]
+For every fixed $\theta>0$, taking $N=N_j$, $H=\lfloor\theta\sqrt N\rfloor$,
+\[
+  \sum_{n=0}^N |E_{A,c}(n)-E_{A,c}(n-H)|^2=o(HN).
+\]
+\end{corollary}
+\begin{proof}
+Use the squared supremum times $N_j$ in the integral, and four times the squared supremum times $N+1$ in the sum.
+\end{proof}
+
+These statements would contradict the binary case of Chen and Tang~\cite[Conj.~1.5]{CT} and the uniform lower estimate proposed by Montgomery and Vaughan~\cite[(6)]{MV}. The distinction between a sharp cutoff and an exponentially weighted sum through infinity matters in both questions. A cutoff may be followed by a portion of the sequence making a much larger contribution to a weighted sum. Yan~\cite[Thm.~1.2 and Cor.~1.3--1.4]{Yan} gives a lower bound for the weighted integral, a logarithmic loss for the sharp cutoff and a restriction on the logarithmic density of exceptional cutoffs. His bound settles the conjecture for at least three summands. Only the binary case occurs here.
+
+\begin{proposition}[Finite construction]\label{prop:finite}
+For every $\delta>0$ and arbitrarily large real $T$ there is a finite list $Y=(y_i)$ of nonnegative reals, with repetitions allowed, satisfying
+\begin{equation}\label{eq:finite}
+   \sup_{0\le t\le T/5}
+      \left|\#\{(i,k):y_i+y_k\le t\}-Tt\right|\le\delta\sqrt T .
+\end{equation}
+\end{proposition}
+
+The reduction in the next section shows precisely why this finite formulation is equivalent to failure of the proposed strengthening of~\eqref{eq:MV}. The remainder of the paper addresses Proposition~\ref{prop:finite}.
+
+\clearpage
+\input{guide.tex}

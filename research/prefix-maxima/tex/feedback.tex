@@ -1,0 +1,126 @@
+\section{Real signs and the smaller next signal}\label{sec:feedback}
+
+\subsection{The sign walk}
+At a step $j<j_*$ start $z=0$ and use duration $u_j=C(1+|\log d_j|)$ with $C$ large numerical, rounded up to full stretches of length eight. On the last step use $u_{j_*}=C(1+\log T)$ similarly. Use a mesh with lengths at most $T^{-300}$. Freeze each scalar on first reaching distance at most $T^{-50}$ from either end of $[-1,1]$. The conditional covariance per unit time is the orthogonal projection
+\[
+                        C_z=\id_{\rm live}-\Pi_z
+\]
+on live coordinates perpendicular to the protected gradients, with $\Pi_z$ projecting onto the span of their restrictions there. Use $\sqrt\Delta C_z\xi$ on each mesh step, with fresh independent signs. The number of columns is $O(T^2)$, so the step norm is at most $O(T^{-149})$. The endpoint rule therefore keeps every coordinate in the prescribed interval.
+
+Use threshold tests on $[0,T]$, with the grids of Section~\ref{sec:weakbounds} starting at spacing one down to a dyadic spacing between $T^{-100}/2$ and $T^{-100}$. Monitor values initially, then differences to parents and between neighbors. For each of $X_f,X_D$ monitor the sum of its first-order increments, always with the diagonal deletion in~\eqref{eq:XD}. Also monitor the linear series before multiplication by the masks in~\eqref{eq:rootcol}, through derivative ten. Use the finite list grouped by sign, class and type, and monitor both real and imaginary parts. These series have squared gradients at a point at most $C_j d_j$ by~\eqref{eq:weights}, since their coefficients before differentiation are bounded by $C |a_k|/\sqrt P$. For a difference at level $l$ there is an additional factor $C 2^{-2\alpha l}$ using
+\[
+              |e(\omega h)-1|\le C\br{\omega}^\alpha|h|^\alpha
+\]
+and $s=20+2\alpha$. For the two pair tests use~\eqref{eq:pairgradient}, with extra factor $C 2^{-2l}$ for differences by the derivative bound.
+
+Protect a sum from its first absolute crossing of
+\begin{equation}\label{eq:cross}
+         d_j^{4g_1}2^{-\alpha' l}\quad\text{for the series},\qquad
+         d_j^{4g_1}2^{-l/2}\quad\text{for the two pair tests}.
+\end{equation}
+Use the \emph{current} gradient at all later mesh times. On projected steps halt on exceeding $\lfloor P d_j^{30}\rfloor$ real protections. In the last step impose no protections and require no crossings. Overshoots of the displayed levels are negligible, since the smallest level is at least $T^{-75-o(1)}$ while each step costs $T^{-149+o(1)}$ on the monitored linearizations.
+
+\subsection{The moving partner and the protection budget}
+We may stop on failure of the following net and sup bounds. For $V'=(Gz)'$, Lemma~\ref{lem:net} applies through the walk with variance parameter $A_2=C_j u_j$. Indeed~\eqref{eq:synthesis} bounds the gradient of every $\int V'\varphi$ in Euclidean norm by $M_j\sqrt{A_j}\|\varphi\|_2$, and the covariance is a contraction. The deterministic bound $\|V'\|_2\le T^2$ follows from the same estimate. Take the bound~\eqref{eq:net} as a stopping test. It holds on the stopped process except with probability $O(T^{-3})$.
+
+Use also the sup bound $\|V'\|_\infty\le C M_j d_j^{4g_1}$, allowing a sufficiently large factor. This bound and, in fact, the estimate
+\begin{equation}\label{eq:seriescontrol}
+               \|V\|_{C^{10,\alpha'}}\le C M_j d_j^{4g_1}
+\end{equation}
+follow from chaining the series sums as long as the protection budget holds. The argument also applies to every separate pulse component, since the partial series are tested before multiplication by masks. For interpolation below the finest spacing, the unmasked series through derivative eleven are bounded by $T^{15+o(1)}$ by absolute summation, using $\Lambda_0\le T$ and~\eqref{eq:Hbounds}. The error in the H\"older quotient is at most $T^{15+o(1)}(T^{-100})^{1-\alpha'}\le T^{-10+o(1)}$. The chained bounds thus give~\eqref{eq:seriescontrol} after multiplication by the masks or their components. There is no need to count the individual pulses among the protected tests.
+
+For calculating pre-step variances, the two stopping bounds suffice to give the required weak hypothesis on $D_c+V'$ in Section~\ref{sec:waves}. Indeed interpolate~\eqref{eq:net} with the squared sup bound. For $V'$ alone the left side of~\eqref{eq:weak} is at most
+\[
+        C_j(1+u_j)d_j^{4g_1}(r_0/T)^{1/4}
+                       \le d_j^{3g_1}(r_0/T)^{1/4}.
+\]
+In particular the weak norm increment is at most $d_j^{3g_1/2}$ since $\theta\le1/4$. Together with~\eqref{eq:seriescontrol} this allows the initial weak and sup constant plus one to be used for the partner throughout the iteration. The convention on constants justifying these comparisons is verified below.
+
+By~\eqref{eq:tail} and~\eqref{eq:chain}, the expected number of crossings that require protection before any halt is bounded by
+\begin{equation}\label{eq:wavecount}
+ C T\sum_{l\ge0}2^l\left[
+ \exp(-c d_j^{-1/2}2^{2(\alpha-\alpha')l})
+                 +\exp(-c d_j^{-\theta/4}2^l)\right].
+\end{equation}
+Indeed the exponents before weakening the bounds have respective factors $d_j^{8g_1-1}/(C_j u_j)$ and $d_j^{8g_1-\theta/3}/(C_j u_j)$. The inverse gap is small enough for the sum estimate after~\eqref{eq:chain}. This costs at most $T d_j^{100}$. The probability of exceeding the budget is therefore $O(d_j^{70})$. On the last step $d_{j_*}\le L^{-B_0}$, so~\eqref{eq:wavecount} tends to zero even including the factor $T$. These estimates are for first-order sums stopped on the first failed budget, including the triggering increment. The series thresholds force the required sup bound through that time apart from an immaterial overshoot. This proves the estimates without conditioning the gradient bounds on a future event.
+
+\subsection{Extracting the drift}
+The linearized sums on the final grid are $O(d_j^{4g_1})$ by chaining. For $X_D$ the centered second-order increments in the sign steps contribute at most $T^{-5}$ simultaneously on that grid with probability $1-o(1)$. Indeed, at each threshold the symmetric quadratic form has norm at most $C_j/\sqrt T$ by~\eqref{eq:synthesis}, splitting three derivatives between the factors and using Cauchy--Schwarz on the convolution. Deleting the diagonal at most doubles the norm. The centered increments have size at most $T^{2+o(1)}\Delta$, so the squared range sum is at most $T^{4+o(1)}u_j T^{-300}$. Use the bounded-increment exponential bound on the stopped sums, even over $O(T^{101})$ points.
+
+Put $R_z=\sum\Delta\,\Pi_z$ over the walk. The predictable second-order contribution is
+\[
+                -\cD_G(R_z-\diag R_z)'''.
+\]
+Indeed the live identity is diagonal and only off-diagonal terms enter $X_D$. Pass from the grid to all $t$ by interpolating the total expression minus its integrated drift. Its physical derivative has a bound $T^{3+o(1)}$ by the same calculation with four derivatives, $\|z\|_2=O(T)$, the $O(T^2)$ dimensions for the trace in the drift, and Cauchy--Schwarz for $f,D_c$. This also suffices for $X_f$. Restoring the actual coordinate squares gives
+\begin{align}
+ \|X_f\|_\infty&\ll d_j^{4g_1},\notag\\
+ \frac{2D_c*V''+(V*V)'''}{\sqrt T}
+      &=\cD_G(\id)'''-\cD_G(Q_j)'''+O(d_j^{4g_1}),\label{eq:restore}\\
+ Q_j&=\diag(1-z_u^2)+R_z-\diag R_z. \notag
+\end{align}
+Here $z$ is taken at the end of this walk. To track the sign, the restored diagonal is $\diag(z_u^2)$, while the off-diagonal cost is $-(R_z-\diag R_z)$. Their sum is $\id-Q_j$. The comparison walk of Section~\ref{sec:drift} keeps its diagonal throughout and uses a different accounting.
+
+On a projected step we have
+\[
+       0\le R_z\le u_j\id,\qquad
+         \tr R_z\le u_j P d_j^{30},\qquad
+           \|R_z-\diag R_z\|_*\le2u_jP d_j^{30}.
+\]
+An integral of projections need not retain their individual rank bound. We use the trace instead. For the diagonal shortfall apply~\eqref{eq:unfinished} with weights from~\eqref{eq:weights}. The instantaneous weighted trace loses at most $P d_j^{30}\max w_u$. Taking the duration constant sufficiently large, the expected unfinished weight is at most $C_j P d_j^{30}$, setting it to zero on a halt. Except with probability $O(d_j^{15})$ this weight is at most $C_j P d_j^{15}$. Frozen coordinates have $1-z_u^2\le2T^{-50}$. Therefore~\eqref{eq:DZ} and~\eqref{eq:weights} separately give
+\[
+        Z_s(\cD_G(Q_j))\le
+        C_j(d_j^{15}+u_jd_j^{30}+T^{-50}d_j).
+\]
+
+Now use~\eqref{eq:recursivesignal}. The target $J_{j+1}$ is real and supported in $T I_{j+1}$, since all columns are supported in $\frac12 T I_{j+1}$. By~\eqref{eq:Eweights}, \eqref{eq:DS} and the last estimate we may take
+\begin{equation}\label{eq:Anext}
+           Z_s(J_{j+1})\le d_j^2=d_{j+1},\qquad
+            A_{j+1}=M_j(1+u_j)A_j
+\end{equation}
+with $M_j$ suitably enlarged. Indeed $d_j>L^{-B_0}$ on a projected step, so the $T^{-11/32}$ error in the sum bound costs $o(d_j^2)$. The supremum bound uses the exact multiplier estimate with no power of $L$.
+
+On the last step $R_z=0$. Use~\eqref{eq:unfinished} with unit weights and zero trace loss. A sufficiently large duration constant makes the expected survivor count $o(1)$ even for the full list of $O(T^2)$ coordinates. On success move each finished coordinate to its nearest endpoint. This changes the vector by $O(T^{-49})$ in Euclidean norm. The cost in derivatives through eleven is at most $T^{15+o(1)}T^{-50}$ by the preceding pointwise bound by absolute summation. The pair change costs at most $T^{-48+o(1)}$ by the synthesis estimate and Cauchy--Schwarz. To remove the remaining diagonal shortfall, let $B(t)$ be the symmetric matrix of the differentiated convolution square divided by $\sqrt T$. Since $\|B(t)\|_{\op}\le C_j/\sqrt T$ and there are $O(T^2)$ coordinates, $2T^{-50}\sum_u|B_{uu}(t)|\le T^{-48.5+o(1)}$ bounds this shortfall. For the endpoint adjustment alone, Parseval bounds the squared weak test by $T^{-99+o(1)}$. Apply the triangle inequality for the norm on each subset. This loss is negligible even at $r_0=\lceil\sqrt T\rceil$. Thus we may take $Q_{j_*}=0$ in~\eqref{eq:restore} and absorb the errors in its error term. On this step only, pay for $E_{j_*}$ directly in $C^3$ by~\eqref{eq:Esizes}.
+
+Using~\eqref{eq:like}, the mixed-sign estimate and~\eqref{eq:restore}, the output at each step apart from the separately controlled $X_f$ is
+\begin{equation}\label{eq:telescope}
+           J_j'''-J_{j+1}'''+O(d_j^{4g_1}),
+                         \qquad J_{j_*+1}=0 .
+\end{equation}
+In particular the minus sign on $E_j$ in~\eqref{eq:recursivesignal} is necessary. The error at the final step is included by choosing $B_0$ sufficiently large.
+
+\subsection{Uniform costs and conclusion}
+We verify the cost conventions, in particular when this proposition is reused with decreasing support margins and H\"older gaps. Take $M_0'$ to bound $2+A+\mathcal M+\rho^{-1}+(\alpha-\alpha')^{-1}$, where the first $A$ covers the input sup and weak norms and $S_s(J)$. By the hypotheses we may take
+\[
+       M_0'\ll d^{-\gamma_0},\qquad
+                  M_0'\le C_*(1+\log L)^{C_*}.
+\]
+The $C_*$ in the second restriction may depend on late data. The first restriction is used with a numerical implicit factor. Once $M_j$ is bounded by fixed powers of $2^{j+1}M_0'$, the recurrence~\eqref{eq:Anext} gives for the logarithm of any fixed product of the physical costs used on a projected step, including $C_j$ and $1+u_j$, the upper bound
+\begin{equation}\label{eq:logcost}
+    C\big((j+1)\log M_0'+(j+1)^2
+                   +(j+1)\log(2+|\log d|)\big).
+\end{equation}
+Here the list of products used is fixed, $u_j\ll 2^j(1+|\log d|)$, and we allow the original weak and sup bounds plus one in the induction. In particular $A_j$ enters to the first power in the recurrence for $A_{j+1}$. Divide~\eqref{eq:logcost} by $2^j\log(1/d)$. Choosing first $\gamma_0$ sufficiently small in terms of $\theta$ and then $d$ sufficiently small gives at most $g_1/4$, uniformly in $j$. This justifies the allowance $d_j^{-g_1/4}$ for these products, including the constants used in~\eqref{eq:wavecount} and the estimates leading to~\eqref{eq:Anext}.
+
+On the other hand for propagating~\eqref{eq:holeprop}, the second bound on $M_0'$ and $j_*=O_{B_0}(1+\log\log L)$ give total logarithmic cost $O_{C_*}((1+\log\log L)^3)=o(\log L)$. We used $|\log d|\le B_0\log L$. Higher fixed orders in the safe approximation cost fixed powers of the reciprocal margins in terms with extra inverse powers of $L$. They do not recur in~\eqref{eq:Anext}. The powers of $L$ in the $f$ terms have already been paid in~\eqref{eq:pairgradient}. The product bound also implies that the costs arising from the physical constants at the last step, even with $u_{j_*}\ll 1+\log T$, are $L^{o(1)}$. Including the last $C^3$ estimate of~\eqref{eq:Esizes} all fixed products there cost at most $L^{C'}$ for some $C'$ independent of $B_0$ and $B$. Choose $B_0>B_1+10(C'+1)/g_1$. This permits the same $d_{j_*}^{-g_1/4}$ allowance. The choice of $B$ for the input leakage can be made afterwards. None of the $T^{-c}$ errors with fixed $c>0$ conflict with these choices.
+
+\begin{proof}[Conclusion of the proof of Proposition~\ref{prop:signal}]
+Fix a successful outcome at each step given its incoming data. All failure probabilities leave positive probability, and no independence between different successful steps is needed. Take $U$ to be the sum of the $V$'s. Since each successive $D_c$ includes the earlier $V'$ changes, summing the left side of~\eqref{eq:restore} gives
+\[
+                 \frac{2D*U''+(U*U)'''}{\sqrt T}.
+\]
+The cross terms in the convolution square occur exactly twice. Sum~\eqref{eq:telescope} and the $X_f$ estimates, using $\sum_j d_j^{4g_1}\ll d^{4g_1}$. This proves~\eqref{eq:Uout}. Similarly sum~\eqref{eq:seriescontrol} for the global and per-pulse bounds and the weak norm increments, the latter totaling at most $d^{g_1}$ for sufficiently small $d$. This verifies the inductive allowances and gives~\eqref{eq:Ureg}. Lemma~\ref{lem:tangent} turns each pulse into the change of a joint density, of $C^{8,\alpha'}$ norm at most $O_w(d^{g_1})$, supported in the fixed interior box and with total mass zero. Where the available density floor dominates the changes these are probability laws. This completes the construction.
+\end{proof}
+
+\subsection{Why the correction can be used again}
+
+It is useful to see which estimates survive when the incoming measure has already been changed. Consider two successive choices $V_0,V_1$, and write $D_1=D+V_0'$. Without the common factor $T^{-1/2}$ the pair terms from the two choices add up to
+\begin{align*}
+ & 2D*V_0''+(V_0*V_0)'''+2D_1*V_1''+(V_1*V_1)'''\\
+ &\qquad=2D*(V_0+V_1)''+
+              \big((V_0+V_1)*(V_0+V_1)\big)'''.
+\end{align*}
+The reason is $V_0'*V_1''=(V_0*V_1)'''$. This identity is valid also when $D$ has jumps. Keeping the old $D$ as the partner for the second choice would leave a cross term with no estimate here. This is why the walk controls the successive partners, even though the input signal is fixed at the start.
+
+For the next application, the data carried forward are the actual cumulative discrepancy, its weak Fourier bound and the remaining density on each triple. The weak bound adds by the triangle inequality on each tested set of frequencies. The $C^{8,\alpha'}$ cost on each triple can be summed over applications as long as the successive exponents decrease and the total cost fits the initial floor. These are the reasons for retaining the per-triple regularity and the uniformity as $\alpha-\alpha'$ shrinks in Proposition~\ref{prop:signal}.
+
+There remains a different source of error. The laws now have the desired mean measure, but sampling a triple still changes that measure. Sampling every triple independently at this point would require a simultaneous estimate for all thresholds, including those where $f$ oscillates rapidly. The next part first refines the laws on progressively shorter intervals. The changes at each refinement are estimated against the current measure, and Proposition~\ref{prop:signal} is used again to handle the drift from the protected directions. The final draw occurs only after the lengths have become small enough for a variance estimate to cover all tested thresholds.

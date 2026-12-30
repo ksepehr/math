@@ -1,0 +1,91 @@
+\section{Simultaneous tests in a stage}\label{sec:walk}
+
+We now give the stage estimate. Assume the conditions of Sections~\ref{sec:selection} and~\ref{sec:product} with
+\[
+ V^{-C}\le\eta\le1,\qquad 1\le A_3\ll\eta^{-1/48}.
+\]
+The additive error from $\eta_0$ in~\eqref{eq:productbound} will be smaller than any required inverse power of $V$ times $T$. Write $d_s G$ for the net change of an expression $G$ over the stage. Under these conditions we obtain
+\begin{equation}\label{eq:stage}
+   T^{-1/2}\|d_s\Phi\|_\infty
+          +\sup_k\frac{|\cF(d_s D_\circ)(k)|}{\br{\omega_k}}
+       \ll \eta^{1/8}\sqrt{\log(2V)} .
+\end{equation}
+The norm on $\Phi$ is taken over the specified observation interval. At coarse stages we require
+\begin{equation}\label{eq:rows}
+          \cF(d_s D)(k)=\cF(d_s D_\circ)(k)=0
+                 \qquad (\omega_k\in\Omega(5)).
+\end{equation}
+This entails $T^{-1/2}\|d_s(f*D)\|_\infty\le T^{-1}$ by~\eqref{eq:fbound} with sufficiently large $m$. At the fine stage with $V=L$ the constants in the stage conclusions may depend on the late exponents. We use a special variance input. Require product variance at most $T L^{-2F_1}$ on each of the following tests at stage start,
+\begin{equation}\label{eq:special}
+       (f*D)(t),\qquad
+       \sqrt P\,\cF D_\circ(k)\qquad(\omega_k\in\Omega(5)),
+\end{equation}
+where $F_1>0$ is prescribed. In this case we obtain
+\begin{equation}\label{eq:finespecial}
+ T^{-1/2}\|d_s(f*D)\|_\infty+
+      \sup_{\omega_k\in\Omega(5)}|\cF(d_s D_\circ)(k)|
+             \ll L^{-F_1}\sqrt{\log(2L)} .
+\end{equation}
+All estimates hold jointly outside a set of probability $o(1)$, starting the walk with $D=0$ in the very first stage. As usual bounds at a stage are for paths successful through the previous stages. An individual incoming state chosen after observing previous randomness need not give the corresponding conditional probabilities for all the estimates.
+
+\subsection{Gradients on the reserve coordinates}
+First take a grid value $t$ of $\Phi$. On the reserve coordinates of one tripled block its gradient is
+\[
+             G_j=2\int D(t-y)\omega_j^h(y)\dd y .
+\]
+Through the stage, for every block and every value on the starting grids specified below, we claim
+\begin{equation}\label{eq:reservenet}
+                  P_r(G)^2\le T V^{-M_1/2}
+\end{equation}
+except with probability $o(1)$. Here all grids and block locations for all stages are fixed in advance. For a unit vector on any $r$ padded Fourier coordinates, testing $G$ against its inverse transform gives a statistic $\int D\varphi$ with $\|\varphi\|_2\ll h^{-1/2}$ by bounded overlap and unitarity. In every step since the start, the map from driver and reserve displacements to the change in $D$ has polynomial operator norm into $L^2$. Indeed its columns have polynomial sup bounds, polynomial support lengths and polynomial overlap. Their Gram matrix has polynomial absolute row sums. The covariance operator norms and total time are polynomial too. This argument holds at all prior stages with smaller parameters, including the reserve changes, with no cost involving the rank exponent. Consequently the statistic is a sum of linear martingale changes from zero with the maximal tail~\eqref{eq:tail} for variance parameter $V^{C'}$. Freeze all changes after a global halt. Work on the entire stopped tree before selecting any successful history.
+
+Use a half-net as in Lemma~\ref{lem:net}. The logarithm of the number of tests is at most
+\[
+           C\big(r\log(4eN/r)+\log T\big)
+\]
+including blocks and thresholds. The tail exponent at a small multiple of the square root of the right side of~\eqref{eq:reservenet} is at least $cT V^{-M_1/2-C'}$. As $r=\lfloor T/V^{M_1}\rfloor$ and $N\le T V^{C'}$, this dominates the cost for sufficiently large $M_1$. Thus~\eqref{eq:reservenet} follows. By~\eqref{eq:reserve}, even summed over blocks and time, the reserve contribution to the variance of this first-order sum is at most $T V^{-M_1/2+C''}$.
+
+There is no reserve contribution for the scores on $D_\circ$. In~\eqref{eq:rows} impose the frequency rows, in real and imaginary parts, on both copies separately, including zero. Their number is $O(TL^{-\alpha}+L^{A_1})$, which will fit the allocation for all coarse stages. For $f*D$ at the fine stage use the sampled gradient on the tripled block. It consists of translates at spacing $h$ of $f$ integrated against the cumulative of $\omega_0^h$. Its padded discrete Fourier coefficients are bounded by $L^{C'}$. In fact the ordinary series coefficients of $f$ on the period $P$ are bounded by $L^{A_1}/\sqrt T$ and the part outside $\Gamma$ is negligible even after summing absolutely and multiplying by $\sqrt N$. A normalized exponential sum over $3N$ translates, at a padded test frequency $u$ in cycles per sample, is bounded by
+\[
+         C\min\left\{\sqrt N,\,
+               \frac{1}{\sqrt N\,\dist(h\omega_k-u,\Z)}\right\}.
+\]
+On any frequency interval of length $1/h$ this sums to
+$O(\sqrt N+T\log(2T)/(h\sqrt N))$ by sorting distances to the integers. The number of such intervals meeting $[-K,K]$ is polynomial. Multiply by the coefficient bound and use $Nh\asymp T/L^{b_0}$, $\log T\ll L$, and the bounded $L^1$ norm of the stencil cumulative. This proves the claim. By~\eqref{eq:reserve} the variance contribution on this test summed over blocks and time is at most $L^{C''}r$.
+
+\subsection{Drift of the quadratic score}
+Each sign step contributes an exact quadratic term, the convolution cumulative of the step with itself. Within a covariance block the shapes are translates by multiples of $h$ of the same stencil. Its convolution cumulative with itself is bounded and supported in an interval of length $6h$, since the stencil has zero mass. Only a bounded number of antidiagonals enter at any threshold. Different blocks and the active and reserve copies have conditionally independent steps. Thus by~\eqref{eq:antisums} the following bound holds at any threshold. On each block at each mesh time add the active and reserve drifts before taking the absolute value. The sum of these absolute values over blocks and time is
+\begin{equation}\label{eq:walkdrift}
+                O(V^{C(M_1)}\log(2T))=T^{o(1)} .
+\end{equation}
+This is where the reserve copy is needed. Its covariance pays for the trace against a possible Hankel obstruction on the active copy. The centered quadratic terms are negligible simultaneously at all the grid points by the small-mesh rule of Section~\ref{sec:prob}. For instance, with $T$ fixed the total variation of a single step of measure change is at most $C_T\sqrt\Delta$ by the deterministic bounds on dimensions, matrices and driver changes. This also bounds a centered quadratic increment by $2C_T^2\Delta$.
+
+\subsection{Costs of protection}
+Monitor first-order changes of $\Phi$ and, in the fine stage, of $f*D$. Use also the real and imaginary parts of
+\[
+       \sqrt P\,\cF D_\circ(k),\qquad |\omega_k|\le T^2 .
+\]
+The product variance of this last score is $O(A_3\eta T)$ up to the negligible additive errors, since the point test is a primitive of an exponential of modulus one, hence 1-Lipschitz. Indeed integrate first over the cumulative, ignoring a constant on mass-preserving directions. For~\eqref{eq:special} use its stronger hypothesis.
+
+Use~\eqref{eq:productbound}, \eqref{eq:producttransfer}, the actual gradient estimates and the reserve bounds. Choose $E_1$ and then $M_1$ large enough. The variance sum of each linearized test at a grid value, including all blocks, is at most
+\[
+     C T\eta^{1/4},
+\]
+and at most $C T L^{-2F_1}$ on the special tests, outside a set of probability $o(1)$. We used $A_3^2\eta^{1/3}\ll\eta^{7/24}$ and $V^{-C}\le\eta$. These are bounds on every stopped prefix. Use a stop just before a potential violation, enlarging constants to allow for a single step of deterministically negligible variance. The probability of stopping for variance is $o(1)$ by the very same estimates on the stopped walk with the smaller constants.
+
+For threshold tests start at spacing $V^{-C_1}$ and halve the spacing until it first reaches or falls below $T^{-5}$. Include the right endpoint if a last step is clipped. Keep that endpoint fixed on refinement. Take $C_1$ sufficiently large so that level-$l$ differences to parents for $l\ge1$ have the respective variance bounds multiplied by $2^{-2l}$. To see this, the derivative of~\eqref{eq:directgrad} with respect to the threshold is bounded almost everywhere by the sup norm of $2D$ times the total variation as a function of the step density. The latter is polynomial since the changing densities are combinations of grid cells with polynomial absolute coefficients. This gives a Lipschitz bound by translation. Use the corresponding bound from $f'$ in the fine stage. The number of drivers and reserve coordinates, summed with time and covariance norms, costs at most $T V^{C'}$. Thus a sufficiently fine initial spacing works. These bounds for differences do not use~\eqref{eq:reservenet} or the product potential, and $C_1$ can be chosen before $M_1$.
+
+At the first crossing of
+\[
+          K_2 \sqrt{T\eta^{1/4}\log(2V)}\,2^{-l/2}
+\]
+in absolute value, protect the current first-order partial sum through the rest of the stage. Use the same rule with $\eta^{1/4}$ replaced by $L^{-2F_1}$ for special tests. For frequency scores take $l=0$ and multiply the tolerance by $\br{\omega_k}$, omitting the multiplier for special tests. Impose the current gradients independently on every covariance block as in Section~\ref{sec:budgets}. By~\eqref{eq:chain} the expected number of threshold rows needed up to the stop is bounded by
+\[
+           C T V^{C_1}\sum_{l\ge0}2^l
+            \exp\big(-c K_2^2 2^l\log(2V)\big).
+\]
+There are $O(T)$ frequency indices per unit band. For ordinary scores sum with $\br{\omega_k}^2$ in the exponent, and for special scores use $O(T(K+1))$ indices. Taking $K_2$ sufficiently large after $M_1$ gives expected total $o(r)$. By Markov's inequality, the probability of exceeding the protection budget is $o(1)$.
+
+Now add the negligible overshoots. Chain the first-order sums to the final grid and add~\eqref{eq:walkdrift} and the centered quadratic errors at its points. For interpolation of the change of $\Phi$, factor the difference of convolution squares. One factor is a bounded cumulative and the other is a sum of grid densities of total variation as functions at most $TV^{C'}$. This gives Lipschitz constant $TV^{C'}$ for the change. The same bound for $d_s(f*D)$ follows from $f'$. The total variation of $d_sD_\circ$ is $O(T)$, so $|\cF(d_sD_\circ)(k)|\ll\sqrt T/|\omega_k|$ for $|\omega_k|>T^2$. These estimates prove~\eqref{eq:stage} and~\eqref{eq:finespecial}.
+
+The high-probability estimates above are meant jointly with those on the cap and timeout budgets. One first fixes the ranks, statistical tests, finite law descriptions and budgets. At each stage start one may choose the laws using the previous path. With finite branching the finite-mesh errors can be made arbitrarily small conditionally at each such start, using the deterministic dimension and derivative bounds. The net estimate from time zero uses only the conditional sign bounds at the successive steps.

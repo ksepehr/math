@@ -1,0 +1,67 @@
+\section{Auxiliary angles and the reserved triples}\label{sec:auxiliary}
+
+An ordinary staircase imitates point masses of weight one. In a few auxiliary staircases each jump will instead model the smoothed one-point measure of a triple. These staircases have two purposes. Subtracting their profiles leaves a primitive close to integers. The same profiles provide intervals on which we can make small changes to the triple laws. We need many such intervals, including in regions where an interpolation digit is close to changing.
+
+\subsection{The fixed cells and their copies}
+Use the auxiliary tree with $\alpha=a/2$ independently of the later $\ep$. Make two layers of small, fixed fractional cells on $[a,b_*]$. Use an equal subdivision on the first layer and move the interior seams by half a cell on the second, using half cells at the ends. Set the two nominal cutoffs to $0.70,0.80$. For each cell apply the time tests at its actual center, omitting equality as in Section~\ref{sec:delays}. The width is chosen to keep all displacements from nominal arrivals for the auxiliary tree below $\min(0.05,a/100)$. This is possible since there is no translated temporal grid. This condition also suffices at exact equality of an arrival to the cutoff.
+
+After $\ep$ is chosen, extend the cells touching the two outer ends by $\ep^2$ past the respective ends. Use their new midpoints and lengths for centers and widths $\ell$. The same displacement bounds still hold for small $\ep$. Keep the taper equal to one at least $\ep^2/3$ past each outer end and taper inside the remaining extension. Internal taper strips have widths at most $\ep^2/(100(1+N_{\rm aux}))$ with $N_{\rm aux}$ the fixed number of auxiliary cells. A separate, fixed smooth partition on $[a,b_*]$ between the two layers stays away from each layer's own internal seams. For example use a weight supported away from small fixed collars of the first seams, equal to one outside double collars, and its complement. Thus every positively weighted layer has its full plateau there. Continue the partition a fixed distance past the outer ends for tests, using a common smooth compact cutoff equal to one on a neighborhood of the central interval, supported inside $(0,1)$.
+
+For each $i=1,2,3$, each type $X=A,B$ and each cell, make a single family. Let $D_*$ count individual digits of the auxiliary tree and choose $M_*>2D_*+2$ copies of a pair within that family. All share its digit clocks and low corrections. Use the two curvatures
+\[
+              \theta_A=\theta_a,\qquad \theta_B=\sqrt3\,\theta_a.
+\]
+Choose small fixed positive speeds $\lambda_i$ rationally independent over $\Q$ by distinct prime-square-root perturbations, as detailed in Section~\ref{sec:separation}. Give every pair a distinct positive integer $d$, across cells, layers, classes, types and copies. Its two unmodulated angles are
+\begin{equation}\label{eq:auxangles}
+ \Theta_\pm(t)=T\big((\lambda_i\pm dL^{-5/2})x+\theta_X x^2/2\big)\pm\gamma_0,
+                \qquad x=t/T .
+\end{equation}
+Counting each angle with multiplicity three, require the total speed below $1/16$ with fixed room. This is possible by choosing the $\lambda_i$ after the counts and taking $L$ large. Each speed is then within a factor $1+o(1)$ of $\lambda_i$. These are root angles of the form in Section~\ref{sec:carriers} after centering at the cell midpoint and using constant phases. Take the clock $s=T\tau_{\theta_X}(u)$.
+
+For copy $r=1,\ldots,M_*$ add $\eta_r=5r+r/M_*$ to every digit $z_j=\nu_j s$ before interpolation, using the same shift for the two members. The root angles use opposite line labels. At a common nearest vector $y$ with no puncture, write the shifted high angles as $\Theta_\pm(t)\pm\gamma_{r,y}$, where $\gamma_{r,y}$ is the grid angle given by Section~\ref{sec:coding}. The change to all $B_i$ at the root in Section~\ref{sec:scalar} implements these digit translations. All later bounds hold with common corrections because the translations in the kernels are bounded. Neither the shifts nor $\gamma_0$ change the sum in \eqref{eq:angles}.
+
+\subsection{Two widths of exclusion}
+At every real digit vector at most one copy per digit lies within $1/(10M_*)$ of a half-integer. This follows from the distinct fractions $r/M_*$. At most one lies within distance one of a multiple of the digit's prime, by the spacing greater than five and because that prime eventually exceeds $10M_*+10$. Thus at least one copy avoids all these strips in all digits. Use smooth product weights, one for each copy, equal to one outside the indicated strips in every digit and zero if any distance is at most three quarters of the specified width. Divide by the sum, which is at least one. These functions are periodic with the individual prime periods and have bounded derivatives in the digit coordinates independently of the primes. Multiplying by the macroscopic layer weights gives nonnegative weights $\psi$ summing to one in each class and type on the central interval.
+
+On a support the nearest vector is locally constant and has no zero digit modulo its prime. The shift $\gamma_{r,y}$ is constant on each such piece. In particular $\psi\,e(n\gamma_{r,y})$ extends smoothly by zero where a shift is undefined, with all fixed digit derivatives bounded independently of $n$. Derivatives of the weights in physical time of positive order $j$ are $O_j(L^{-3j}+T^{-1})$ with constants from the early choices. The bounds follow by differentiation of the digit clocks and the fixed layer partition.
+
+For selecting actual triples use much narrower strips at half-integers, and exclude only digits whose nearest integer is zero modulo the prime in addition to those strips. These practical exclusions may depend on $\ep$. On the remaining set the nearest vector can be given interpolation weight as close to one as required by taking the smoothing in $I$ sufficiently narrow. We take the error small enough for the profile comparisons below. The fixed weight supports are strictly inside this good set, with uniform room in the digits.
+
+\subsection{The angular profile and the crossings}
+Let $Q_*(v)=\int_{-\infty}^v B_*(u)\dd u$. For an auxiliary angle of nominal speed $\lambda=\lambda_i$ use the periodic primitive of mean zero $S_\lambda$ defined by
+\begin{align}
+ S_\lambda'(z)&=-3+\lambda^{-1}\sum_{j\in\Z}B_*((z-j)/\lambda),\label{eq:auxprofile}\\
+ 3z+S_\lambda(z)&=3j-\tfrac32+Q_*((z-j)/\lambda)
+                      \qquad(|z-j|\le1/2). \label{eq:auxstair}
+\end{align}
+Here $w$ is small enough for disjoint angular pulse neighborhoods. The second formula follows from the first by evenness of $B_*$ and oddness of the mean-zero primitive about $j$. Away from pulses this gives $3\lfloor z\rfloor+3/2$. Use a Fejér approximation in \eqref{eq:prescribed}. The derivative stays at least $-3$ and we can achieve total $C^1$ error over all these members below $\ep/10^5$ with degrees $O(\ep^{-2})$, allowing an early constant. Indeed both the function and its first derivative are Lipschitz with early bounds. Split the Fejér integral at a sufficiently small multiple of the requested tolerance, using the tail bound of Section~\ref{sec:speeds}.
+
+Reserve a triple with law $r$ for each crossing $z(c)\in\Z$ of either shifted angle $z(t)=\Theta_\pm(t)\pm\gamma_{r,y}$ satisfying the following conditions.
+\begin{itemize}
+\item The center $c$ belongs to $[aT,b_*T]$.
+\item Throughout $[c-2w,c+2w]$ the cell is on its plateau and its translated digit vector passes the practical tests, with this same nearest vector $y$.
+\end{itemize}
+A single angular member cannot have two overlapping selected pulse supports. They would have the same nearest vector at an intersection and the speed is too small for two different integer crossings over that length. Different members may overlap and each pays for its own pulse. On a physical unit interval, each digit can change its nearest integer at most once for large $L$ and each angle has bounded speed. Subdividing at changes and counting the crossings on each piece bounds the number of centers by a fixed $M$ using only the counts of digits, cells, copies and the initial speed bounds. Thus $M$ is fixed before $w$. This also avoids any dependence on the later narrowing of the practical strips.
+
+On the union of the supports of a selected pulse and its angular model, with $z(c)=j$ and the shift fixed, \eqref{eq:auxangles} gives
+\begin{align}
+ (z(t)-j)/\lambda &=t-c+O(L^{-5/2}+\theta_a),\notag\\
+ \frac{z'(t)}{\lambda}B_*((z(t)-j)/\lambda)
+       &=B_*(t-c)+O(L^{-5/2}+\theta_a). \label{eq:comparepulse}
+\end{align}
+Indeed $|t-c|\le2w$ there, the speed ratio is $1+O(L^{-5/2}+\theta_a)$, and $B_*$ is $C^1$ with an early bound. Thus subtraction of the full pulse from the derivative of this member plus $3z'(t)$ is allowed up to an arbitrarily small error. The same comparison applies to its cumulative by \eqref{eq:auxstair}. At fixed modulation the nearest vector has weight close to one and the other weights are nonnegative. Choose the interpolation error so the sum of the resulting value and derivative errors here over all members at any one time is at most $\ep/10^5$, before the small derivative of the modulation itself.
+
+\subsection{Test masks and closed endpoints}\label{sec:testmask}
+Take a nonnegative smooth probability density $V_1$ supported inside $[-w_1/2,w_1/2]$, a scaling of a fixed bump positive about zero. In each class and type use the positive member of each pair for the test. Sum over its cells, layers and copies to define
+\begin{equation}\label{eq:actualmask}
+ m_{i,X}(t)=\sum_{\rm copies}\psi(t)
+        \sum_{j\in\Z}\lambda_i^{-1}V_1\left(
+        \frac{\Theta_+(t)+\gamma_{r,y}-j}{\lambda_i}\right).
+\end{equation}
+Here the test formulas, including the clocks and the fixed weights, continue a fixed distance past the ends as described above. This continuation needs no triples and uses no narrow time taper. In the central interval, any nonzero term has an integer crossing within $(1+o(1))w_1/2<w_1$ of the point by the speed bound. The fixed guards and slow digit changes ensure the practical tests with a single nearest vector for the entire $2w$-neighborhood of this crossing. The fixed partition stays clear of the internal taper strips and the extended outer plateaus have length at least $\ep^2 T/3$ past the ends. We make one further choice to ensure the crossing itself lies inside the closed interval.
+
+For each pair incident to an endpoint, choose the opposite constants $\gamma_0,-\gamma_0$ in \eqref{eq:auxangles} as follows. At each incident end fix a nearest translated digit vector, with any convention at ties or punctures. Require both shifted angles there to be at distance at least $1/16$ from $\Z$. At most four arcs of length $1/8$ are forbidden modulo one, so this is possible, separately for each pair. These constants may depend on $L,T$ and enter the inputs only by scalar phases. If a weight is nonzero within $2w$ of an end, its vector is the chosen endpoint vector by the fixed guards and the $O(L^{-3})$ digit speeds. Choose $w$ small in terms of the early speeds so both the turn over $2w$ and the test radius in angle are below $1/64$. There is then no mask pulse in this end collar. Every term meeting the central interval therefore comes from an actual reserved crossing in it.
+
+Grouping the summands by these crossings gives the required smooth components supported in the individual $w_1$ interiors. More explicitly, on the neighborhood of such a crossing the nearest vector and angular integer are fixed, so extend its component by zero outside that neighborhood. It vanishes with all derivatives before reaching its boundary. The bound $\|V_1^{(j)}\|_\infty\ll_j w^{-j-1}$ gives the required polynomial derivative costs through order 30 for both components and masks.
+
+At any point of the central interval a layer and copy have weight at least a fixed positive constant. The weight varies by $O(L^{-3}+T^{-1})$ per physical unit and therefore persists, with at least half this bound, over several turns on any sufficiently long fixed interval about its midpoint. The positive speed stays comparable to $\lambda_i$. A fixed interior part of the bump supplies a subinterval of positive length with a fixed positive lower bound. Omitting components crossing block ends affects only fixed collars and increases the required interval length by a fixed amount. This proves the real-variable assertions about the masks in Proposition~\ref{prop:real}.

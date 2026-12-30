@@ -1,0 +1,115 @@
+\section{Suppressing the designated frequencies}\label{sec:fine}
+
+\subsection{A lower bound from the guides}
+We work on a single active $R$-block. Take $0<\kappa<\alpha/(1000(1+M_1))$ with the coarse $M_1$, and $0<\kappa'<\kappa/(2000 C_0)$. For fixed late $B_2>A_1+3+\alpha$ put $\rho=L^{-B_2}$. Take the symmetric list
+\begin{equation}\label{eq:gridfreq}
+       \Xi=\{\xi=k/R:\dist(\xi,\Omega(5))\le\rho\},
+             \qquad d_2=|\Xi| .
+\end{equation}
+With $D_0>B_2+A_1+4+\alpha$ we have $d_2/R\ll L^{-\alpha}$ by counting intervals. The period for the orthogonality below is exactly $R$. All groups, even those in the strips near the block ends, must supply guides.
+
+Let $q_\xi$ be a primitive on the line of $e(\xi y)$, using $q_0(y)=y$. For each $\xi\in\Xi$ take the heat derivative row of
+\[
+                   R^{-1/2}\sum_i q_\xi(Y_i)
+\]
+with the Gaussian maps of Section~\ref{sec:blocklaw}, where $i$ runs through all individual labels in the block. The expected column for the second coordinate of the guide at $x$ is
+\[
+       u(x)=R^{-1/2}\big(b_\xi e(\xi x)\big)_{\xi\in\Xi},
+       \qquad C_K^{-1}\lambda\le |b_\xi|\le C_K\lambda ,
+\]
+by~\eqref{eq:guideder}. In particular it is independent of the detailed law of the chosen anchor. We will use correlation of the drivers only after fixing all the $x$.
+
+Choose a point uniformly and independently in each $H$-group, using separate standard normal inputs through $\Psi$. Orthogonality on the full block gives
+\[
+             \E\sum_x u(x)u(x)^*
+                    =H^{-1}\diag(|b_\xi|^2).
+\]
+There is a choice with the sum at least $c_K\lambda^2\id/H$. To see this, apply~\eqref{eq:gramcost} at terminal time one to the smooth columns $u(x)$. Their lengths are at most $C_K\sqrt{d_2/R}$. The sum of squared scalar products in a fixed unit direction is at most $C_K$, by~\eqref{eq:localsob} on unit neighborhoods of the chosen points and Parseval. There is bounded multiplicity since there is only one point per group. The corresponding bounds before squaring for derivatives in the normal inputs cost an additional factor $C_K H$, by the same argument with one differentiated exponential. It is enough to use $D^2$ in the minimum of~\eqref{eq:gramcost}. By~\eqref{eq:trace}, failure of the lower bound with half the expected minimum costs probability at most
+\[
+             (C_K m)^{2m}d_2
+                  \big(H^4\lambda^{-4}d_2/R\big)^m .
+\]
+This tends to zero for sufficiently large fixed $m$ by the exponent choices. Fix a successful set of guides. The argument differentiated the explicit mean column, so no continuity in the index of the chosen anchor was needed.
+
+\subsection{Killing the rows while keeping the input laws}
+Drive the maps by Brownian blocks, one per path, narrow label or two-coordinate guide, as in~\eqref{eq:heatC}. At any mesh time $s\le 1-L^{-D_1}$ the Gram matrix of just the guide columns used above has expectation at least the lower bound from their mean columns. Its fluctuation has the estimate~\eqref{eq:gramcost} with
+\[
+       U=C_K\lambda^{-1}\sqrt{d_2/R},\qquad V=C_K\lambda^{-1},
+          \qquad D=C(1-s)^{-1/2}.
+\]
+Indeed a terminal derivative is the derivative of a guide location, bounded by $C_K/\lambda$, times the corresponding normalized exponential vector. In a fixed direction bound the squared suprema on the guide supports by~\eqref{eq:localsob}. Their unit enlargements have bounded multiplicity. The bounds persist under heat averaging, with the stated cost for one further differentiation. Thus the full row Gram matrix is at least $c'_K\lambda^2\id/H$, except with probability at most
+\begin{equation}\label{eq:finefail}
+       (C_K m)^{2m}d_2
+         \left(H^2\lambda^{-8}(1+D_1\log L)d_2/R\right)^m .
+\end{equation}
+This is smaller than any required fixed inverse power of $L$ by taking $m$ large after specifying the other exponents. All these estimates apply for any adaptive covariances satisfying~\eqref{eq:heatC}.
+
+By~\eqref{eq:pathlip} the derivative of the sum of primitive scores on one path in a single frequency, before normalization, is $O_W(\lambda^{-2}H^{52})$. This also bounds the individual narrow-label and guide derivatives with an additional $C_K$. Therefore on success the norm of any diagonal block of the row projection is at most
+\begin{equation}\label{eq:finelev}
+                  C_K\lambda^{-6}H^{105} d_2/R <1/20
+\end{equation}
+for $L$ sufficiently large. This follows by bounding the squared column norms and dividing by the Gram lower bound. Use Lemma~\ref{lem:blockC} on success at the mesh left endpoint. The symmetric list gives a real row space as specified there. Use the identity on failure and in the last slice of duration $L^{-D_1}$. This defines the process by successive steps, since the heat derivatives and the matrix inverse on success are measurable functions of the state.
+
+For any real square-integrable individual scores $q_i$, grouping them by driver $\beta$ gives
+\begin{equation}\label{eq:generalvar}
+    \Var\sum_i q_i(Y_i)
+       \le 2\sum_\beta\Var\sum_{i\in\beta}q_i(Y_i)
+       \le C_W H^4\sum_i\Var q_i(Y_i).
+\end{equation}
+Use~\eqref{eq:heatvar} and Cauchy--Schwarz. For complex scores use squared absolute deviations from the mean.
+
+For the tested primitive scores we can require, for any prescribed $F_2>0$,
+\begin{equation}\label{eq:tinyvar}
+             \Var\sum_i q_\xi(Y_i)\le R L^{-F_2}
+                       \quad (\xi\in\Xi).
+\end{equation}
+Here the omission exponent $b_0$ for this stage is fixed before $D_1$. On every active block, the initial label count per unit is at most $L^{C_*}$, using $t\gg T/L^{b_0}$, $p=b+f$, the sup bound on $f$ and the fact that the original mass-one labels lie in a bounded enlargement. This counts even the narrow labels. The squared heat gradient norm for the unnormalized sum is therefore at most $RL^{C_*}$ by~\eqref{eq:pathlip}. Choose $D_1$ and the moment order in~\eqref{eq:finefail} large enough to cover this cost with the desired gain in the last slice and on exceptional steps. Specifically the expected total duration of exceptional steps before the slice is bounded by~\eqref{eq:finefail}, by summing the probabilities times mesh lengths. On good steps the integrand at the left endpoint is killed. Use the integrated mean square approximation after Lemma~\ref{lem:blockC} at fixed data, taking a sufficiently fine mesh for all rows together. It\^o isometry proves~\eqref{eq:tinyvar}.
+
+\subsection{Transfer to frequencies between the rows}
+We need a bound $R L^{-2F_1-4}$ for the variance of the sum of any one primitive whose derivative is
+\begin{equation}\label{eq:primder}
+            e(\omega y),\quad \omega\in\Omega(5),
+                    \qquad\text{or}\qquad f(t-y)
+\end{equation}
+for arbitrary observed $t$. These are precisely the tests of~\eqref{eq:special}, up to signs and additive constants, by integration against a cumulative. The zero frequency also has this interpretation. On the block enlarged by the fixed support widths, Proposition~\ref{prop:real} gives an approximation to each indicated derivative by a sum of plane waves in the designated bands, with sum of absolute amplitudes at most $L^{C_p}$ and error $O(L^{C_p}R^2/T)$. The exponent $C_p$ is chosen independently of $D_0$ and $b_0$. Reflection preserves the bands. Use the assertion on local intervals with length at most $2R$.
+
+Take $g_0=L^{B_2+2}$. Multiply each wave of frequency $\omega$ by a smooth cutoff equal to one off end strips of length $g_0$, and zero on the outer half of each strip, with derivatives of order $j$ bounded by $C_jg_0^{-j}$. Expand on the period $R$. For $\xi=k/R$ outside $\Xi$, the coefficient is bounded by
+\[
+                 C_m(g_0/R)(g_0|\omega-\xi|)^{-m}
+\]
+by integrating the cutoff against the difference frequency by parts $m$ times. The sum over this tail is $O_m((g_0\rho)^{1-m})$, since $R\rho\gg1$. We have $g_0\rho=L^2$. On the retained list the absolute sum including amplitudes is $O(RL^{C_p})$ after increasing $C_p$ if needed. Use linear combinations of the primitives on the line, even across the ends. The variance norm of the retained sum is bounded by this coefficient sum times $\sqrt{R L^{-F_2}}$ by~\eqref{eq:tinyvar}.
+
+For any derivative error of size $u$ on a label interval the primitive oscillation costs at most $u|I_i|$. Thus by~\eqref{eq:generalvar} the approximation errors arbitrarily small in powers of $L$ can be charged with a factor $O_W(H^4 R)$ on their squares. On the end strips and their fixed enlargements allow derivative error $O(L^{C_p})$, since the full periodic taper vanishes across each endpoint and the discarded tail is small. There the sum of squared widths is $O_W(g_0+1)$, giving variance cost
+\[
+                   O_W(H^4 L^{2C_p}(g_0+1)).
+\]
+First choose $D_0$ large in terms of $B_2,F_1,C_p$, then the desired $F_2$ and approximation order $m$ sufficiently large. All contributions are within the required bound with room. In particular the selection of $D_0$ used no count of narrow labels involving the as yet unchosen $b_0$.
+
+\subsection{Restricting the outcomes}
+We want displacement control for \emph{every} allowed outcome. For an interval of $q$ consecutive whole groups inside the block, the sum of the sampled locations minus their incoming means has an exponential moment bound with variance parameter $O_W(q\log^2(2H))$. Indeed use~\eqref{eq:heatprod}. The path score in one group has range $O_W(\log(2H))$, the guide has bounded range, and the narrow labels have total squared width $O_W(H^{-2})$ there. The centering is valid under the exact individual laws. Require the absolute displacement to be at most $C_W\sqrt q H^{1/8}$. For the narrow labels alone also require that on any interval in a group with endpoints on the $W_a$ grid their displacement be at most $H^{-1/2}$ in absolute value. This last test has failure probability $O_W(\exp(-c_W H))$. The total failure probability $\delta_b$ on the block is smaller than every prescribed inverse power of $L$, since there are polynomially many tests and $H\asymp L^{\kappa'}$.
+
+For every accepted sample, the displacement on labels with midpoints in any interval of length $l$ in the block is bounded by
+\begin{equation}\label{eq:blockmodulus}
+          C_W\log(2+l)+C_W\sqrt l\,H^{-3/8}.
+\end{equation}
+Use whole groups, and at most two incomplete groups with~\eqref{eq:pathlog} for the paths. Narrow labels on the partial grid cells cost only the sum of their widths there. In the early range replace the first term by $C W_a\log(2+l/W_a)$ with numerical $C$, using the width bounds there and taking $H$ large enough. In particular the full block displacement is $O_W(\sqrt R H^{-3/8})$.
+
+Let $\delta_{\rm bad}$ be a common upper bound for $\delta_b$, still smaller than any prescribed inverse power of $L$. Give weight $1-\sqrt{\delta_b}$ to the conditional accepted law. Fill in the residual one-label laws at weight $\sqrt{\delta_b}$ by a new coupling. If $\delta_b=0$ this is unnecessary. To see that this is possible, write $\nu_g,\nu_b$ for a label's conditional laws on the good and bad events. The normalized residual marginal is
+\[
+                    (1-\sqrt{\delta_b})\nu_g+
+                           \sqrt{\delta_b}\,\nu_b .
+\]
+Its mean differs from the original one by at most $\sqrt{\delta_b}$ times its width. The sum of the errors is $O_W(R\sqrt{\delta_b})$. Use the dyadic pairing of Section~\ref{sec:blocklaw} on the entire block for these residual marginals. For arbitrary distributions use finite approximations on the supports and pass to a weak limit on their compact product. The interval bounds pass to this limit since the midpoint lists are fixed, only finitely many sublists occur, and the constraints are closed. We have~\eqref{eq:blockmodulus} on this component as well, increasing the constants to absorb the change of means.
+
+Keep a tag indicating the component. For scores on the resulting samples, the good component's contribution to the second moment around the original mean is bounded by the unconditioned second moment there, since $(1-\sqrt{\delta_b})/(1-\delta_b)\le1$. The residual contribution is bounded by $\sqrt{\delta_{\rm bad}}$ times the square of the sum of individual oscillations.
+
+\subsection{Finite probability laws for selection}
+At an active block all individual densities have polynomial upper and variation bounds on their supports, in addition to~\eqref{eq:finein}. This follows from the omission at the left end,~\eqref{eq:fbound}, the fixed profiles, and the step estimates in Section~\ref{sec:coarse}. The original supports have inverse-polynomial minimum lengths there. Let $\zeta=L^{-F_3}$ with $F_3$ arbitrarily large after $D_0,b_0$. Repeat the lower histogram construction with residual density at least $\zeta/(4(W+1))$ and mass of the histogram $\lambda_i\in[1-\zeta,1]$ on each individual label. A common dyadic spacing less than $\zeta$ divided by ten times one plus the maximum variation plus twice the maximum density suffices. Use such a spacing with polynomial reciprocal, computed from deterministic bounds uniform over admissible incoming histories. Fix this grid, the large blocks and the initial threshold grids used for~\eqref{eq:reservenet} before the first coarse walk.
+
+Match $Y_i$ by the same quantile to the normalized histogram and use the cell so chosen. Replace the histogram in the incoming law by $\lambda_i$ times the uniform probability on that cell. The mean of the resulting random law is the incoming law. The two distribution functions in the quantile match differ by at most $2\zeta$, so the matched location is within $2\zeta/\lambda$ of $Y_i$ by~\eqref{eq:finein}. Replacing it by the uniform distribution and restoring the residual costs at most the grid spacing plus $W\zeta$ in mean absolute distance. Consequently the bounds for displacements persist, as do the required small variances for~\eqref{eq:primder}, by taking $F_3$ sufficiently large after the polynomial label count is fixed.
+
+For a general bounded score the expectation in this random law is a function of $Y_i$ alone. Under its original marginal its variance is bounded by the original point variance by Jensen. Thus~\eqref{eq:generalvar} and the component estimate above give~\eqref{eq:Acompare} with
+\[
+              A_3=C_W H^4,\qquad \eta_0=\sqrt{\delta_{\rm bad}} .
+\]
+The choice of $\kappa'$ ensures $H^{10}\le\eta^{-1/48}$ with~\eqref{eq:finein}. Count one unit per $R$-block with outcomes the selected cell vectors and their tags. The number of such outcomes is at most $\exp(L^{C_*})$. The loss from $\eta_0$ is negligible against all the polynomial requirements, including after two applications of the comparison.

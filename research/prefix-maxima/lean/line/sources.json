@@ -1,0 +1,25 @@
+[
+  {
+    "title": "Finite Fourier identities",
+    "sources": {
+      "chen-tang/Line.lean": "b6179a0390f48262d73f8e8db75543c2382cbb1a9022c5c8d6f5bc7102403a18"
+    },
+    "counts": {
+      "def": 18,
+      "theorem": 63,
+      "abbrev": 1
+    },
+    "endpoints": [
+      "CTLine.line",
+      "CTLine.collapsed",
+      "CTLine.inverse",
+      "CTLine.row_phase",
+      "CTLine.transform_product",
+      "CTLine.root_coeff",
+      "CTLine.coordinate_response",
+      "CTLine.even_dimension",
+      "CTLine.centered_transform",
+      "CTLine.child_coeff"
+    ]
+  }
+]

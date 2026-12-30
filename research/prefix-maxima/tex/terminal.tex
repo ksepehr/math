@@ -1,0 +1,122 @@
+\section{The last three points of each triple}\label{sec:terminal}
+
+\subsection{A three-coordinate Gaussian map}
+At depth $J$, each triple has joint density $r f_i$ where
+\begin{equation}\label{eq:terminalfloor}
+              f_i\gg H^{1000},\qquad
+                    \|f_i\|_{C^1}\le C_* H^{-C}
+\end{equation}
+on the original box. Indeed divide each univariate descendant spline by the original one. If they share an outer endpoint then on the common outermost knot interval, of length at least a constant times $H$, both are multiples of the same degree-50 power of the distance to the endpoint. Otherwise the descendant begins at least one grid spacing away. On the remainder of its support away from the two endpoint intervals the denominator has a fixed power lower bound in $H$. Hence the quotient extends in $C^1$ with polynomial costs. Take both factors and the ancestor multiplier. The candidate weights sum to at most one, and~\eqref{eq:unused} gives the floor. Except for at most $H^{1400}T$ triples, the law has mass at least $1-H^{1000}$ in a single candidate with the three position spans of length $O(H)$, by~\eqref{eq:unfintriple} at the previous transition.
+
+Draw independently between the length-$R$ blocks. Assign irregular triples to the blocks of their centers and draw them independently of everything else with their prescribed laws. On each complete block include \emph{all} regular triples, including regular triples in the end strips omitted from virtual comparisons. Use the following exact sampling map. Let $s_i$ be an offset in a fixed small interval centered at zero. Choose a nonnegative smooth probability density $b_0$ of sufficiently narrow support that its translates by these offsets lie in $(-w_1,w_1)$ and $|\widehat b_0|\ge1/2$ on $[-K-2,K+2]$. In this subsection $b_0$ denotes only this bump. Given three independent standard normal variables $X,Y,Z$ within the driver, condition on $Z$ and use density
+\begin{equation}\label{eq:T7}
+   r f_i+\epsilon_0(2\Psi(Z)-1)
+          \partial_u(\partial_u-\partial_v)
+               \big[b_0(u-s_i)g(v)\big],
+          \qquad \epsilon_0=c_* H^{1000}.
+\end{equation}
+Here $\Psi$ is the standard Gaussian distribution function and $c_*>0$ is a sufficiently small late constant. The bounds~\eqref{eq:terminalfloor} persist after division of this conditional law by $r$, since the perturbation is interior. The integral is one. Averaging over $Z$ gives the specified joint law. Draw $u$ at quantile $\Psi(X)$ of the conditional marginal, then $v$ at quantile $\Psi(Y)$ of its conditional law given $Z,u$.
+
+All three position maps are $C_* H^{-C}$-Lipschitz. In fact at either draw the one-coordinate density $p_1$ is bounded above and below by polynomial factors times the fixed one-coordinate spline. For the second draw the factor of the spline at $u$ cancels in the conditioning. The other multiplying factors and their first derivatives, including in earlier parameters, have polynomial bounds by~\eqref{eq:terminalfloor} and the lower bound on the normalizing integral. Write $F_1$ for the relevant distribution function. By the endpoint powers of the spline,
+\[
+              \min(F_1,1-F_1)^{50/51}\le C_*H^{-C}p_1 .
+\]
+The normal density at $\Psi^{-1}(t)$ is at most $C\min(t,1-t)^{50/51}$, by integrating the normal density over length $(1+|x|)^{-1}$ outward from $x=\Psi^{-1}(t)$. Derivatives of $F_1$ in the preceding parameters are at most $C_*H^{-C}\min(F_1,1-F_1)$ in absolute value, by integrating the corresponding relative bounds on either tail. Implicit differentiation first for $u$ and then for $v$ proves the Lipschitz claim.
+
+\subsection{A lower bound for second-primitive rows}
+For local frequencies $\xi$ from $\Omega(10)$ let $q_\xi''(y)=e(-\xi y)$. For each triple sum $q_\xi$ on its three positions. An affine function subtracted at the center changes only the constant in this sum, by the fixed centroid. Denote the score by $S_{i,\xi}$. Differentiate the conditional expectation in~\eqref{eq:T7} and use Lemma~\ref{lem:tangent} to get
+\begin{equation}\label{eq:meanZ}
+          \E\,\partial_Z S_{i,\xi}
+            =2\epsilon_0\,\E\Psi'(Z)\,
+                        e(-\xi(z_i+s_i))\,\widehat b_0(\xi).
+\end{equation}
+The same identity holds in expectation for the heat derivative at every time before one.
+
+Consider the vectors $R^{-1/2}(e(-\xi(z_i+s_i)))_\xi$ of length $\sqrt{d_0/R}$. First choose the offsets independently and uniformly in their small intervals. The expected sum of the outer products is at least $c_*\id$. Indeed the offset intervals around regular centers contain a fixed positive length of sampling in every sufficiently long fixed interval by the coverage property used for Lemma~\ref{lem:thick}. Apply its proof to the sum of the uniform sampling densities. We may fix offsets giving at least half the expected lower bound. To see this, generate them using separate normal inputs through $\Psi$. The columns and their input derivatives have norms at most $C_*\sqrt{d_0/R}$, and sums of squared scalar products against any unit direction are bounded by $C_*$ using~\eqref{eq:localsob} for the polynomial and its first derivative on the offset intervals. Thus~\eqref{eq:gramcost} and~\eqref{eq:trace} give failure probability at most
+\[
+                        (C_* m)^{2m}d_0(d_0/R)^m ,
+\]
+less than one for fixed sufficiently large $m$ by~\eqref{eq:sparsecount}. Make a deterministic choice in each block. By~\eqref{eq:meanZ} the Gram matrix from the mean $Z$ columns with normalization $R^{-1/2}$ is at least $c_*\epsilon_0^2\id$, allowing a smaller $c_*$.
+
+\subsection{Killing the rows and controlling \texorpdfstring{$f$}{f}}
+Use the Brownian construction of Section~\ref{sec:prob} separately in each complete block, keeping identity covariance within each three-coordinate driver. The rows are the heat derivatives of $R^{-1/2}\sum_i S_{i,\xi}$ on the block. At any mesh time $s\le1-L^{-D_1}$ their Gram is at least $c'_*\epsilon_0^2\id$ outside probability at most $L^{-N_1}$ for any prescribed fixed $N_1$.
+
+Here are the concentration details. For a coefficient vector $a$ let $z_a$ denote its trigonometric polynomial in the orthonormal block basis. The column $w_i$ of the heat derivatives corresponding to $Z$ in a triple satisfies
+\[
+  \|w_i\|\le C_*H^{-C}\sqrt{d_0/R},\qquad
+  |\ip{w_i}{a}|\le C_*H^{-C}\int_{z_i-w}^{z_i+w}|z_a(y)|\dd y .
+\]
+Indeed before heat averaging subtract the common first derivative at the center in computing the position derivative. The three positions sum to a constant, and the remaining first-derivative differences are integrals of the second derivative. Use the Lipschitz bounds on the positions. These estimates persist under heat averaging. By overlap and Cauchy--Schwarz the sum of the squared scalar products is at most $C_*H^{-C}\|a\|^2$. Use~\eqref{eq:gramcost} with an additional factor $O((1-s)^{-1/2})$ for column derivatives. The integrated matrix variation bound is
+\[
+               C_* H^{-C}(d_0/R)(1+D_1\log L) .
+\]
+The expected Gram from these columns dominates the mean-column Gram already obtained. Apply~\eqref{eq:trace} with sufficiently high fixed moment, using that $H^{-1}$ is polylogarithmic, to get the asserted probability. The two remaining columns of each driver have the same upper bounds.
+
+It follows that each diagonal block of the row projection has operator norm at most $C_*H^{-C}d_0/R=o(1)$ on success. Use Lemma~\ref{lem:blockC}, with real and imaginary rows as before, to annihilate the rows. Use identity on failure and on the final time slice of length $L^{-D_1}$. The choice is made at left mesh endpoints. The probability estimate is needed separately at each time and block. There is no union bound over all these times and blocks. As a consequence of~\eqref{eq:heatvar}, arbitrary sums of individual triple scores have variance at most twice that for independent triples with the same laws. This includes bounded discontinuous scores.
+
+Write $\rho$ for the sampled measure minus its prescribed mean over all triples and $D_\rho$ for its cumulative. We may require for any fixed $A_6>0$
+\begin{equation}\label{eq:terminalf}
+                  \Var(f*D_\rho)(t)\ll T L^{-A_6}
+\end{equation}
+on any given finite grid. Indeed this is the centered sum of the triple tests for
+\[
+             q_t(y)=\int_{-\infty}^{t-y} f(u)\dd u,\qquad
+                        q_t''(y)= f'(t-y).
+\]
+On a successful mesh step subtract from the heat integrand at the left endpoint the tested combination with second derivative $\Pi q_t''$ on that block. This makes no change after applying the covariance. The squared sum of residual derivatives costs at most $C_*H^{-C}$ times the squared $L^2$ norm of the residual second derivative, by the first-derivative difference argument just given. Arbitrary affine constants on the block have no effect. Summed over all complete blocks the squared residual norm is bounded by a constant times
+\[
+       \|\ind_{\Omega(9)^c}\cF f'\|_2^2
+                  +L^{-2N}\|f'\|_2^2
+                  +T R^{-1/2}\|f'\|_\infty^2
+\]
+by the second frequency comparison in Section~\ref{sec:localinverse} with gain $L^{-N}$, and the collar length. Use~\eqref{eq:fbound} and take $N,D_R$ sufficiently large.
+
+On failure the unprojected bound costs at most $C_* H^{-C}R\|f'\|_\infty^2$ on that block. Multiply this deterministic bound by the failure probability to estimate the expectation, then sum the time-weighted terms and add the final slice with its duration factor. Take $D_1,N_1$ sufficiently large. The independent irregular triples cost at most $O_M((T/R+R)w^2\|f\|_\infty^2)$ by oscillation. The estimates on $\|f\|_\infty,\|f'\|_\infty$ are fixed before $D_R$. Finally use the integrated mesh approximation in Section~\ref{sec:prob} for fixed parameters, refining for all the tests of the finite grid together. The variance bound~\eqref{eq:terminalf} follows by It\^o isometry. We sum the expected losses over mesh times and blocks before using concentration for independent block variables. We do not require simultaneous success of the projections.
+
+For clarity on order, take $L^{F_4}$ to dominate the sup and normalized $L^2$ bounds on $f,f'$ and take $A_5>B+2$ in~\eqref{eq:leakJ}. We can choose
+\[
+ D_R> 4(A_5+A_6+F_4+10),\qquad
+      D_1,N_1>A_6+2F_4+10
+\]
+increasing $D_R$ further to cover the interval count in~\eqref{eq:sparsecount}. Use the same frequency comparison gain $L^{-N}$ throughout, with $N=A_5+A_6+F_4+6$. Indeed $D_R/2-2.4>N$, so the order-two comparison suffices. Then take a moment order with $e_0 m>N_1+D_R+10$. The polylogarithmic factors in~\eqref{eq:terminalfloor} and the inverse map are harmless. The constants and gains only require elementary sizes.
+
+\subsection{From variance to a simultaneous bound}
+Fix the successful pre-draw state $\nu=p+D'$ and use the shortened observation range as in~\eqref{eq:T5}, now with $h=H$. The normalized change of the pair cumulative is
+\[
+            \frac{2p*D_\rho+2D*\rho+D_\rho*\rho}{\sqrt T}.
+\]
+Use~\eqref{eq:modeltrip} on the total model change since the start of the triple stages. We have~\eqref{eq:terminalf} for the $f$ term, with independent centered block summands of polynomial size in $L$. The other two terms each have variance sums of order at most $O_M(HT)$ before normalization, after separating a bounded diagonal contribution as follows.
+
+For $D*\rho$ use the comparison with independent triples. For each nonexceptional triple choose a reference position for each of its three coordinate ranges $J_{i,k}$ on the dominant candidate. The oscillation of $D(t-\cdot)$ there is bounded by both $2\|D\|_\infty$ and $(\nu+p)(t-J_{i,k})$. Use their product for the squared oscillation. As in the child comparisons each range carries at least half a unit in a designated summand of $\nu$, so summing costs $O_M(HT)$ by~\eqref{eq:T5}. The other probability $H^{1000}$ and the $O(H^{1400}T)$ exceptional triples are covered by the sup bound.
+
+For the quadratic term let $\rho_Q$ and $D_{\rho,Q}$ be the pieces on block $Q$, and $\nu_Q$ the corresponding mean measure of the triples only. Supports lie in the original block enlarged by $w$, also for the signed cumulative by zero total mass. Thus a block has only boundedly many partners in a pair at a given threshold, and at most boundedly many blocks can occur twice in a contributing pair. Their self terms cost $O_M(R^2)$ each deterministically.
+
+For different blocks the terms are centered by independence. Condition on block $Q'$ supplying the cumulative. Write $u(y)=D_{\rho,Q'}(t-y)$ and denote the three positions of triple $i$ by $Y_{i,k}$. For $Q\ne Q'$ the variance comparison on $Q$ gives
+\[
+ \E\left[\left(\int u\,\dd\rho_Q\right)^2\,\middle|\,Q'\right]
+ \le 2\sum_{i\ {\rm in}\ Q}\operatorname{Var}\!\left(\sum_{k=1}^3u(Y_{i,k})\right)
+ \le 6\int |u|^2\dd\nu_Q .
+\]
+The variances on the right use the individual triple laws with $u$ fixed. The last bound follows by squaring a sum of three terms. Thus the sum of second moments is at most a numerical constant times
+\[
+               \sum_{Q\ne Q'}\int
+                    \E |D_{\rho,Q'}(t-y)|^2\dd\nu_Q(y).
+\]
+\newpage
+For this inner expectation apply the same comparison on $Q'$. A nonexceptional triple contributes at most a constant times
+\[
+              \sum_{k=1}^3\ind_{J_{i,k}}(t-y)
+                  + H^{1000}\ind_{[z_i-w,z_i+w]}(t-y),
+\]
+since off its three ranges the cumulative on the dominant candidate is fixed, and outside the pulse all the outcomes agree. For an exceptional triple use the indicator of the full pulse times a constant. The range indicators cost $O_M(HT)$ by~\eqref{eq:T5}. For each full pulse the mean measure of the \emph{partner triples} in the reflected interval is $O_M(1)$, by the local count of centers and mass three per triple. Thus the exceptional and small-probability terms cost $O_M((H^{1400}+H^{1000})T)$ together.
+
+Use a bounded edge coloring into matchings for the unordered block pairs as in Section~\ref{sec:last}. Within each such matching the summands are independent. All block summands of every kind are bounded by a fixed power of $L$. At one threshold, by~\eqref{eq:bern} a deviation above $z\sqrt T$ apart from the deterministic terms has failure probability at most
+\[
+            C\exp\left(-\frac{c_M z^2}
+                           {H+L^{-A_6}+z L^{C_*}/\sqrt T}\right).
+\]
+Take $z=(\log L)^{-1}$. Since $H\asymp(\log L)^{-40}$ this permits all points of a grid simultaneously, taking the first dyadic spacing at most $T^{-10}$ and including both endpoints, with probability tending to one. Between grid points the new pair cumulative is monotone, so comparison to $Tt$ at its two neighbors suffices. One can also estimate the change itself uniformly. The ordinary-ordinary terms cancel exactly and the remaining old terms have density bounded by $TL^{C_*}$ by~\eqref{eq:terminalfloor}, overlap and the total mass bound.
+
+\begin{proof}[Conclusion of the proof of Proposition~\ref{prop:triples}]
+Fix a successful realization of the terminal draws. Each pulse gives exactly three points with its prescribed centroid. The estimates above give $o(1)$ in normalized error apart from the model contribution. Add the $O_M(w^\tau)+o(1)$ from the comparisons and the single $O_M(\sqrt w)$ cost in~\eqref{eq:modeltrip}. This is~\eqref{eq:outputtrip} since the final range contains $[0,T/5]$ and the constants indicated by $M$ in this part can also depend on $A_0$. The proof uses all pairs of the actual points, including pairs from the same pulse and the diagonal.
+\end{proof}

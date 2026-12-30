@@ -1,0 +1,80 @@
+\section{The interaction with the current measure}\label{sec:waves}
+
+Let $D_c$ be the actual cumulative discrepancy just before step $j$ of the signal construction, and let $V=Gz$ with all $|z_u|\le1$. We will add $V''$ to the measure, so $D_c$ will be replaced by $D_c+V'$. We control two separate tests
+\begin{align}
+  X_f(t)&=\frac{2(f*V')(t)}{\sqrt T},\label{eq:Xf}\\
+  X_D(t)&=\frac{2(D_c*V'')(t)+(V*V)'''(t)}{\sqrt T}
+                           -\cD_G(\diag(z_u^2))'''(t).
+                          \label{eq:XD}
+\end{align}
+We delete the diagonal in $X_D$ from the start, then restore the actual squares at the end. These tests and their first derivatives in the physical variable $t$ will have small squared gradient norms in the variables $z$. We work through $0\le t\le T$.
+
+\subsection{The cumulative term}
+Assume for the present that $D_c+V'$ has the weak bound of~\eqref{eq:weak} and bounded sup with constants allowed in $C_j$. We justify this bound along the walk in Section~\ref{sec:feedback}. Before the diagonal subtraction, the $u$th derivative with respect to $z$ in~\eqref{eq:XD} is
+\[
+                   2(D_c+V')*G_u''/\sqrt T .
+\]
+A further physical derivative just replaces $G_u''$ by $G_u'''$. Expand the derivatives of~\eqref{eq:rootcol} and group by common mask and derivative order. Write
+\[
+   c_k=\int (D_c+V')(t-y)M^{(l)}(y)e_k(y)\dd y,
+        \qquad v_k=|a_k|^2\br{\omega_k}^{8},
+\]
+where $0\le l\le3$ and $M=W^d m_{i,X}$. The squared gradient is bounded by a fixed sum of expressions
+\begin{equation}\label{eq:split}
+                  \frac{C}P\sum_k v_k\br{\omega_k}^{-2}|c_k|^2.
+\end{equation}
+By~\eqref{eq:Hbounds}, $\max v_k\le C_j$ and $P^{-1}\sum_k v_k^2\le C_j d_j$. At most $C_j P d_j^{3/5}$ indices have $v_k>d_j^{1/5}$. On these use the weak bound, with the cutoff factor as in Section~\ref{sec:weakbounds}. Pad the cardinality to $\lceil\sqrt T\rceil$ if necessary, and note that $C_j P d_j^{3/5}<T$ by the constant estimates below. On the remaining indices use Parseval and the sup bound. Since $T^{-1/2}\ll d_j^{3/5}$, this gives
+\[
+                  C_j(d_j^{3\theta/5}+d_j^{1/5})
+                              \ll C_j d_j^{\theta/2}.
+\]
+The argument applies to any subset with the corresponding sum of $v_k^2$. The subtracted gradient $2z_u\cB(G_u,G_u)'''$ and its first physical derivative have modulus at most $M_j |a_k|^2\br{\omega_k}^{4}/\sqrt T$ by Cauchy--Schwarz on the convolution. The sum of their squares is at most $M_j\|H\|_{4,T}^2\ll C_j d_j$.
+
+\subsection{The frequency assignment and leakage}
+Choose an exponent $B_1$ sufficiently large in terms of the powers in~\eqref{eq:weakf} and the bound $\|f\|_{0,T}\le L^{C_*}$. Take $B_0>B_1$ and then $B$ sufficiently large. For steps with $d_j>L^{-B_1}$ use decreasing parameters $q_j$ from 4 toward 2, and intermediate parameters $q_{j+1/2}$. Equal spacing on this range, allowing for all $j_*+1$ steps, gives gaps greater than $L^{-0.01}$ for large $L$. Let
+\[
+   \eta_j=P^{-1/2}\|\ind_{\omega_k\in\Omega(q_j)}\cF J_j(k)\|_2 .
+\]
+We show that $\eta_j\le L^{-B+o(1)}$ as long as this assignment is needed. Initially use~\eqref{eq:signalinputs}. The induction uses the form of the next target,
+\begin{equation}\label{eq:recursivesignal}
+       J_{j+1}=\cD_G(Q_j)-E_j,\qquad
+                  \|Q_j\|_{\op}\le 1+2u_j ,
+\end{equation}
+where on these steps, with $d_j>L^{-B_1}$, the walk has duration $u_j=O(1+|\log d_j|)$. Its construction is given in Section~\ref{sec:feedback}. We use no rank hypothesis on $Q_j$ here.
+
+Call a source frequency safe if it lies outside $\Omega(q_{j+1/2})$. On safe frequencies choose the class from~\eqref{eq:avoid} with $q=q_{j+1}$, $q'=q_{j+1/2}$. This works also for their negatives by symmetry. On the others choose the class from~\eqref{eq:weakf}. With $G_b,G_s$ denoting the restrictions of the synthesis to the latter and to the safe columns respectively, for any fixed $N_0$ we have
+\begin{align}
+ P^{-1/2}\|\ind_{\omega_k\in\Omega(q_{j+1/2})}\cF H(k)\|_2
+      &\le M_j\eta_j+ L^{-N_0},\label{eq:holeH}\\
+ \|\ind_{\Omega(q_{j+1})}\cF G_s^{(l)}\|_{\op}
+      &\le L^{-N_0}\qquad(0\le l\le2).\label{eq:safesyn}
+\end{align}
+The indicator in the second line uses output frequencies. For the first, all shifts from outside the old bands to the intermediate ones have $|h|\gg P L^{-3}$ in Fourier index. Sum the tail of the macro reciprocal series, using \eqref{eq:stepdata} for the full RMS. For the second, the approximating trigonometric polynomials in~\eqref{eq:harmonics} have no output in the indicated bands. On each common mask use the $C^2$ error times the corresponding partial series. The latter map and its first two derivatives have operator norm to $L^2$ bounded by $C_j$, by orthogonality and $\sup_k\br{\omega_k}^2 |a_k|\le C_j$. Use extra fixed powers in the approximation to absorb these factors. In particular the number of source columns does not multiply the error.
+
+In the diagonal formula for $\cD_G(Q_j)$, every term with a safe factor costs at most $C_j(1+u_j)L^{-N_0}$ in normalized RMS on the new bands. Use~\eqref{eq:safesyn}, placing the other factor in Hilbert--Schmidt norm, at most $C_j\sqrt P$ by the sum of the column weights. For the remaining term write $B_b=\cF G_b$. Its diagonal at output $h$, apart from the constant $\sqrt{P/T}$, has modulus at most
+\[
+              (1+2u_j)\sum_u |B_b(h,u)|^2 .
+\]
+For each sign, class and type, the row sum of squares is bounded using convolution in the frequency index. The inputs are the list of $|\cF H(k)|$ on the unsafe frequencies and the squared moduli of the ordinary series coefficients of a common mask combination. Indeed a modulated mask $e_k M$ has unitary coefficient $c_{h-k}(M)$ at $h$. The second list has $\ell^1$ norm bounded by $M_j$ by Parseval. Add the estimates over the fixed number of parts. Young's inequality and~\eqref{eq:holeH} give
+\begin{equation}\label{eq:holeprop}
+  \eta_{j+1}\le C_j(1+u_j)(\eta_j+L^{-N_0})
+                       +\|E_j\|_{0,T}.
+\end{equation}
+In particular the old leakage occurs to the first power. By~\eqref{eq:Esizes} the last term is negligible in any prescribed power of $L$. Take $N_0>2B+2$. The product of all the preceding factors is $L^{o(1)}$ as checked in Section~\ref{sec:feedback}, proving the claimed induction.
+
+\subsection{The term with \texorpdfstring{$f$}{f}}
+On the safe columns,~\eqref{eq:safesyn} gives squared gradient bounds for $X_f$ and its first time derivative smaller than any required fixed inverse power of $L$. Indeed the translated, reflected $f$ has normalized $L^2$ norm at most $L^{C_*}$ and negligible coefficients off $\Gamma$ by~\eqref{eq:fbound}. Use the operator bound on those rows and~\eqref{eq:synthesis} on the negligible remainder. For the other columns use~\eqref{eq:split} with $f$ in place of the partner. The same splitting argument applies with~\eqref{eq:weakf} in place of the weak bound, at an extra cost $L^{C_*}$, since its exponent is at least $\theta$ and Parseval costs at most a fixed power of $L$. Here $\omega_k$ is in the fixed range $[-K,K]$ at fixed late data. Thus~\eqref{eq:holeH} gives
+\[
+          P^{-1}\sum_{\rm unsafe} v_k^2
+               \le C_j(1+K)^{16} L^{-2B+o(1)}
+               \le C_j L^{-B}.
+\]
+Consequently in the range $d_j>L^{-B_1}$ the bound for those squared gradients is at most $C_j L^{C_*}L^{-B\theta/2}$.
+
+When $d_j\le L^{-B_1}$, use the assignment of~\eqref{eq:weakf} everywhere. With the full sum of $v_k^2$ the result is $C_j L^{C_*}d_j^{\theta/2}$. Thus by taking $B_1\theta/6>C_*+1$ and $B\theta/2>C_*+B_1\theta/3+1$, increasing these exponents if needed, we obtain throughout
+\begin{equation}\label{eq:pairgradient}
+  \|\nabla_z X_f^{(l)}(t)\|^2+
+  \|\nabla_z X_D^{(l)}(t)\|^2\le C_j d_j^{\theta/3},
+                                \qquad l=0,1 .
+\end{equation}
+The constants $C_*$ used in these comparisons involve fixed orders of the model estimates, independently of $B_0,B$. Higher order approximation in~\eqref{eq:safesyn} is needed only after these powers have been specified.

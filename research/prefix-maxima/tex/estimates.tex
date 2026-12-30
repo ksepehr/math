@@ -1,0 +1,114 @@
+\section{Uniform inversion and the choice of powers}\label{sec:estimates}
+
+\subsection{Returning to the Fourier square}
+Sum \eqref{eq:primitive} over the retained coefficients of \eqref{eq:series}, using \eqref{eq:inversefactor} at each lift. Denote the resulting primitive by $G$ and put $f=G'$. Let $\Gamma$ be the union of the frequency ranges on enlarged phase charts, including the negative bands. The ranges for different carriers will be disjoint, with no band meeting zero. All amplitudes on a chart have a margin to its boundary, also in frequency. Here and in this section we use the polynomial estimates of Sections~\ref{sec:analytic}--\ref{sec:costs}. These concern only smoothness, curvature, separation and counting. The powers of $L$ in the estimates may vary. We distinguish them from the much more restrictive powers of $U$ needed for smallness of the leading terms.
+
+The function to bound in sup on $0\le t\le T/3$ is $(2b*G+f*G)/\sqrt T$. Its Fourier transform is
+\begin{equation}\label{eq:unifinv}
+   \sqrt T\,\frac{2M_\xi D(\xi)+D(\xi)^2}{2\pi i\xi}
+                  =(2M_\xi+D(\xi))\widehat G(\xi).
+\end{equation}
+Off $\Gamma$ use the second expression. The singularity $|\xi|^{-1/2}$ is integrable at zero and the rapid decay of both transforms away from their bands gives an $L^1$ error $O(L^C T^{-N})$ for any required fixed $N$. On $\Gamma$ use the first expression with \eqref{eq:station}. Amplitudes, the number and lengths of bands and the maximum reciprocal frequency there all have polynomial bounds in $L$. Replacing $D$ by the principal terms on each band thus costs $O(L^C T^{-1/2})$ in $L^1$, including the rapidly decreasing tails of the other bands. These bounds give errors in sup after inversion.
+
+\named{Multiplication on the temporal grid}
+On a positive band the principal part of $D/M_\xi$ is exactly the retained series $Y$ with each row's temporal factors already combined by the main rule of \eqref{eq:gridmult}. Apply that rule to each product in $2Y+Y^2$. The temporal labels used in this step are nonzero modulo $q+1$, including the combined ones through degree $2J$, by \eqref{eq:rowphase}--\eqref{eq:alias}. The factor $\sqrt T$ in \eqref{eq:unifinv} makes a direct absolute integral bound on the product errors inadequate.
+
+For any prescribed $m_1$ each such error is a trigonometric polynomial in the full vector $z$ with sup norm $O_{m_1}(B_1^{-m_1})$ on the entire torus, \emph{before} substituting $z_i=T\ell H^{a(i)}\xi$. Consequently its individual Fourier coefficients have the same bound. There are $O(L^C)$ of them, since the boxes of lifts have fixed enlargements. Expand them as translations. The remaining phase on inversion, with the factor $T$ removed, is
+\begin{equation}\label{eq:return}
+   (x-\rho c-\ell\pi_0(j))\xi-\rho\mathcal L_m(\xi),\qquad x=t/T,
+\end{equation}
+where $m$ is the digit tuple and $c$ the stage center. Its second derivative is $-\rho/\phi_m''(u)$ with $\xi=\phi_m'(u)$. Stationary phase bounds the inverse of the remaining smooth multiplier, \emph{including} $\sqrt T$, by a power of $L$, uniformly in $x$. The count of terms, that power and all multipliers used here are independent of the chosen torus decay order $m_1$. Thus the total cost is
+\begin{equation}\label{eq:griderror}
+                        O_{m_1}(L^{C'}B_1^{-m_1})
+\end{equation}
+with $C'$ fixed before $m_1$. We will have $B_1\ge L^{\tau/(2D)}$, so any required power saving follows. For single cells there is no grid error.
+
+\named{The surviving rows}
+In the main rule for products the convolution of grid envelopes and addition of labels are associative. Thus the only terms through the retained times in $2Y+Y^2$ are the inputs $Z$, by Section~\ref{sec:delays}. For all other products expand the temporal polynomials exactly. The derivative of \eqref{eq:return} is
+\[
+              x-\rho c-\ell\pi_0(j)-\rho u.
+\]
+It is separated from zero on their supports for $0\le x\le1/3$ by the cutoff margins. Integration by parts gives $O(L^C T^{-1/2})$ in total.
+
+For each input in $Z$ use inverse stationary phase. The critical coordinate is
+\[
+               u=(x-\rho c-\ell\pi_0(j))/\rho ,
+\]
+independent of the digit tuple at a fixed row and lift. The phase is $T\rho\phi_m(u)$ and the inverse factor is $1/(\sqrt\rho\,J_m(u))$, including the opposite stationary angle. The remainders cost $O(L^C/T)$ in total. At degree one the coefficient of $Y$ is half that of $Z$. Inverting $\sqrt T\,M_\xi^2 Z/(2\pi i\xi)$ at leading order therefore gives the corresponding earlier physical primitive with the extra multiplier
+\begin{equation}\label{eq:linear}
+                         2M_{\phi_m'(u)}
+\end{equation}
+applied \emph{before} the digit sum. We can apply the same interpolation estimate \eqref{eq:majorant} at fixed $u$ with one extra inverse-frequency cost. There are no active fields at these earlier rows. All calculations on negative bands follow by conjugation.
+
+\subsection{Simultaneous choices of powers}\label{sec:powers}
+We use two maximal trees. Each starts with $J=\lceil30/\alpha\rceil$ and a number $0<\Delta<1/10$ such that $|\rho-1|\ge\Delta$ for every unbalanced row. Both choices are made quantitatively in Section~\ref{sec:parameters}. Write $R$ for the terminal depth, $n_r=|\cW_r|>0$ at $0\le r<R$. At level $R$ only the final field remains. The assigned primes and the extra prime at level $r<R$ have sizes $U^{b_r'}$ and $U^{e_r'}$, respectively, within a factor of two. First choose exponents depending only on the tree. These specify growth rates. We set the grid dimensions, interpolation accuracy, harmonic degrees and fixed enlargement factors before realizing the field sizes at a large $L$. Section~\ref{sec:parameters} accounts for the resulting constants. Smoothness for inversion in the continuous frequency holds with the integer digits fixed. The finite differentiability in \eqref{eq:window} is needed separately for interpolation in normalized digits.
+\begin{align}
+ E'_0&=0,\qquad b'_r=1000(J+1)(1+E'_r),\notag\\
+ e'_r&=\left\lceil10^4\Delta^{-1}(1+E'_r+n_r b'_r)\right\rceil,\qquad
+ E'_{r+1}=E'_r+n_r b'_r+e'_r. \label{eq:exponents}
+\end{align}
+$E'_r$ is an accumulated exponent, distinct from the extra field $E_r$. The place weights used in \eqref{eq:alias} and the vector $e'$ of \eqref{eq:move} are separate from these exponents. We arrange
+\begin{equation}\label{eq:corridor}
+ U^{E'_r+0.49}\ll\mathcal A_r:=A_*/D_r\ll U^{E'_r+0.51},
+ \qquad \zeta\ge U^{-1},\quad \zeta=o(1).
+\end{equation}
+The power estimates do not use the dimension, component count or harmonic degrees. Those affect fixed factors only.
+
+Set
+\[
+ q_0'=w_0'=0,\qquad q'_{r+1}=2n_r b'_r,\qquad
+ w'_{r+1}=1+2(E'_r+n_r b'_r),\qquad C_r=q_r'+2w_r'.
+\]
+There are $O(U^{q'_r})$ leading tuples and the maximum reciprocal band frequency is $O(U^{w'_r})$. Use the first nonzero leading digit in \eqref{eq:vel}, which precedes the extra field $E_{r-1}$, and first-place dominance. The velocities of all remaining digits are $O(|\beta_m|)$ on the enlarged normalized boxes at a nonroot node. Since $\xi=\beta_m(1+hu)$ there, mixed derivatives in those digits of $1/\xi$ cost $O(U^{w'_r})$ at each required order. The additional multiplier \eqref{eq:linear} costs only $O(U^{w'_r/2})$ with the same derivatives. The normalized Jacobian is independent of $|\beta_m|$. The gap provided by the two digits of $E_r$ gives $\mathcal T_w\sum_{i\ {\rm deeper}}\nu_i\ll p_{E_r}^{-2}$ for each $w\in\cW_r$, so \eqref{eq:filtered} has bounded mixed derivatives in the remaining normalized digits. At the root there is a fixed positive lower frequency bound. Thus $C_r$ suffices for \eqref{eq:majorant}, including the primitive and \eqref{eq:linear}.
+
+For every earlier row we have a bound by a fixed multiple of
+\begin{equation}\label{eq:linpower}
+                         U^{C_r-\Delta(E'_r+0.49)} .
+\end{equation}
+Its exponent at the root is $-0.49\Delta$. At depth $r+1$ the exponent is below $-100$ by \eqref{eq:exponents}, since $C_{r+1}\le 2+6(E'_r+n_rb'_r)$. The factor $R_*=\lambda_r\mathcal A_r$ tends to infinity even at a child, since $E'_{r+1}+0.49-b'_r/2>1$. For a later unbalanced row $\rho-1\le J$ and
+\[
+           b'_r/2>C_r+J(E'_r+0.51)+2,\qquad b'_r>2+2E'_r .
+\]
+This gives \eqref{eq:pay} with a gain $U^{-2}$. The second inequality also yields $\mathcal T_w\ll p_w^{M_0+2}$ in Section~\ref{sec:smallprim}. The preceding places and $1/\zeta$ cost $O(U^{1+2E'_r})$ and the current assigned places cost $O(p_w^{2n_r})$.
+
+\named{Three groups}
+Use subscripts $a,o$ for the auxiliary and ordinary trees. For either tree define $V=1+E'_R$ and $a_*=\Delta/100$. In this construction $\delta$ denotes a small exponent for the repeated families, separate from the target accuracy in Section~\ref{sec:model}. Use
+\begin{align}
+  \gamma&=(1000V_o)^{-1},\qquad
+       \delta=\tau=\gamma\Delta_o/10^4,\notag\\
+ R_a&=\lceil 10/a_{*,a}\rceil,\qquad C_a=1000 R_a V_a,\qquad E=C_a+5,\notag\\
+ R_o&=\lceil 10/a_{*,o}+E+6\rceil,\qquad C_o=1000R_oV_o .
+ \label{eq:threepower}
+\end{align}
+These $R_i$ denote exponents for $U$. We take $\theta_i=L^{-C_i}$.
+\[
+\begin{array}{lccc}
+ \text{group} & U & \zeta & \kappa\\ \hline
+ \text{ordinary repeated}& L^\gamma & L^{-3\delta} & 1\\
+ \text{auxiliary single}& L^{R_a} & L^{-3} &\theta_a\text{ or }\sqrt3\,\theta_a\\
+ \text{ordinary single}& L^{R_o} & L^{-E} &\theta_o
+\end{array}
+\]
+All families of one group share the ordered prime list. The final prime has size $U^{500V-1/2-E'_R}$, so $Q=D_0^2\asymp L/U$ for the repeated group and $Q\asymp L^{C_i}/U$ for either single group. In particular $A_*/D_0\asymp U^{1/2}$ for singles. This choice more than suffices for the final-field label bounds, as verified in Section~\ref{sec:parameters}.
+
+For repeated families take $B_1$ the largest odd integer at most $p_0^\tau$, $H=p_0 B_1$, $L=H^D$, and $(1-\delta)D\le d\le D$ even. For $\log p_0\ge10/\tau$,
+\[
+ B_1^D\le L^\tau,\qquad B_1\ge L^{\tau/(2D)},\qquad
+ L^{(1-\delta-\tau)/2}\le q=p_0^{d/2}\le L^{1/2}.
+\]
+The temporal field size dominates all necessary labels. Also $L^{(1-\delta)/2}\le A_g=H^d/q=H^{d/2}B_1^{d/2}\le L^{(1+\tau)/2}$. Thus $U^{0.49}\ll A_*/D_0\ll U^{0.51}$. Since $D_0/D_r\asymp U^{E'_r}$ in every group, this proves \eqref{eq:corridor}.
+
+\subsection{Consequences for a collection of families}\label{sec:gather}
+Per family let $G_{\rm main}$ be the sum of its prescribed root primitives \eqref{eq:prescribed} over all members, and $G_{\rm extra}$ the remainder. Apart from errors with sum $O(L^C T^{-1/2})$ and the separately controlled \eqref{eq:griderror}, we have the following bounds, with constants fixed before $L$.
+\begin{itemize}
+\item $G_{\rm extra}'\ge -O(U^{-a_*})$ everywhere.
+\item $|G_{\rm extra}|\ll U^{-a_*}$ outside a set of relative measure $O(U^{-a_*})$.
+\item The contribution of these bands to the inverse of \eqref{eq:unifinv} is $O(U^{-a_*})$ in sup on $[0,T/3]$.
+\end{itemize}
+For the first two statements group each late unbalanced row with its children's balanced terms as in \eqref{eq:hp}. Every nonroot balanced term occurs in exactly one such group. The empty localized subset costs $O(U^{-b_r'/2-2})$ and the filtering costs $O(U^{-3b'_r/8})$. The exceptional proportion fits since $1/16-M_0\omega>0.05$ and $b'_r>4$. Partial periods cost $O(L^C/T)$ in total by the lift and period bounds. Earlier rows and the last statement use \eqref{eq:linpower}.
+
+We will use $O(L^\delta)$ repeated families, $O(1)$ auxiliary families and $O(L)$ ordinary single families. Here $\delta<\gamma a_{*,o}/4$ and $R_i a_{*,i}>4$. Thus adding the errors in absolute value still gives a power saving. The principal parts have no mixed products between different bands. The total length of $\Gamma$ satisfies
+\begin{equation}\label{eq:bandwidth}
+  |\Gamma|\ll L^{\delta-\gamma}+L^{-R_a}+L^{-R_o},
+\end{equation}
+since the number of digit tuples per family is $O(Q)$ and each width is $O(\kappa\ell)$, with $\ell=O(1/L)$ for both ordinary groups. This proves \eqref{eq:real} subject to the geometry and quantitative choices below. In particular the constant in the critical inversion estimate was paid with the prescribed previous-place exponents. A generic polynomial loss in $L$ would not have sufficed there.

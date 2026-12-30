@@ -1,0 +1,118 @@
+\section{Three steps from the model to points}\label{sec:implication}
+
+We specify the quantitative conclusions needed from each stage. This will also show the order in which error budgets must be assigned. If $\nu=p+D'$ write
+\[
+  \mathscr E(D;t)=T^{-1/2}\big((\nu*\nu)([0,t])-Tt\big).
+\]
+This definition is for the actual measure including all still continuous components.
+
+\subsection{A weak Fourier bound}
+For an exponent $0<\theta\le1/4$ and a constant $A\ge1$, write $\mathscr W(D;A,\theta)$ for the following condition. We require $\|D\|_\infty\le A$ and, for every one of the six fixed masks $m$, $0\le l\le3$, $0\le t\le T$, and $S\subset\Z$ with $|S|\le r_0$, $\sqrt T\le r_0\le T$,
+\begin{equation}\label{eq:weak}
+  \frac1P\sum_{k\in S}\br{\omega_k}^{-2}
+  \left|\int D(t-y)m^{(l)}(y)e_k(y)\dd y\right|^2
+        \le A^2(r_0/T)^\theta.
+\end{equation}
+A bound for arbitrary subsets matters. The large coefficients of a prospective correction need not occupy intervals.
+
+\begin{proposition}[Ordinary points]\label{prop:ordinary}
+With the input of Proposition~\ref{prop:real}, round $p_o$ to individual unit atoms, through at least $T/3$, leaving all reserved triples unchanged. The unrounded part of $p_o$ is supported strictly beyond $T/3$. Both cumulative changes $D$ and $D_\circ$ below are supported in $[0,T]$. There exists such a rounding whose cumulative change $D$ satisfies $\mathscr W(D;C,1/4)$ and
+\begin{equation}\label{eq:orderror}
+       \|f*D\|_\infty+\|D'*D\|_\infty=o(\sqrt T)
+\end{equation}
+through $T/4$ with a fixed extra margin. There is an auxiliary function $D_\circ$ with
+\begin{align}
+  &\|D_\circ\|_\infty\le C,\qquad
+    \|\chi_0*(D-D_\circ)\|_\infty=o(1),\qquad
+    \|D_\circ\|_{0,T}\le C\ep^{c_0}, \label{eq:Dsmall}\\
+  &|\cF D_\circ(k)|\le C\br{\omega_k},\qquad
+      P^{-1/2}\|\ind_{\omega_k\in\Omega(5)}\cF D_\circ(k)\|_2
+          \le L^{-F}.\label{eq:Dhat}
+\end{align}
+
+Here $c_0>0$ is numerical, and $F$ can be any prescribed late exponent within the elementary bounds of Section~\ref{sec:model}. The sup bounds for the two discrepancies can be numerical. The constant for~\eqref{eq:weak} is bounded by a polynomial in $1/w$ fixed before $w$. For every interval $I$ of length $l$,
+\begin{equation}\label{eq:modulus}
+         \left|\int_I D_\circ\right|
+             \le C\log(2+l)+\sigma_0\sqrt l,\qquad
+         \sigma_0\log T=o(1).
+\end{equation}
+If $I\subset(-\infty,4aT]$ we can take the first term to be
+$C_0\sqrt a\log(2+l/\sqrt a)$ with numerical $C_0$.
+\end{proposition}
+
+The rounding may keep the unused part near the right end of $[0,T]$ continuous. We prove this proposition through Section~\ref{sec:ordinaryend}. It is important that the strong coefficient estimate is only required of $D_\circ$. We always compute actual interactions with $D$.
+
+\begin{proposition}[Smooth correction]\label{prop:signal}
+Suppose $\mathscr W(D;A,\theta)$ holds and $\nu=p+D'$ is the current measure. Let $J$ be real and $C^3$, supported in an interval inside $(2aT,2b_*T)$ with a margin $\rho T$ from both ends. Let $1/4\le\alpha'<\alpha\le3/4$ and $s=20+2\alpha$. Assume
+\begin{equation}\label{eq:signalinputs}
+   S_s(J)\le A,\qquad Z_s(J)\le d,\qquad
+   P^{-1/2}\|\ind_{\omega_k\in\Omega(4)}\cF J(k)\|_2\le L^{-B}.
+\end{equation}
+For sufficiently small $d$ and sufficiently large late exponent $B$, there is a change $U''$ of the reserved one-point measures supported in their interiors, given by Lemma~\ref{lem:tangent}. For some $\gamma>0$ depending only on $\theta$ we have
+\begin{align}
+ \|U\|_{C^{10,\alpha'}} &\le d^\gamma, \label{eq:Ureg}\\
+  \|f*U'\|_\infty/\sqrt T&\le d^\gamma,\qquad
+  \left\| \frac{2D*U''+(U*U)'''}{\sqrt T}-J'''\right\|_\infty\le d^\gamma
+       \label{eq:Uout}
+\end{align}
+on the observation range through $T/4$, with \eqref{eq:Ureg} holding globally and also for the summand of each triple. The increment $U'$ by itself satisfies~\eqref{eq:weak} with constant $d^\gamma$, reducing $\gamma$ if needed. Hence $\mathscr W(D+U';A+d^\gamma,\theta)$ holds. To allow the change it suffices that the unused joint densities on the interior box dominate the indicated $C^{8,\alpha'}$ perturbations, of size $O_w(d^\gamma)$.
+
+The following uniformity is included. We can fix $B_0$ sufficiently large before $B$ and allow $L^{-B_0}\le d\ll1$. The physical mask bounds through order 30, $A,\rho^{-1},(\alpha-\alpha')^{-1}$ may be at most $d^{-\gamma_0}$ for sufficiently small numerical $\gamma_0>0$ depending on $\theta$. In the applications $A,\rho^{-1},(\alpha-\alpha')^{-1}$ are at most fixed powers of $1+\log L$ and $(\alpha-\alpha')^{-1}=O((1+\log\log L)^2)$. We require these latter bounds throughout. A budget below $L^{-B_0}$ can be rounded up to $L^{-B_0}$.
+\end{proposition}
+
+In particular the exact change of $\mathscr E$ is $J'''$ to within $O(d^\gamma)$, by \eqref{eq:Uout} and
+\[
+ \|\chi_0*U'\|_\infty\ll\|U'\|_\infty+\|U\|_\infty .
+\]
+Split at distance one and integrate by parts in the second piece. The construction of $U$ occupies Sections~\ref{sec:signal}--\ref{sec:feedback}.
+
+\begin{proposition}[Final triples]\label{prop:triples}
+Let $D$ be the cumulative change from $p$ to the full positive measure $\nu=p+D'$ on $[0,T]$, extended by zero. The ordinary part consists of unit atoms through at least $T/3$, with any unrounded remainder supported strictly beyond $T/3$ as in Proposition~\ref{prop:ordinary}. The other part is the sum of the one-point measures of triples at \emph{all} reserved centers, including those beyond the observation range. At each center the joint density is $r+g_i$, where $g_i$ is supported on the smaller box of Lemma~\ref{lem:tangent}, integrates to zero, and $\|g_i/r\|_{C^{8,2/3}}\le w^{1000}/100$. Suppose $\mathscr W(D;A,1/4)$ and
+\begin{equation}\label{eq:inputtrip}
+   \sup_{0\le t\le T/4}
+     \big(|\mathscr E(D;t)|+|(p*D)(t)|/\sqrt T\big)\le L^{C_*}
+\end{equation}
+with $A$ bounded by a polynomial in $1/w$ fixed before $w$. Assume the sup norm of $D$ has a bound $A_0$ fixed before $w$. Then one can replace all the triples by actual points of the form \eqref{eq:triple}. The increase of the normalized sup error on passing from $[0,T/4]$ to $[0,T/5]$ is at most
+\begin{equation}\label{eq:outputtrip}
+                       C_{M,A_0}(w^\tau+\sqrt w)+o(1)
+\end{equation}
+for a numerical $\tau>0$. The smallness required of $w$ depends only on data preceding its choice.
+\end{proposition}
+
+We prove this in Sections~\ref{sec:localinverse}--\ref{sec:terminal}. The bound on $A_0$ is distinct from the weak Fourier constant $A$, which may be large when $w$ is small.
+
+\subsection{Making the first signal and combining the propositions}
+\begin{proof}[Proof of Proposition~\ref{prop:finite} from the three steps and the analytic input]
+Take $\theta=1/4$ throughout. By \eqref{eq:identity}, \eqref{eq:real} and Proposition~\ref{prop:ordinary} the current normalized error is
+\[
+                    2\chi_0*D_\circ+o(1).
+\]
+The sup norm of this convolution is bounded by~\eqref{eq:modulus}, integrating trivially up to distance one and by parts thereafter. In the early range $[0,4aT]$ we have
+\begin{equation}\label{eq:smalltime}
+             \|\chi_0*D_\circ\|_\infty\le C_1 a^{1/4}+o(1)
+\end{equation}
+with a numerical constant. Indeed split at $\sqrt a$ and in the tail integrate the early interval bound against a constant times $y^{-3/2}\dd y$. Substitution $y=\sqrt a\,z$ gives the convergent integral of $\log(2+z)z^{-3/2}$ from one to infinity. The additional term from $\sigma_0\sqrt y$ costs $O(\sigma_0\log T)$, using support in $[0,T]$.
+
+Given a small fixed $\eta>0$, cut $\chi_0$ off smoothly to a kernel $k$ equal to it on $[\eta_0,Q]$ and supported in $[\eta_0/2,2Q]$. Use dilates of fixed smooth cutoffs. The lost convolution has norm
+\[
+        O\big(\sqrt{\eta_0}+\log(2+Q)/\sqrt Q+\sigma_0\log T\big)
+\]
+by the same argument. Choose $\eta_0$ small and $Q$ large for a loss below $\eta$. Let $\psi_R$ be the mass-one dilation to $[R,2R]$ of a smooth density supported on $[1,2]$. Set $k_3=(\delta_0-\psi_R)^{*3}*k$, using unit mass at zero. By \eqref{eq:modulus}, $\|\psi_R*D_\circ\|_\infty\ll\log(2+R)/R+\sigma_0/\sqrt R$. Since $\|k\|_1\ll\sqrt Q$, the further loss is below $\eta$ for sufficiently large fixed $R$. The first three moments of $k_3$, starting at order zero, vanish. Its third primitive $K_3$ taken from $-\infty$ is therefore smooth and compactly supported on the positive line.
+
+Use a smooth $0\le W\le1$ supported inside $(2a,2b_*)$ and equal to one on $[4a,1/4]$. Put
+\begin{equation}\label{eq:firstsignal}
+             J(t)=-2W(t/T)(K_3*D_\circ)(t).
+\end{equation}
+The derivatives falling on $W(t/T)$ cost $O(T^{-1})$ in $J'''$. Thus adding $J'''$ cancels the current error up to
+$2 C_1 a^{1/4}+4\eta+o(1)$ throughout $[0,T/4]$.
+
+The ordinary Fourier transform of $K_3$ decreases rapidly. Hence before multiplication by the cutoff, $S_s(J)$ is bounded by \eqref{eq:Dhat} and $Z_s(J)\ll\ep^{c_0}$ by Cauchy--Schwarz and \eqref{eq:Dsmall}, for $s\le22$. Multiplication by the cutoff costs a bounded weighted $\ell^1$ norm of its Fourier series coefficients, by repeated integration by parts. It preserves these bounds. For the leakage on $\Omega(4)$ take $F>B+2$ in Proposition~\ref{prop:ordinary}. Frequencies outside $\Omega(5)$ are separated by at least $L^{-2.4}$, so their contribution after multiplication is smaller than any required power by the same integration by parts and~\eqref{eq:time}. This verifies~\eqref{eq:signalinputs} for any fixed $d$ when $\ep$ is sufficiently small.
+
+Apply Proposition~\ref{prop:signal} with $\alpha=3/4$, $\alpha'=2/3$. By Lemma~\ref{lem:tangent} the perturbed triples satisfy the joint density hypothesis of Proposition~\ref{prop:triples} if $d$ is sufficiently small in $w$. The new discrepancy $D+U'$ has the required weak bound and a numerical sup bound. Indeed add just the increment bound $d^\gamma$ to the ordinary weak constant, regardless of the possibly larger constant needed for $S_s(J)$. Estimate \eqref{eq:inputtrip} holds by \eqref{eq:orderror}, \eqref{eq:Uout} and the bounded convolution against $\chi_0$ just proved. Thus Proposition~\ref{prop:triples} gives actual points with normalized sup error at most
+\[
+           2 C_1 a^{1/4}+4\eta+O(d^\gamma)
+                        +C_{M,A_0}(w^\tau+\sqrt w)+o(1).
+\]
+
+To read these choices in order, first make $a$ small using the numerical early bound. Fix the geometry and $M$, take $w$ small, then choose $\eta$ and the kernels, then $d$ sufficiently small for the signal estimates, its physical constants and the density margin. These choices make the displayed fixed costs less than $\delta/2$. The late exponents including $B$ and $F$ may then depend on $\ep$, with elementary costs. The last choice of $\ep,L,T$ in the stated order covers the remaining terms and permits $T$ arbitrarily large. Discard the unused part of the measure past $T/5$. No term of its convolution with the retained atoms contributes on $[0,T/5]$. This proves~\eqref{eq:finite}.
+\end{proof}

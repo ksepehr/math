@@ -1,0 +1,160 @@
+\major{III\quad /\quad ROUNDING THE ORDINARY MEASURE}
+\section{A covariance with small sums on antidiagonals}\label{sec:covariance}
+
+We address the drift of the quadratic test first. A covariance close to identity on a large subspace moves most coordinates, but it may give a large sum on some antidiagonal. We can compensate with a second family of variables. We also need the covariance of this family to be small on the linear tests that arise during the walk.
+
+\begin{lemma}[Diagonal comparison]\label{lem:subiso}
+If $V\subset\R^n$ has codimension $d$, there exists $0\le X\le\id$ with image in $V$ such that
+\[
+                X\le2\diag X,\qquad \tr X\ge n-2d .
+\]
+\end{lemma}
+\begin{proof}
+For a positive semidefinite test $Z$, set $B_0=\id+\diag Z$, let $Q$ project onto $B_0^{1/2}V$, and take $X=B_0^{-1/2} QB_0^{-1/2}$. This contraction has image in $V$. As $X\le B_0^{-1}$,
+\[
+ \tr\big(X(\id+2\diag Z-Z)\big)
+ \ge n-d+\tr(Q B_0^{-1}\diag Z)-\tr(B_0^{-1}Z)\ge n-2d .
+\]
+Indeed $\tr(B_0^{-1}Z)=\tr(B_0^{-1}\diag Z)$ and at most $d$ is lost by $Q$. Use strict separation of the compact convex set of pairs $(\tr X,2\diag X-X)$ for contractions with the range restriction from $[n-2d,\infty)$ times the positive semidefinite cone. A separating functional must have nonnegative scalar and positive semidefinite matrix coefficients. Its scalar cannot vanish since $X=0$ is allowed. Normalize the scalar to one and use the displayed inequality.
+\end{proof}
+
+Let $I$ be $N$ consecutive integer indices with $N$ even. Let $B$ be the interval of $3N$ indices obtained by adding $N$ indices on each side. For $z\in\R^B$, extend by zero to a cyclic interval of length $4N$ containing $B$. Use the unitary discrete Fourier transform
+\[
+ \widehat z(k)=(4N)^{-1/2}\sum_{j\in B} z_j \exp(-2\pi i jk/(4N)),\qquad
+ P_r(z)=\max_{|E|\le r}\left(\sum_{k\in E}|\widehat z(k)|^2\right)^{1/2}.
+\]
+Here $E$ runs over subsets of the frequency group. Only this transform is cyclic. The sums of indices below are ordinary.
+
+
+\begin{lemma}\label{lem:covariance}
+Let $W$ be a real $N$ by $n$ matrix whose $WW^\top$ vanishes on $|i-j|>q$, and put $\Lambda=1+(2q+1)\|W\|_{\op}^2$. Fix $1\le r<N$ and subspaces $V_A\subset\R^n$, $V_B\subset\R^B$ of codimensions $d_A,d_B\le r/16$. There are positive semidefinite matrices $X,Y$ with images in $V_A,V_B$ respectively satisfying
+\begin{align}
+   &0\le X\le\id,\quad \tr(\id-X)\le3r,\quad X\le2\diag X,
+                                       \label{eq:active}\\
+   &0\le Y\le32\Lambda\id,\quad Y_{jj}\le32\Lambda r/N,\quad
+      z^\top Yz\le256\Lambda P_r(z)^2,\label{eq:reserve}\\
+   &\max_s\left|\sum_{i+j=s}(WXW^\top+Y)_{ij}\right|
+         \ll\Lambda\big((N/r)^2+\log(2N)\big).\label{eq:antisums}
+\end{align}
+Extend matrices by zero in the last line. The implied constant is numerical.
+\end{lemma}
+
+\subsection{Reduction to one Hankel form}
+All conditions before~\eqref{eq:antisums} define a compact convex set, since the quadratic test at fixed $z$ gives a linear inequality in $Y$. For every real list $(c_s)$ on $B+B$ with $\sum_s|c_s|=1$, it suffices to obtain a pair satisfying those conditions and
+\begin{equation}\label{eq:dual}
+        \tr(H^I W X W^\top)+\tr(H^B Y)
+                    \ll\Lambda\big((N/r)^2+\log(2N)\big),
+\end{equation}
+where $H^S=(c_{i+j})_{i,j\in S}$. This one-sided bound suffices by strict separation of the set of antidiagonal sums from the cube of the claimed size.
+
+Write $H=H^I$ and for now number $I$ from $0$ to $N-1$, translating the coefficients if necessary. We have $\|H\|_{\op}\le1$ by the triangle inequality since each individual antidiagonal is a partial permutation. We use $\|\cdot\|_*$ for trace norm.
+
+\subsection{Cost of projecting the active variables}
+Write $L_1\ge\cdots\ge L_N$ for the singular values of $H$ and $L=L_{r+1}$. We need a spectral cutoff with a bound along each fixed diagonal. Fix a smooth real odd function $f$, supported on $[-2,2]$, equal to $x$ on $[-1,1]$ and satisfying $|f|\le 2$. Set $D=L f(H/L)$ for $L>0$ and $D=0$ if $L=0$. We claim that for any integral offset $d$, summing over valid entries, and every integer $m\ge1$,
+\begin{equation}\label{eq:diag}
+                       \sum_i |D_{i,i+d}|\le 2NL/\sqrt m+O(m).
+\end{equation}
+
+Let $Ue_i=e_{i+1}$ with the last basis vector sent to zero. Both $HU-U^*H$ and $HU^*-UH$ have trace norm at most four, since each is supported on a boundary row and column and has operator norm at most two. Put
+\[
+ \mathcal H=\begin{pmatrix}0&H\\ H&0\end{pmatrix},\qquad
+ \mathcal U=\begin{pmatrix}U&0\\0&U^*\end{pmatrix}.
+\]
+By integrating the derivative of $e^{it\mathcal H}\mathcal U e^{-it\mathcal H}$,
+\[
+ \|[e^{it\mathcal H},\mathcal U]\|_*\le8|t|.
+\]
+Fourier inversion of $L f(\mathcal H/L)$ gives a bounded trace norm for its commutator with $\mathcal U$, uniformly in $L$, since $\int |t\widehat f(t)|\dd t<\infty$. By oddness the two off-diagonal blocks are $D$. Reading the lower left block gives $\|DU-U^*D\|_*\ll1$.
+
+
+Telescope to get $\|DU^k-(U^*)^kD\|_*\ll k$. For valid $i,i+d$ with $i\ge k$ and $i+d+k<N$, the entry at $(i-k,i+d)$ is $D_{i-k,i+d+k}-D_{i,i+d}$. These absolute differences sum to $O(k)$ by testing against a signed partial permutation. Discarded diagonal entries cost at most $4kL$. Average for $0\le k<m$. The translated entries are all distinct as $i,k$ vary. Cauchy--Schwarz and $\|D\|_{\HS}\le2\sqrt N L$ give~\eqref{eq:diag}, also for $m>N$.
+
+Intersect $V_A$ with the subspace on which $W$ takes values orthogonal to $r$ eigenvectors of $H$ of largest absolute eigenvalue. Take $X$ from Lemma~\ref{lem:subiso} on this intersection. The codimension is at most $r+d_A$, giving~\eqref{eq:active}. On the range of $WX$, $H$ agrees with $D$. With $m=\lceil(N/r)^2\rceil$ we have
+\begin{align}
+ \tr(HWXW^\top)
+   &\le \tr(DWW^\top)+6rL\|W\|_{\op}^2 \notag\\
+   &\le 8\Lambda rL+O(\Lambda m).
+                  \label{eq:activecost}
+\end{align}
+In the second line use~\eqref{eq:diag} on the $2q+1$ diagonals, with each entry of $WW^\top$ bounded by $\|W\|_{\op}^2$. The argument includes $L=0$.
+
+\subsection{Sign symmetry of the spectrum}
+The use of a sign multiplier to reverse a Hankel operator up to a small error has precedents in Pushnitski and Yafaev~\cite[Lemma~4.2]{PY} and Fedele~\cite[Lemma~3.1(ii)]{F}. Their results concern fixed symbols with singular support avoiding $\pm1$. Here the antidiagonal coefficients can vary with $N$.
+
+There is a real orthogonal $J$ depending only on $N$ such that
+\begin{equation}\label{eq:anti}
+                    \|H+J^* H J\|_*\ll \log(2N).
+\end{equation}
+Use the orthonormal basis of vectors
+\[
+ v_k(j)=N^{-1/2}e^{2\pi i(k+1/2)j/N},\qquad 0\le k<N .
+\]
+Let $J$ have eigenvalue $-i$ on the first $N/2$ and $+i$ on the others. This defines a real orthogonal matrix, since conjugate eigenvectors have conjugate eigenvalues. Write $H_s$ for the matrix on $I$ of the relation $i+j=s$, zero if out of range. For $0\le s<N$ the signed permutation $K_s=H_s-H_{s+N}$ takes each $v_k$ to its conjugate times a scalar, so $JK_s+K_sJ=0$. Every $H_s$ is one of these signed permutations, up to sign, multiplied on the right by a projection $P$ onto a prefix or suffix. Hence
+\[
+             \|JH_s+H_sJ\|_*\le\|[P,J]\|_* .
+\]
+
+For a nonzero index difference $d$ the kernel of $J$ is
+$(1-(-1)^d)/(N\sin(\pi d/N))$ by geometric summation. For the block $i\ge a>j$ use the beta integral
+\[
+      \frac1{N\sin(\pi d/N)}
+       =\frac1\pi\int_{\R}\frac{e^{du}}{1+e^{Nu}}\dd u,\qquad d=i-j .
+\]
+Each integrand is rank one on this rectangle. For $u<0$, factor the numerator as $e^{(i-a)u}e^{(a-j)u}$. The product of Euclidean norms divided by the denominator is at most $\min(N,e^u/(1-e^{2u}))$. For $u>0$ absorb $e^{Nu}$ from the denominator and use $e^{-(N-i)u}e^{-ju}$, giving the same bound with $-u$ in place of $u$. The integrals are $O(\log(2N))$. The parity factor costs at most two by diagonal sign changes. Both off-diagonal blocks thus have trace norm $O(\log(2N))$. Summing over antidiagonals proves \eqref{eq:anti}.
+
+The bound for $[P,J]$ also follows from Zhu, Karnik, Davenport, Romberg and Wakin~\cite[Thm.~1]{Z}. To see this, use the shorter interval at the cut, taking the complementary projection if necessary. Up to modulation, $J=i(\id-2Q)$ for a Fourier band projection $Q$. One may change the bandwidth by one to use a centered odd band, at bounded trace-norm cost. The singular values of $PQ(\id-P)$ are $\sqrt{\lambda(1-\lambda)}$ for eigenvalues $\lambda$ of $PQP$ on the interval, up to zeros. For $0<u<1/2$, values above $u$ require $u^2<\lambda<1-u^2$. The cited theorem bounds their number by $O(\log(2N)\log(2/u))$ since the interval has length at most $N/2$. Integrating in $u$ gives the stated order.
+
+Write $a_j^+$ and $a_j^-$ for the positive eigenvalues of $H$ and the magnitudes of its negative eigenvalues, respectively, each decreasing and padded by zeros. The sum of the first $s$ positive eigenvalues, padded in this way, is the maximum trace against an orthogonal projection of rank at most $s$. By \eqref{eq:anti} the corresponding sums for the two signs differ by $O(\log(2N))$. Thus for $2d\le r$,
+\begin{equation}\label{eq:sign}
+       \sum_{j=d+1}^r a_j^-\ge \tfrac12\sum_{j=2d+1}^r L_j-O(\log(2N)).
+\end{equation}
+Indeed the two sums over $d<j\le r$ differ by $O(\log(2N))$, and at most $2d$ of the first $r$ singular values are lost on deleting the first $d$ from each sign.
+
+\subsection{Opposite translations}
+Let $P$ project onto the span of the $r$ most negative eigenvectors of $H$, using fewer if there are fewer negative eigenvalues. For $N/2\le s<N$ let $S_{\pm s}$ translate from $I$ into $B$ by $\pm s$, extending by zero. Put
+\[
+      F_s=(S_s+S_{-s})/2,\qquad G_s=(S_s-S_{-s})J/2.
+\]
+Let $P_s$ project onto
+\[
+         \operatorname{im} P\cap F_s^{-1}(V_B)\cap G_s^{-1}(V_B).
+\]
+This costs at most $2d_B$ dimensions in $P$, separately for each $s$. Use the covariance
+\begin{equation}\label{eq:opposed}
+       C_B=\frac2N\sum_{s=N/2}^{N-1}
+                (F_sP_sF_s^*+G_sP_sG_s^*).
+\end{equation}
+It has image in $V_B$. The two translated copies of $I$ are disjoint for each $s$, so $F_s$ and $G_s$ have orthogonal images and norms $1/\sqrt2$. The operator bound follows. For any fixed site $j$ only one orientation is possible over \emph{all} these shifts, since the positive shifts start at or above $N/2$ and the negative ones end below $N/2$. As $s$ varies, the preimages of this site in $I$ are distinct. Use $P_s\le P$ and sum the corresponding diagonal entries of $P$ and $JPJ^*$, each of trace at most $r$. The factor $1/4$ from the maps and $2/N$ from averaging give $(C_B)_{jj}\le r/N$.
+
+The cross operator $S_s^*H^B S_{-s}$ is exactly $H$ since the shifts cancel. The same-sign operators $H_\pm=S_{\pm s}^*H^B S_{\pm s}$ satisfy \eqref{eq:anti} with the same $J$. On expanding,
+\[
+ \begin{split}
+ &F_s^*H^B F_s+G_s^*H^B G_s-H\\
+ &\qquad=\tfrac14\left(H_++J^*H_+J+H_-+J^*H_-J-2H-2J^*HJ\right).
+ \end{split}
+\]
+Its trace norm is $O(\log(2N))$. Testing against $P_s$ and using \eqref{eq:sign} gives
+\begin{align*}
+ \tr(H^B C_B)&\le-\sum_{j=2d_B+1}^r a_j^-+O(\log(2N))\\
+             &\le-\tfrac12(r-4d_B)L+O(\log(2N)).
+\end{align*}
+Set $Y=32\Lambda C_B$. Since $(r-4d_B)/2\ge3r/8$, this absorbs the first term in~\eqref{eq:activecost}, giving~\eqref{eq:dual}.
+
+\subsection{Simultaneous Fourier control}
+It remains to check the test bound in \eqref{eq:reserve} for the same choice. For $z$ on $B$ extended to the cyclic interval put $z_d=(z(i+d))_{i\in I}$. On the shifts used above $z_d=S_d^*z$. Set $P'=JPJ^*$. Using $P_s\le P$ and the squared triangle inequality,
+\[
+ z^\top(F_sP_sF_s^*+G_sP_sG_s^*)z
+ \le\tfrac12\sum_{d\in\{s,-s\}}
+                    \big(\|Pz_d\|^2+\|P'z_d\|^2\big).
+\]
+All the shifts in this sum as $s$ varies are distinct modulo $4N$. Enlarge to all shifts after averaging. If $e_k$ is the restriction of the normalized length-$4N$ Fourier vector to $I$, orthogonality in $d$ gives
+\[
+ \sum_{d\bmod 4N}\|P z_d\|^2
+           =4N\sum_k|\widehat z(k)|^2\ip{e_k}{P e_k}.
+\]
+Use also the identical formula with $P'$. Thus
+\[
+ z^\top C_Bz\le8\sum_k w_k|\widehat z(k)|^2,\qquad
+ w_k=\tfrac12\ip{e_k}{(P+P')e_k}.
+\]
+We have $0\le w_k\le1/4$ and $\sum_k w_k\le r$, since $\sum e_k e_k^*$ is the identity on $I$. Thus $z^\top C_Bz\le8P_r(z)^2$. This yields \eqref{eq:reserve} simultaneously for every $z$, which completes the separation argument and the proof of Lemma~\ref{lem:covariance}.\hfill$\square$

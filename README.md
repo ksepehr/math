@@ -20,6 +20,7 @@ A collection of mathematical proofs and verification notes maintained by [@ksepe
 | [Positive linear forms](research/positive-linear-forms/) | Positive-coefficient Sárközy–Sós 7.1. A proposed criterion for eventual constancy, with classifications of counts and sets. | [PDF](research/positive-linear-forms/manuscript.pdf) · [Overview](research/positive-linear-forms/OVERVIEW.md) · [Checks](research/positive-linear-forms/VERIFICATION.md) |
 | [Cyclic Fuglede](research/cyclic-spectral-sets/) | Spectral pairs and common tiling complements for cyclic groups of order $4p^a q^b$ with distinct odd primes. | [PDF](research/cyclic-spectral-sets/manuscript.pdf) · [Overview](research/cyclic-spectral-sets/OVERVIEW.md) · [Checks](research/cyclic-spectral-sets/VERIFICATION.md) |
 | [Exceptional cutoffs](research/exceptional-cutoffs/) | Small mean-square errors along a sequence of cutoffs in the binary Chen–Tang question. | [PDF](research/exceptional-cutoffs/manuscript.pdf) · [Overview](research/exceptional-cutoffs/OVERVIEW.md) · [Checks](research/exceptional-cutoffs/VERIFICATION.md) |
+| [Prefix maxima](research/prefix-maxima/) | A proposed answer to the Montgomery–Vaughan prefix question at exceptional cutoffs. | [PDF](research/prefix-maxima/manuscript.pdf) · [Overview](research/prefix-maxima/OVERVIEW.md) · [Checks](research/prefix-maxima/VERIFICATION.md) |
 
 ## Reading the record
 

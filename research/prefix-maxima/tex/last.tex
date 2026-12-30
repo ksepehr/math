@@ -1,0 +1,71 @@
+\section{One fine selection and the last individual draws}\label{sec:last}
+
+\subsection{Finishing the selection}
+For the leakage goal $L^{-F}$ of~\eqref{eq:Dhat} fix $F_1>F+6$. Increase $C_p$ from Section~\ref{sec:fine} to bound $\|f\|_\infty$ by $L^{C_p}$ as well. Take
+\[
+            F_0> 2F_1+2C_p+60 .
+\]
+After $D_0$ choose dyadic superblocks of length $Q\asymp L^G$ with $G>F_0+D_0+10$. Choose the fine omission exponent $b_0>G+10$. This fixes the remaining polynomial costs for the construction in Section~\ref{sec:fine}. Take the failure tolerances, cell precision, frozen minority weights and timeouts sufficiently small in powers of $L$ for the bounds below. Then fix $E_1$ and $M_1$ for the fine stage, independently of their coarse values. There are no exact band constraints at this stage.
+
+On the $R$-units of Section~\ref{sec:fine}, independent product variances add over the blocks. By the variance bounds for~\eqref{eq:primder}, including the histogram approximation and mixture costs, the assumption for~\eqref{eq:special} holds. Apply~\eqref{eq:stage} and~\eqref{eq:finespecial}. This stage contributes $o(1)$ to the normalized sup of the quadratic score and to the weighted Fourier supremum, since $\eta^{1/8}\sqrt{\log(2L)}$ from~\eqref{eq:finein} defeats any of the fixed late constants. It contributes $o(L^{-F-2})$ to the normalized sup for $f*D$ and to the unitary band coefficients of $D_\circ$.
+
+At the end every mixture on a single block inherits~\eqref{eq:blockmodulus}. As before, a complete superblock has zero virtual change of total mean. For $l\ge R$ the complete-block part of the change on an interval of length $l$ is therefore bounded by
+\[
+      C_W\sqrt R H^{-3/8}\log(2+l/R)
+              \ll_W\sqrt l\,H^{-3/8}.
+\]
+Indeed at most one unit can still change on a completed dyadic node and its mean oscillation is at most twice the bound in~\eqref{eq:blockmodulus} at $l=R$. On at most two partial blocks use the internal bound with the actual length. Adding support endpoint costs as in Section~\ref{sec:selection} gives the claimed modulus for the virtual cumulative integral, including the early improvement.
+
+At this point the actual individual laws satisfy
+\begin{equation}\label{eq:endsmall}
+                       \sum_i\Var Y_i\le TL^{-F_0}.
+\end{equation}
+Each root survivor costs $O_W(R)$ by the sum of squared widths, so these cost $O_W(TR/Q)$. Omissions cost $O_W(TL^{-b_0}+Q L^{b_0})$. For timeouts, also costing $O_W(R)$ each, ask for count $\le TL^{-F_0-D_0-5}$. For each remaining completed label ask that the residual histogram mass, squared mesh width, minority weight and reserve change in measure variation all be at most $L^{-F_0-5}$. The variance follows by centering at the chosen cell. These requirements can be strengthened as needed for the earlier special scores. The contact bound for the next step follows from~\eqref{eq:newcontacts}. The extra term $\sqrt l H^{-3/8}$ in the modulus costs only $O_W(H^{-3/8}\log T)=o(1)$ in convolution against $\chi_0$.
+
+\subsection{Independent spatial cells}
+Partition the entire labeled region by midpoints into dyadic cells of length $Q_0\asymp L$. Pad a last partial cell if necessary. Draw labels of width at most $L^{-4}$, here called tiny, independently, also independently of all other choices. Within each cell draw the remaining points by the dyadic mean pairing of Section~\ref{sec:blocklaw} from base length $W_a$ to the cell, with a final random choice on the one possible survivor. Work independently between cells. Use finite approximation and compactness as in the residual coupling above. All individual marginals are preserved. By overlap the number of non-tiny labels within any cell is $O_W(L^4Q_0)$. Thus the sum of arbitrary individual scores has variance at most
+\[
+                           A_4=C_W(1+L^4 Q_0)
+\]
+times its variance under independence, by Cauchy--Schwarz and independence of the tiny labels.
+
+The displacements of the non-tiny labels on two partial cells cost the logarithmic term of~\eqref{eq:modulus}, with its early improvement. Completed cells have centered displacement of range $O_W(1)$ each since only one survivor can change their means after the pairing. On every $q$ consecutive complete cells their sum is $O_W(\sqrt{q\log T})$ simultaneously with probability $1-o(1)$ by the bounded-variable exponential estimate and a union bound. The tiny labels with midpoints in any interval of length $l$ have total squared width at most $C_W L^{-4}(l+1)$. By the same estimate their simultaneous cost is $O_W(L^{-2}\sqrt{(l+1)\log T})$, testing the $O(T^2)$ consecutive sublists at the smallest lengths containing them. For $l\le1$ this is absorbed by the logarithmic term even in the early region. Adding the costs of support endpoints, and the terms from the previous stages, proves~\eqref{eq:modulus} with
+\[
+               \sigma_0=C_W\big(H^{-3/8}+L^{-1/2}\sqrt{\log T}\big).
+\]
+In particular $\sigma_0\log T=o(1)$.
+
+For a linear score with primitive of Lipschitz constant $C_f$ we have total variance $\le A_4 C_f^2 TL^{-F_0}$ by~\eqref{eq:endsmall}. Each centered cell contributes $O_W(C_f Q_0)$ by the sum of widths, regardless of the number of labels. Use $C_f=1$ for the unnormalized Fourier tests and $C_f\le L^{C_p}$ for translates of $f$. By~\eqref{eq:bern} the errors are less than $L^{-F_1-1}\sqrt T$ on all tests in a polynomial-sized grid in $T$, with probability $1-o(1)$. Indeed the squared threshold exceeds the variance by more than a factor $L$, and the summand bound is $T^{o(1)}$. Include all frequencies with $|\omega_k|\le T^2$. Beyond that, use total variation as in Section~\ref{sec:walk}.
+
+\subsection{The last quadratic score}
+Let $Z_i$ be the point drawn minus the incoming measure of label $i$, and $Z_C$ their sum in cell $C$. With $D$ evaluated before the draw, the change of $\Phi(t)$ is
+\begin{equation}\label{eq:finalquad}
+     2\sum_C\int D(t-y)\dd Z_C(y)
+           +\sum_{C,E}(Z_C*Z_E)((-\infty,t]).
+\end{equation}
+For each cell $C$ at most a bounded number of cells $E$ can contribute to the second sum. Indeed $t$ must lie in the sum of the cells enlarged by the fixed support widths, since every change has zero total mass. The sum of the variances of the linear terms and of the terms on ordered pairs of distinct cells is at most
+\begin{equation}\label{eq:lastvar}
+                   C_W A_4^2\big(TL^{-F_0/3}+T^{2/3}\big)
+\end{equation}
+by~\eqref{eq:indone}, \eqref{eq:indtwo} and the two applications of the variance comparison. These terms are centered. This argument uses the pre-draw contact bound and no local bound on the label count.
+
+Mark all cells meeting $[0,TL^{-b'}]$ for a large fixed exponent $b'$. Every unmarked cell has polynomially many labels in $L$, by the original mass on its fixed enlargement. On unmarked cells the terms in~\eqref{eq:finalquad} therefore have polynomial bounds. Same-cell pairs can occur only for boundedly many cells near $t/2$. For the other pairs use that the graph of possible unordered pairs has bounded degree. Color its edges greedily with a bounded number of colors so edges within each color are disjoint. Apply~\eqref{eq:bern} separately on these independent lists and on the linear terms, using~\eqref{eq:lastvar} and a threshold $L^{-1/2}\sqrt T$. The errors are $o(\sqrt T)$ simultaneously on polynomially many test points with probability $1-o(1)$. Here the requirement $F_0>60$ leaves room for the $A_4^2$ cost.
+
+For the part involving any marked cell, its expectation is polynomially bounded. Only same-cell pairs can contribute to the expectation. In such a cell we need either two non-tiny labels or a repeated tiny label. A repeated label has zero kernel unless its support contains $t/2$, which occurs for boundedly many labels. This proves the expectation bound even though the total number of labels very near zero can be large.
+
+Changing one tiny draw alters the marked part by $O_W(1)$. Changing one joint draw of non-tiny points alters it by $O_W(A_4)$. Indeed replace points individually in each factor of~\eqref{eq:finalquad}. Each difference of atoms in the quadratic term is tested against the signed cumulative of a subset of the label changes, bounded by overlap even during replacement. A marked draw uses all partners and an unmarked draw only the marked partners. The linear term uses the bounded incoming $D$. Only draws within $O_W(Q_0)$ of $[0,TL^{-b'}]$ or its reflection about $t/2$ can matter. By the mass of $p\le b+L^{C_p}$ on the corresponding enlarged intervals, the number of labels there is
+\[
+        O_W\left(\sqrt{T(TL^{-b'}+Q_0)}
+                  +L^{C_p}(TL^{-b'}+Q_0)+1\right).
+\]
+Thus the sum of squared bounded-difference constants is at most
+\[
+              C_W T(L^{10-b'/2}+L^{10+C_p-b'})+T^{1/2+o(1)}.
+\]
+Use $b'>2(C_p+15)$ and the bounded-difference estimate of Section~\ref{sec:prob} at $L^{-1/2}\sqrt T$. The probability bound permits all the test points simultaneously. The choice of $b'$ affects only the polynomial summand bound in the unmarked part.
+
+Starting at spacing one, halve the mesh until its spacing first reaches or falls below $T^{-6}$, including the right endpoint. With $\nu_+,\nu_-$ the actual measures after and before these draws,~\eqref{eq:finalquad} is the cumulative of
+\[
+            \nu_+*\nu_+-\nu_-*\nu_- -2p*(\nu_+-\nu_-).
+\]
+The first term has a monotone cumulative. In every other term one factor has mass at most $C\sqrt{T l}+L^{C_*}l$ on intervals of length $l$, by the form of $p$ and the polynomial bounds on all histogram changes. The other factor has variation $O(T)$. Thus on a mesh interval each of these terms has cumulative oscillation $o(1)$. Use the two neighbors to sandwich the monotone term. This extends the estimate to every threshold. For $f*D$ use the smooth derivative bound on $f$.
