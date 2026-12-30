@@ -1,0 +1,19 @@
+\section{A parity obstruction on a complete line}\label{sec:ternary}
+Here is a short way to treat the three-letter case of Section~\ref{sec:sparse}. In the analogous configuration in \cite[Appendix E.1]{LiangFour}, successive refinements are used on the two odd axes. A reduction at two works directly in the present situation. The following test does not require compatibility of the binary directions along the line.
+
+\begin{lemma}\label{lem:lineparity}
+Suppose a complete line of $p$ labels supports $p$ saturated rectangles with row side $A$, one at each label. Their binary column tags can vary from position to position. Every nonempty child of $A$ at the corresponding next digit that has only one row tag has odd size.
+\end{lemma}
+\begin{proof}
+Let the column sets be $T_j$, $0\le j<p$, and let $E_t$ consist of the rows at the next letter $r=t$. Translate odd frequencies by a representative from $T_0$. For each $j$ a representative from $T_j$ has odd character on $A$ equal to a scalar times $\zeta_p^{jr}$, after indexing by the label digit. All other members of that column set have proportional odd characters there by the common label.
+
+Reduce the unnormalized character sums at a prime over two, extending the place to include the fourth roots. Every fourth root becomes one. Write a bar for reduction and use $\chi_{y_H}$ for a translated odd character. Orthogonality of an actual column $y$ outside all the $T_j$ to the $p$ row waves gives
+\[
+ \sum_{t=0}^{p-1}\overline{\zeta}_p^{-jt}
+       \sum_{x\in E_t}\overline{\chi_{y_H}(x_H)}=0
+ \qquad(0\le j<p).
+\]
+The Fourier matrix is invertible since $p$ is odd. Thus each inner sum is zero. If a nonempty one-tag child $E_t$ were even, the same sum would vanish on that child also for the packet columns, since each is constant there in its odd part. The odd addresses of $E_t$ are distinct, and the original rows on it are orthogonal with the binary factors discarded as column scalars. The translation does not affect orthogonality. We have contradicted Lemma~\ref{lem:rank} for the counting measure of the translated odd columns.
+\end{proof}
+
+In the remaining ternary case we have three whole states on a complete line, with both noncentral children of a single tag and size $d>0$. But $n=3d+4L$ is divisible by four, so $d$ is even. This contradicts Lemma~\ref{lem:lineparity}.

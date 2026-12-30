@@ -1,0 +1,30 @@
+\section{Local comparisons}\label{sec:local}
+Work at a common total depth, leaving all the states at that total until the proposed switches and restorations are done. Consider one depth vector and address at a time. In a nonempty class $A$ write $n=|A|$, $n_i=|A_i|$, $n_x=|A_x|$ for $x=(i,t)$. The next letters are $r,s$ in alphabets of odd prime sizes $p,q$, whenever available. Group labels into tables by fixing all but the last digit on each available axis. A position of a table is a label, even if $B_\beta$ is empty. Rows are \emph{separated} if they differ in every available next letter. We use this term only when there is at least one letter left. We can skip a letter fixed throughout $A$ on every state there. The tests below also allow smaller row supports with some letter fixed.
+
+\subsection{Comparisons of rows}
+Two separated rows of $A$ can occur together in a state only at these very depths and address. Indeed neither depth can be larger, and their sum is prescribed. The row waves are an orthonormal basis, so for distinct rows $u,u'$ we have
+\begin{equation}\label{eq:compare}
+ 0=\sum_{R\times T:\ u,u'\in R}
+      \frac{\chi_{y_T}(u-u')}{|R|},\qquad y_T\in T .
+\end{equation}
+For separated rows the orders of the two odd differences are the full orders on the remaining axes, namely $p^{a-d_p}$ and $q^{b-d_q}$. Separate out the odd character and at each label sum the remaining binary factors divided by $|R|$. The resulting coefficient table is additive by Section~\ref{sec:tools}. With opposite row parities the contributions of column parity zero and column parity one are separately additive, after removing a common phase for each. Indeed one part is real rational and the other is $\ii$ times a rational. With one axis left the tables are constant.
+
+\subsection{Comparisons of waves and actual columns}
+Two row waves on a common support are orthogonal there. More generally on a nonempty intersection of supports of distinct states, the character ratio of representative columns sums to zero. A row wave is also orthogonal on its support to \emph{any} actual column outside its column set. We will use these observations in the following forms.
+
+\begin{itemize}
+\item On $A$ a label fixes the odd phase up to a common scalar. Neighbouring positions, meaning two distinct labels on one line, give as ratio a primitive character of the corresponding next letter up to a scalar. Thus a comparison with constant binary ratio gives a uniform marginal in that letter. A binary sign gives uniformity of the signed counts. For opposite column parities the signed high counts, meaning tag $i$ minus tag $i+2$, are uniform separately in each row parity $i$. At the same position these last differences must vanish.
+\item A state at other depths covering a cell over $A$ has greater row depth on at least one axis. Its intersection with $A$ fixes the next letter on that axis. Compare its representative column, taken at the covered cell, with a neighbour in that direction at the current depths. The odd ratio is constant on the intersection, so only the binary comparison remains. The same holds at its own position. We will explicitly identify the row intersection in each application.
+\item The tests have dual versions on a column set. For example, a $\DD_x$ is orthogonal there to every row in $A\setminus A_x$. If opposite row parities occur, the two high counts are equal in each column parity. If also the other high tag of $x$ occurs, all four column counts at the position are equal.
+\end{itemize}
+
+\subsection{Elementary table and support facts}
+An additive real table is the sum of a row and a column function. If nonnegative, the functions may be taken nonnegative by shifting a constant. Every positive position therefore lies on a complete positive line, and the positive support is connected by steps changing one coordinate. Indeed parallel lines communicate directly and perpendicular lines intersect. An additive indicator is a union of parallel complete lines. A signed indicator with values $-1,0,1$ is likewise a union of parallel lines with constant signs, except for a possible diagonal pattern
+\begin{equation}\label{eq:diagonal}
+ \begin{pmatrix}+&0\\0&-\end{pmatrix}
+\end{equation}
+on two nonempty classes on each axis. To see this, if both summands vary, their differences are integers and each range has length exactly one.
+
+A set varying in both letters contains a separated pair. Otherwise two different values in one letter would force the other letter to be fixed. A set uniform in both letters has a separated row against any prescribed point since $1/p+1/q<1$. Two nonempty sets individually uniform in one letter and with no separated pair between them must have the other letter fixed on their union. For any two rows of one, choose a row of the other avoiding both their values in the uniform letter. Reverse the roles and compare once across the two sets.
+
+At a given address we need only partition the states into skips and complete lines after binary changes. If some lines have already been assigned, keep them in place. Their contributions to \eqref{eq:compare}, after the odd character is separated out, are additive, so we may subtract them in applying later tests. Changes in other tables or at other addresses do not disturb these comparisons.

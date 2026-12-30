@@ -1,0 +1,43 @@
+\section{Excluding the negative sign}\label{sec:negative}
+Suppose $\sigma=-1$ in \eqref{eq:mixed}. Drop the common next $q$ letter of $R,O$, putting $z=(q-1)v$. By \eqref{eq:fold} the resulting anchored frame satisfies
+\begin{equation}\label{eq:neg}
+ \begin{gathered}
+ f_{00}^+=1,\qquad f_{10}^-=z>0,\qquad f_{00}^-=f_{10}^+=0,\\
+ |R_r|=d>0\quad(r\ne0),\qquad |R_0|=d+o,\qquad |O|=o>0,\qquad N=pd+2o.
+ \end{gathered}
+\end{equation}
+Here we shorten the frame again at each step, reusing the parameters of \eqref{eq:neg} and writing $u^\pm=f_{01}^\pm$, $v^\pm=f_{11}^\pm$ locally. On $R_0$ the weight bound gives
+\begin{equation}\label{eq:negbound}
+ [1+(p-1)z](d+o)\le pd+2o .
+\end{equation}
+As $p>2$ we have $z<1$. Hence there must be another $q$ digit, for otherwise two different first $p$ letters of $R$ give $1-z=0$.
+
+\subsection{All rows of \texorpdfstring{$R$}{R} in one child}
+Then $u=0$. Indeed a positive $u^+$ or $u^-$ forces respectively uniform counts of $R+O$ or $R-O$ by \eqref{eq:localmask}. Neither is possible as $|R|>|O|$ and $q\ge3$. If any row of $O$ does not follow $R$, comparison with an open row by \eqref{eq:ram} gives
+\[
+ 1+z=-\widetilde v\le v .
+\]
+But the constant weight bound on $R_0$ now gives \eqref{eq:negbound} with $z+(q-1)v$ in place of $z$, impossible. Thus $O$ follows $R$. Any nonzero $v$ has only negative sign by \eqref{eq:localopen} and $|R_0|-d=o$. Shorten at this digit and replace $z$ by $z+(q-1)v$. This preserves \eqref{eq:neg}.
+
+\subsection{Variation on \texorpdfstring{$R$}{R} and separation from \texorpdfstring{$O$}{O}}
+When the next $q$ digit varies on $R$, a separated pair within $R$ gives $u-v=1-z>0$. Suppose an open row and a row of $O$ also differ in this digit. Then $\widetilde u-\widetilde v=1+z$, and consequently
+\[
+ u^+-v^+=1,\qquad v^--u^-=z.
+\]
+Both orders occur. Every open $R_r$ therefore divides equally by Section~\ref{sec:gram}. The positive sign at $i=0$ gives uniformity of $R+O$. The negative sign at $i=1$ and the open uniformity give uniformity of $R_0-O$ by \eqref{eq:localopen}. Thus every component, including $R_0$ and $O$ separately, divides equally.
+
+On the $N/q$ rows in any child the positive-sign constant weight is at least $1+(q-1)u^+$. Thus $u^+\le1$, forcing $u^+=1$, $v^+=0$. Restrict to a child and divide weights and $N$ by $q$. The shortened frame is anchored by \eqref{eq:fold}. A positive $u^-$ would give negative-sign weight at zero, requiring equal populations of $R$ and $O$ there by \eqref{eq:localmask}, impossible. Consequently $u^-=0$, $v^-=z$. The new negative-sign weight at $p$ and trivial $q$ order is
+\[
+ \frac{z+(q-1)v^-}{q}=z .
+\]
+Thus \eqref{eq:neg} holds with $d,o$ divided by $q$.
+
+\subsection{The exceptional child}
+Finally suppose $R$ varies but all open rows and all of $O$ lie in a single child. Since $u>0$ we must have $v=0$, or else the open populations would divide equally. Also $u^+=0$, as the distinguished child contains at least $(p-1)d+o>N/q$ rows and hence $R+O$ is not uniform. So $u^->0$ and $R-O$ is uniform. The distinguished child has $pd/q+o$ rows of $R$, whence
+\[
+ o\ge (p-1-p/q)d .
+\]
+
+Apply the original witness from Section~\ref{sec:first}, restricting to the current prefix. The common open sum has modulus $d$ since the open rows have the same next digit. It is nonzero, so the two column parities must agree and \eqref{eq:witness} applies. The later column has negative sign, so $S[\nu]=O[\nu]$ by \eqref{eq:fourmasks}, of modulus $o$ on this prefix. Taking absolute values yields $pd=4o$. This contradicts $p-1-p/q>p/4$ for odd primes $p,q\ge3$.
+
+Each possible continuation of \eqref{eq:neg} shortens the $q$ word, and a frame with no remaining digit has already been excluded by \eqref{eq:negbound}. This rules out the negative sign and completes the exclusion of the two packets.

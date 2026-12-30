@@ -1,0 +1,45 @@
+\section{From rectangles to tilings}\label{sec:extract}
+Assume Proposition~\ref{prop:process}. We follow the restriction principle of \cite{Liang}, with an extra step to recover balance at both binary digits.
+
+\begin{lemma}[Balance]\label{lem:balance}
+We have $J=2$. In every state of grade $j$ at every stage of the process, the rows have equal populations on exactly $2^{2-j}$ tags, and the columns have equal populations on exactly $2^j$ tags.
+\end{lemma}
+\begin{proof}
+The final row states have grade $J$, and the available grades are at most two. For row balance proceed backwards from the singleton rows. In grade $j$ there are at most $2^{2-j}$ tags. At a line the row children can only lose tags, so their exact support sizes given by induction force identical supports. Their union has equal populations on this same support. A skip does nothing. At a forward switch the row children have disjoint tag sets and equal sizes, so the same conclusion holds on the parent. At a restoration the outgoing row set is the union of the two incoming halves. Each incoming half can use at most half as many tags as the union, by its grade. As the union has equal populations, this requires each half to take every row of exactly half the tags.
+
+In particular every grade-zero state has all four row tags, so the one-parity convention never occurs in the completed process. Now each column support in grade $j$ has at most $2^j$ tags. Read forward from the individual columns. At a line all column inputs have the same tag set by the support bound on their union. At a switch their tag sets are disjoint and they have equal sizes. At a restoration the support bound on the halves again forces each to take complete tags. This proves column balance.
+\end{proof}
+
+\subsection{Four sections on each side}
+At the endpoints of the process each tag has size $m/4$ on each side. Fix one row and one column tag, and restrict the entire sequence to these tags. Every surviving rectangle has area $m/4$ by Lemma~\ref{lem:balance}. A binary change on a surviving block leaves exactly one input and one output, with identical restricted sets. At a line all inputs and all outputs survive if any does, by equality of the column supports in tags on the inputs and of the row supports in tags on the outputs. The surviving row children have equal sizes.
+
+Take for each surviving rectangle a normalized odd character column on its restricted row support, extended by zero. Choices in that rectangle differ by a scalar phase. A skip or binary change preserves this vector up to phase. At a line, the input vectors are the Fourier combinations of the output vectors, up to phases, by the last-digit calculation in Section~\ref{sec:states} and equal child sizes. The changes are unitary even without assuming beforehand that the initial restricted columns are orthogonal. The final vectors are the coordinate vectors up to phases. Hence the initial restricted columns are an orthonormal basis, proving part 3 of Theorem~\ref{thm:main}.
+
+\subsection{An ordered reading lemma}
+To establish the reflected marks we include a version of the uniqueness argument of \cite[Lemma~2 and Section~9]{Liang} for recursive readings. A \emph{reading} of a nonempty set of pairs of words on alphabets of sizes $p,q$ reads every digit in increasing order on its own axis. The next axis can depend on all answers so far. Each question has either a fixed answer or all letters as answers with equal counts. Call the latter a full split. At the end every point is isolated.
+
+\begin{lemma}\label{lem:reading}
+At any fixed point the positions of full splits on the two axes are independent of the reading.
+\end{lemma}
+
+\begin{proof}
+Every path from the root to a point gives the same number $u,v$ of full splits on the respective axes. Indeed the initial size equals $p^u q^v$. We compare two readings $I,J'$ by induction on the total word length. Constant first letters on an axis can be dropped in both readings, wherever they occur, with their fixed answers supplied. If the first question is the same, apply induction inside each child. This covers the case of a single axis as well, with empty words as the base case.
+
+Thus suppose $I$ starts on the $p$ axis and $J'$ on the $q$ axis, with both first questions varying. Follow $I$ on the $p$ axis until it asks the first $q$ question, stopping separately on each branch. At a $p$ prefix $U$ of this initial tree (including its leaves), write $s$ for the number of full $p$ splits used to reach it. Let $m_j$ count the points there with first $q$ letter $j$. We have
+\[
+ \sum_j m_j=p^{u-s}q^v,\quad m_j\equiv m_{j'}\pmod{q^v},
+ \quad p^{u-s}\mid m_j .
+\]
+For the congruence sum over the descendant leaves. At each leaf the $q$ question is either full or fixed on a set whose size is a multiple of $q^v$. For divisibility use $J'$ on points with first $q$ letter $j$, stopping just when the prefix $U$ has been read. Any skip of $I$ on the way to $U$ was fixed on its entire preceding $p$ prefix, so the stopped nodes have used at most $s$ full $p$ splits. Their sizes are multiples of $p^{u-s}$. At the empty prefix use the first $q$ split directly.
+
+If $I$ next makes a full $p$ split at $U$, then for each $j$ the counts $m_j$ of the various children are congruent to one another modulo $p^{u-s}$. This time stop $J'$ just before asking for that next $p$ digit. Each stopped node contributes equally to all children or gives a multiple of $p^{u-s}$ to one.
+
+The nonnegative integer vector $(m_j/p^{u-s})_j$ has sum $q^v$ and all entries congruent modulo $q^v$. It is consequently uniform, with entries $q^{v-1}$, or concentrated in a single letter. It is uniform at the root by $J'$. At a full split the normalized vectors of all children are entrywise congruent modulo $p$ by the second stopping argument. The possible vectors just listed are pairwise distinct modulo $p$. Hence all children have the same vector and it is their parent's vector. A fixed question also preserves the vector. This proves uniformity down to every leaf.
+
+It follows that the first $q$ question is always full in $I$ and can be moved to the root. Conditioning on the answer preserves all the earlier $p$ splits and skips by the proved uniformity. This changes no point's full positions. Apply induction in each child.
+\end{proof}
+
+\subsection{Application to the process}
+Fix a column and a row tag. Following the rows of this tag through the partitions gives a reading of their odd coordinates. Binary changes leave the restricted set on each block unchanged. A skip fixes a digit and a line reads a full digit by balance. In reverse, fixing a row and a column tag gives a reading of the columns, starting at the empty column prefixes. A forward skip had a fixed last label digit and a line joins all values with equal restricted populations. Thus the full positions read on a cell $(x,y)$ are reflected between the two readings.
+
+By Lemma~\ref{lem:reading} the row positions on this cell are independent of $y$ for fixed $x$. The reflected column positions are independent of $x$ for fixed $y$. Hence the full positions are constant on the entire product. The paths give $m/4=p^u q^v$ with $u,v$ at most the axis lengths. Each full position is marked, since the nodes asking that question at any earlier prefix on the same axis partition its population and give equal child counts. This also holds after summing over tags. Both binary digits are marked by balance. There are no further marks by the divisibility bound of Section~\ref{sec:tools}. Within a tag, distinct points first part in a reading at a full question, necessarily their first differing digit on that axis. Distinct tags already differ on a marked binary digit. This gives parts 1 and 2, conditional only on Proposition~\ref{prop:process}.

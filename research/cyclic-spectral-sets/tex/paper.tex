@@ -1,0 +1,125 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.04in,top=0.99in,bottom=0.98in,headheight=17pt,headsep=20pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{xcolor}
+% Single-engine build. Run pdfLaTeX until the references stabilize.
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{CJKutf8}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\ifdefined\pdfgentounicode\pdfgentounicode=1\fi
+\definecolor{ink}{RGB}{21,38,55}
+\definecolor{ocean}{RGB}{6,93,113}
+\usepackage[unicode,colorlinks=true,linkcolor=ocean,citecolor=ocean,urlcolor=ocean,bookmarksdepth=2]{hyperref}
+\hypersetup{pdftitle={Spectral sets in cyclic groups of order four times two prime powers},pdfauthor={Research directed by Sepehr Karimi. Mathematics and writing by OpenAI Codex (GPT-6.3 Astra)},pdfsubject={Proposed proof. AI-assisted research. No independent human peer review claimed.}}
+\definecolor{furniture}{RGB}{69,94,111}
+\definecolor{hairline}{RGB}{185,202,210}
+\makeatletter
+\newcommand{\reviewshort}{%
+  \ifcase\value{section}%
+  \or Result and scope%
+  \or Character sums and parity%
+  \or Rectangles and operations%
+  \or From rectangles to tilings%
+  \or The local comparisons%
+  \or Small classes and residual waves%
+  \or Separated opposite parities%
+  \or When opposite parities do not separate%
+  \or The ternary obstruction%
+  \or Two packets on a cross%
+  \or Reaching a mixed order%
+  \or The positive sign%
+  \or The negative sign%
+  \or Completion%
+  \fi}
+\def\ps@manuscript{%
+  \let\@mkboth\@gobbletwo
+  \def\sectionmark##1{\markboth{\ifnum\c@section<10 0\fi\thesection
+      \protect\enspace/\protect\enspace\reviewshort}{}}%
+  \def\@oddhead{\ifnum\c@page>1\relax
+    \vbox{\hbox to\textwidth{\normalfont\sffamily\footnotesize
+      {\bfseries\color{ocean}CYCLIC SPECTRAL SETS}\hfil{\color{furniture}\leftmark}}%
+    \vskip 5pt{\color{hairline}\hrule height .45pt}}\fi}%
+  \let\@evenhead\@oddhead
+  \def\@oddfoot{\vbox{{\color{hairline}\hrule height .45pt}\vskip 6pt
+    \hbox to\textwidth{\normalfont\sffamily\footnotesize\color{furniture}
+      Preprint v1\quad/\quad 30 December 2026\hfil
+      {\bfseries\color{ocean}\thepage}\enspace/\enspace\pageref*{p:last}}}}%
+  \let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{manuscript}
+\setlength{\parindent}{1.35em}
+\setlength{\parskip}{0.8pt}
+\setlength{\emergencystretch}{1.8em}
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\allowdisplaybreaks[2]
+\raggedbottom
+\widowpenalty=9000
+\clubpenalty=9000
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}[proposition]{Lemma}
+\newtheorem{corollary}[proposition]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[proposition]{Definition}
+\newtheorem{remark}[proposition]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+
+\newcommand{\nn}{\mathbb N_0}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\Lset}{\mathcal L}
+\newcommand{\vp}{\boldsymbol v}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\tor}{\mathbb G_m}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\e}{\mathrm e}
+\newcommand{\named}[1]{\par\medskip\noindent{\color{ocean}\bfseries #1.}\enspace}
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\supp}{supp}
+\newcommand{\av}{\mathop{\rm avg}}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\wt}{wt}
+\newcommand{\Zc}[1]{\mathcal Z_{#1}}
+\newcommand{\ddt}{\mathcal D}
+\newcommand{\pp}{\mathcal P}
+\newcommand{\W}{\mathrm{W}}
+\newcommand{\HH}{\mathrm{H}}
+\newcommand{\DD}{\mathrm{D}}
+\newcommand{\ra}{\rightarrow}
+\newcommand{\unit}[1]{\frac{\mathbf 1_{#1}}{\sqrt{|#1|}}}
+\newcommand{\mub}{\widetilde f}
+\newtheorem{claim}[proposition]{Claim}
+\newtheorem{construction}[proposition]{Construction}
+\begin{document}
+\color{ink}
+\input{theorem}
+\input{tools}
+\input{states}
+\input{extract}
+\input{local}
+\input{small}
+\input{separate}
+\input{sparse}
+\input{ternary}
+\input{paired}
+\input{first}
+\input{plus}
+\input{minus}
+\input{conclude}
+\input{references}
+\label{p:last}
+\end{document}

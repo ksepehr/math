@@ -1,0 +1,14 @@
+\section{Completion}\label{sec:end}
+\begin{proof}[Proof of Proposition~\ref{prop:process} and Theorem~\ref{thm:main}]
+Start with the column partition. At any total depth below $a+b$, assign skips for classes with a common fixed letter. Section~\ref{sec:small} deals with every remaining class of at most two tags. In a larger class do the preliminary switches. When a separated pair across parities exists, Section~\ref{sec:sep} assigns all remaining $\W$ to complete lines. Otherwise use Section~\ref{sec:sparse}, with the exceptional cases excluded by Section~\ref{sec:ternary} and Sections~\ref{sec:pair}--\ref{sec:negative}. Section~\ref{sec:small} then assigns lines and skips to the residual states.
+
+Switches and restorations at different addresses or tables use disjoint entries. Hold the assigned lines and skips at this depth fixed. Saturation and the common total persist, so the comparisons with different depths remain valid. Now advance all states once by Section~\ref{sec:states}. After $a+b$ advances the endpoint argument of Section~\ref{sec:small} gives individual rows. This proves the proposition. Section~\ref{sec:extract} gives the theorem.
+\end{proof}
+
+\par\medskip
+\phantomsection
+\pdfbookmark[1]{Status and attribution}{status}
+\named{Status and attribution}
+This is a proposed proof for mathematical review. The complete argument for sizes divisible by four is a paper proof. Separate Lean files check the partial Gram calculation and consequences under explicit hypotheses. They do not establish those hypotheses from a spectral pair. The all-sizes corollary also uses the cited results for the other two cardinality classes. The argument concerns the finite groups specified in Section~\ref{sec:result}. It does not establish the spectral-to-tiling implication for unrestricted cyclic groups or for the real line.
+
+Sepehr Karimi directed this work. OpenAI Codex (GPT-6.3 Astra) developed the mathematical argument, wrote the partial Lean formalization, drafted the manuscript and conducted the internal AI proof reviews. The cited authors supplied the earlier results and methods described in the text.

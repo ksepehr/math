@@ -1,0 +1,53 @@
+\section{Rectangles and operations}\label{sec:states}
+We now assume $4\mid m$ and put $J=v_2(m)$. Write the binary coordinates, called \emph{tags}, as $i+2t$ on the rows and $g+2c$ on the columns. Each letter $i,t,g,c$ is zero or one. The exact binary factor in an entry is
+\[
+ \ii^{ig}(-1)^{ic+tg}.
+\]
+The word parity will refer to $i$ or $g$.
+
+\subsection{Saturation}
+A rectangle $R\times T\subset X\times Y$ is \emph{saturated} if it has area $m$ and rank one. Its submatrix in $U$, extended by zeros, is then $uv^*$ for unit vectors supported on $R,T$ respectively, since its squared Hilbert--Schmidt norm is one. Call $u,v$ its row and column waves. They have constant modulus on their supports. In fact $Uv=u$, because the projection of $Uv$ on $R$ already has norm one, and $U^*u=v$. In particular
+\begin{itemize}
+\item the row wave is a normalized restriction of any of the columns in $T$, up to phase, and is orthogonal to every original column outside $T$,
+\item the dual assertions hold on $T$ using conjugated rows,
+\item disjoint saturated rectangles have orthogonal row waves and orthogonal column waves. On one side this follows from disjoint supports, and unitarity gives the other side.
+\end{itemize}
+A partition of the entries into such rectangles has $m$ rectangles and gives a basis on each side. We will also use that any rank-one rectangle has area at most $m$, by the norm bound on a compression of $U$.
+
+\begin{lemma}\label{lem:mono}
+A side carrying just one tag in a saturated rectangle has odd size.
+\end{lemma}
+\begin{proof}
+Suppose $R$ carries just one tag. Its odd coordinates are distinct. In the rows on $R$ discard the binary factors, which are column scalars, and use the odd projections of all of $Y$ with multiplicity. This gives \eqref{eq:frame} with $D=m$. Translate frequencies by a member of $T$ projected to $H$. The columns from $T$ are now constant on $R$ and have mass $|T|=m/|R|$, hence exhaust the constant direction. Apply Corollary~\ref{cor:odd}. Transpose for $T$.
+\end{proof}
+
+\subsection{The three shapes}
+A depth $d=(d_p,d_q)$ specifies how many odd digits have been read on the rows. Let $d^*=(a-d_p,b-d_q)$. An address consists of a pair of row prefixes of lengths $d$, and a label $\beta$ consists of a pair of column prefixes of lengths $d^*$. Write $A$ for \emph{all} rows at the address, and $B=B_\beta$ for \emph{all} columns at the label. The odd factor is a row phase times a column phase on $A\times B$. Indeed the product of a row difference and a column difference vanishes on each axis. Subscripts on $A$ and $B$ denote restrictions to a parity or an exact tag, as in the following display. We use $x=(i,t)$ for a row tag and also write $A_x=A_{it}$.
+
+A state is a saturated rectangle with the specified address, depth and label. Its \emph{grade} is $v_2(|T|)$. We use the following shapes.
+\[
+\begin{array}{c|c|c}
+ \text{notation}&\text{rectangle}&\text{grade}\\ \hline
+ \W_{gc}& A\times B_{gc}&0\\
+ \HH_{ig}& A_i\times B_g&1\\
+ \DD_x& A_x\times B&2
+\end{array}
+\]
+There is one convention in grade zero. If $A$ has only one parity, use $A\times B_g$ in place of $A\times B_{gc}$, as the two choices of $c$ are proportional there. In particular a grade-zero column support is allowed to have two tags at this stage. A grade-one state uses both tags of its parity on each side, by Lemma~\ref{lem:mono} and $J\ge2$. Any grade-two state requires $J=2$, by the same lemma on the row side.
+
+\subsection{Permitted changes}
+We use three operations, with labels tracked through every change.
+\begin{enumerate}
+\item A \emph{skip} increases one available depth by one if the next row digit is fixed on $R$. Drop the last digit of the corresponding column prefix. Keep the rectangle.
+\item A \emph{line} on an axis of prime $l$ consists of $l$ states with the same row support and with labels varying through that entire last digit. Require the same grade and the same binary restrictions, allowing the stated convention when $A$ has one parity. Join their column sets. Split the row set according to its next digit on the axis, and give each part the joined column set. Increase the depth and drop the label digit as for a skip.
+\item A \emph{switch} at unchanged odd prefixes replaces two states $R\times T_0,R\times T_1$ by $R_0\times T,R_1\times T$, with $T=T_0\sqcup T_1$ and $R=R_0\sqcup R_1$. Use either $\W_{g0},\W_{g1}$ to $\HH_{0g},\HH_{1g}$ or $\HH_{i0},\HH_{i1}$ to $\DD_{i0},\DD_{i1}$, with the latter subscripts denoting the two tags of parity $i$. The reverse change is called a \emph{restoration}.
+\end{enumerate}
+
+When using a switch the two relative phases on $R$ are opposite signs, on its two parities or its two high tags respectively. Orthogonality gives equal populations, so both outputs have area $m$ and rank one. The two input column sets have equal size by area and together contain every column required for the new shapes. For a restoration the identical reasoning on the column side applies. This reasoning includes the requirement that the supports to be joined are the specified halves, which we check whenever a restoration is invoked.
+
+On a line the binary factors in the row waves agree up to scalars. Up to further scalars the odd factors differ by the $l$ characters of the next digit. Orthogonality therefore gives uniform row counts at that digit. Each output has area $m$, and its rank is one by complementary prefixes and the binary restriction. Thus the operation has the stated grade and shape. The same is true of a skip. In either case the row class in the new restriction is exactly the indicated child. All columns required by the new restriction are present, since any omitted matching column would be proportional on that child and would exceed saturation. In particular the convention at grade zero remains valid even at the first change to just one row parity.
+
+\begin{proposition}[Existence of the process]\label{prop:process}
+There is a sequence of partitions into states, starting with the individual columns at $d=(0,0)$ and ending with the individual rows at $d=(a,b)$. At each total depth $d_p+d_q$ the switches and restorations can be made first, then all states advance by skips or lines if any depth remains.
+\end{proposition}
+Initially every singleton column has the required shape by saturation. If all row tags had the same parity, the convention still gives the same singleton. The proof of the proposition occupies Sections~\ref{sec:local}--\ref{sec:end}. First we explain why it suffices.

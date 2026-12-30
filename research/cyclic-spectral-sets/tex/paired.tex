@@ -1,0 +1,90 @@
+\section{Two packets on a cross}\label{sec:pair}
+We now treat the remaining possibility of Section~\ref{sec:sparse}. The difficulty here is that the two packets are in different column parities. They do not make a binary switch of the type allowed in Section~\ref{sec:states}.
+
+\subsection{The paired configuration}
+Keep $p,q$ distinct odd primes, in either order. Translate the two row prefixes to zero and shorten by dividing them out. The resulting odd coordinates are in
+\[
+ H'=C_{p^{a'}}\times C_{q^{b'}},\qquad a'=a-d_p>0,\quad b'=b-d_q>0 .
+\]
+The first letters are $r,s$ respectively. Translate the common column label to zero, projecting the odd column coordinates modulo the orders in $H'$. Translate and, if necessary, negate the column tags so the two packets are at tags 0 and 1. A negation also negates row tags, which just interchanges the two odd row tags. These translations and dual changes preserve all orthogonality and prefix tests.
+
+Write $R,O,S,O'$ for the row sets of exact tags $0,1,2,3$, respectively, in $A$. Their sizes are $L,K,L,K$, as proved at the end of Section~\ref{sec:sparse}. Thus
+\[
+ N=L+K,\qquad n=2N,\qquad m=2MN,\qquad N\text{ even},\quad M\text{ odd}.
+\]
+Only $R$ can have $r\ne0$, and only $S$ can have $s\ne0$. Both open arms are nonempty. Write $R_r$ for the rows of $R$ at a specified first letter. Each packet contains $M$ actual columns. There is no further $\W$ at this position after the preliminary switches. We still have to exclude additional actual columns there.
+
+For $h$ in the odd dual write $R[h]$ for the sum of $\chi_h$ over $R$ and similarly for the other tags. We use $R[\nu]$ also for a sum in the $q$ coordinate only when just a $q$ frequency $\nu$ is supplied. Give a column sign $\sigma=+1$ at tags 0 and 1, and $\sigma=-1$ at tags 2 and 3. Comparison of an actual column at nonzero projected odd frequency $h$ with both packets gives
+\begin{equation}\label{eq:fourmasks}
+ R[h]=S[h]=-\sigma O[h]=-\sigma O'[h].
+\end{equation}
+Indeed comparing to the packet of opposite parity equates the two pairs by separation of the fourth root. Comparing to the other packet then gives the signed equality. In particular there is no projected frequency of pure order $p$ or $q$. At pure order $p$, for example, $S[h]=L$ but $R$ contains a noncentral letter.
+
+\subsection{A signed frame}
+Use every original column with weight $1/(2M)$, making a column on $R\cup O$ with entries $\chi_h$ on $R$ and $\sigma\chi_h$ on $O$. The two sets are taken as a disjoint labelled union, even if an odd address occurs in both. This gives
+\begin{equation}\label{eq:signedframe}
+ \sum_{h,\sigma} f^\sigma(h)\,v_{h,\sigma}v_{h,\sigma}^*=N I ,
+ \qquad
+ v_{h,\sigma}=(\chi_h|_R,\ \sigma\chi_h|_O).
+\end{equation}
+Within each tag this is original orthogonality. For a comparison across tags the two column parities separate over the odd cyclotomic field, giving in each parity the difference between the two high tags. Adding those signed comparisons gives the indicated cross term.
+
+Average the weights over the units of each odd factor. Equations \eqref{eq:fourmasks} and \eqref{eq:signedframe} continue to hold on the resulting support by Galois conjugacy. Denote the averaged weights \emph{per frequency} of orders $p^i,q^j$ by $f_{ij}^+,f_{ij}^-$. Exponent zero denotes trivial order. Put
+\[
+ f_{ij}=f_{ij}^++f_{ij}^-,\qquad
+ \widetilde f_{ij}=f_{ij}^+-f_{ij}^- .
+\]
+For a ratio within $R$ use the first coefficient, and between $R$ and $O$ use the second. We record the kernel calculation behind this convention. On an axis of prime $l$, the sum over characters of order $l^k$, $k\ge1$, applied to a difference $t$, equals
+\begin{equation}\label{eq:ram}
+ l^k\ind_{l^k\mid t}-l^{k-1}\ind_{l^{k-1}\mid t}.
+\end{equation}
+Subtract the two complete character sums to obtain it. For a pair with different first $p$ letters only the orders $i=0,1$ contribute, with coefficients $1,-1$.
+
+\subsection{No other columns at the common label}
+Suppose a further column $y$ occurs at projected zero frequency, necessarily of tag 2 or 3 by saturation. Consider an arbitrary open row $x\in R_r$, $r\ne0$, and the state covering $(x,y)$. At the same depths neither a $\W$ nor any other shape is possible, since same-parity pairs of $\W$ have been switched, and a $\HH$ or $\DD$ would overlap one of the given packets. A different-depth state cannot be deeper on the $p$ side. Its intersection on rows with $A$ would have only tag zero and constant odd ratio against the packets.
+
+It must therefore be deeper by $D\ge1$ in $q$ and shallower by $D$ in $p$. Comparing its representative $y$ with the packet of the same column parity forces equal row parities on its intersection with $A$. Comparing with the opposite parity packet forces equal high counts in each parity there. Thus it is itself a whole state $\W'$, since both other shapes have only one row parity. The intersection keeps the old $p$ prefix and extends the old $q$ prefix by $D$ digits through $x$. It consists of all rows there and has equal counts of all four tags.
+
+There can be no actual column of projected orders $p,q^j$ with $0\le j\le D$. Such a column would be outside $\W'$ since its $p$ label differs already at the old depth. Compare it with $\W'$ using $y$ as representative. Make this comparison in the original group, since $\W'$ has a shallower $p$ prefix than $A$. On $\W'$ the $q$ ratio is constant. The $p$ ratio has original order $p^{d_p+1}$, so we can restrict to the old $p$ prefix and obtain equality of binary-weighted counts across $r$ on the indicated intersection. For a trivial binary ratio this is impossible because the $p-1$ noncentral letters could be supplied only by the quarter of the rows of tag zero. For a nontrivial binary ratio the total on the intersection is zero by four-tag balance and the count at the letter of $x$ is nonzero.
+
+Let $j_*$ be the least positive $j$ with $f_{1j}>0$, using $b'+1$ if there is none. We have shown $D<j_*$ for every open row. This already precludes $j_*=1$. For $j_*>1$, we choose a path of $q$ prefixes from $s=0$ to length $j_*-1$ keeping, at every prefix, both an open row of $R$ and a strictly positive difference between the counts of $R$ and $S$. Initially this difference is the size of the open arm of $S$.
+
+Suppose a chosen prefix has length $h<j_*-1$. If $R$ there has fixed $r$, that letter is noncentral and we can take any child of positive difference. If all its $R$ rows use one child, take that child. Otherwise some two of these rows differ in both $r$ and the next $q$ digit. By \eqref{eq:ram} and absence of $f_{1j}$ through this step,
+\[
+ q^h f_{0,h+1}=\sum_{j\le h}\varphi(q^j) f_{0j}>0 ,
+\]
+where $\varphi(1)=1$ and $\varphi(q^j)$ counts the characters of order $q^j$. By \eqref{eq:fourmasks}, $R-S$ has equal counts across the children of the prefix. Keep any child with an open row. In every case the two requirements persist.
+
+Choose an open row in the final prefix. Its covering state would give equal populations of $R$ and $S$ at the already selected depth $D$, which is impossible. We conclude that
+\begin{equation}\label{eq:anchor}
+ f_{00}^+=1,\quad f_{00}^-=0,\quad f_{10}=f_{01}=0 .
+\end{equation}
+This argument allowed a mixed term $f_{11}$ from the outset.
+
+\subsection{Restriction and a partial Gram matrix}\label{sec:gram}
+The next arguments successively restrict to $q$ prefixes. At length $l$, drop the common prefix from the row words and sum weights over frequencies restricting to the same frequency up to a constant phase. For each sign the resulting per-frequency weights are
+\begin{equation}\label{eq:fold}
+ (f')_{i0}=\sum_{j\le l}\varphi(q^j)f_{ij},\qquad
+ (f')_{it}=q^l f_{i,l+t}\quad(t>0).
+\end{equation}
+This follows by reducing the frequency modulo $q^{b'-l}$. When specified we also divide all weights and the Gram constant by the same positive number. We reuse the symbols $f,N,R,O,S,O'$ in the restricted problem, restricting the four row sets to the chosen prefix. For each supported positive local $q$ order with specified $p$ order and sign there is still an actual column of the corresponding original orders and sign. The averaging ensures the existence of a representative, which need not be any specified character of those orders. For positive local $q$ orders the identities \eqref{eq:fourmasks} remain valid, since the original zero relations hold separately at each retained prefix strictly shorter than the order exponent.
+
+Call the local frame \emph{anchored} when it has $|R|+|O|=N$ and $f_{00}^+=1$. Then the constant column exhausts its quadratic form in \eqref{eq:signedframe}. Every other supported column satisfies
+\begin{equation}\label{eq:localmask}
+ R[h]+\sigma O[h]=0 .
+\end{equation}
+This applies even when the $q$ part has become trivial after restriction. Here and below the constant column means the pair $(h,\sigma)=(0,+1)$. These equations have three useful consequences.
+\begin{enumerate}
+\item For every supported order with $i\ge2$ the character sum over each open $R_r$ vanishes. Indeed \eqref{eq:localmask} separates by the first $p$ letter and $O$ uses only $r=0$.
+\item At $i=1$ with $q$ character $\nu$,
+\begin{equation}\label{eq:localopen}
+ R_r[\nu]=R_0[\nu]+\sigma O[\nu]\qquad(r\ne0)
+\end{equation}
+by equating the $p$ coefficients. If $i=0$ and $i=1$ are both supported at the same positive $q$ order, then all these open sums vanish, regardless of signs. Indeed \eqref{eq:fourmasks} at $i=0$ gives $R[\nu]=S[\nu]$. At $i=1$ it gives $R_0[\nu]-R_r[\nu]=S[\nu]$ for the common open value $R_r[\nu]$. Subtraction gives $pR_r[\nu]=0$.
+\item On an open $R_r$ keep only the terms with $i\le1$ in the row Gram matrix in \eqref{eq:signedframe}, and call the result $T_r$. It is a sum of positive semidefinite matrices and the omitted terms kill the constant vector by the first consequence. Hence
+\begin{equation}\label{eq:gram}
+ 0\le T_r\le NI,\qquad T_r\one=N\one .
+\end{equation}
+Its $q$ kernel has weight $f_{0j}+(p-1)f_{1j}$ per frequency of order $q^j$, since $r$ is fixed.
+\end{enumerate}
+Always, columns proportional on $k$ specified rows have combined weight at most $N/k$ by the test following Corollary~\ref{cor:odd}. On one tag the signs have no effect on proportionality.

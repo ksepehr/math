@@ -1,0 +1,42 @@
+\section{Excluding the positive sign}\label{sec:positive}
+Suppose $\sigma=+1$ in \eqref{eq:mixed}. Freeze this anchored frame, before removing its common next digit. In this section the weights and $N=pd$ stay fixed and the $q$ depth $h$ is counted from this frame. For $h\ge1$ put
+\[
+ \delta_h=\sum_{j=0}^{h}\varphi(q^j)(f_{0j}-f_{1j}),\qquad
+ \eta_h=\sum_{j=0}^{h}\varphi(q^j)(\widetilde f_{0j}-\widetilde f_{1j}).
+\]
+Use $u=q^h f_{0,h+1}$ and $v=q^h f_{1,h+1}$ for the next digit, and the same convention for signed and individual sign weights. If two $R$ rows in the same current prefix differ in $r$ and that next digit, then
+\[
+ \delta_h=u-v.
+\]
+Between an open row and a row of $O$ in that prefix differing in the next digit we have $\eta_h=\widetilde u-\widetilde v$. Both are immediate from \eqref{eq:ram}. If two $R$ rows of different $r$ agree in the entire $q$ word, the final $\delta_h$ must be zero.
+
+\subsection{Strict inequality from rank}
+For each open $R_r$, let $T_{r,h}$ consist of the terms of $T_r$ up to $q$ exponent $h$. When there is a common row sum of these matrices, denote it by $D_h$. By \eqref{eq:gram} we have $D_h\le N$. In fact
+\begin{equation}\label{eq:strict}
+ D_h<N
+\end{equation}
+whenever all occupied length-$h$ prefixes in each open $R_r$ have even populations and the common sum exists. For if $D_h=N$, positivity forces all omitted supported characters to sum to zero on $R_r$, since the omitted positive rank-one terms have zero total quadratic form on $\one$. The retained characters have $i\le1,j\le h$, so on $R_r$ each is constant in every length-$h$ prefix. Their sums vanish after reduction at two by evenness. This contradicts Lemma~\ref{lem:rank} applied to the distinct rows of any open $R_r$ with the total rational frequency measure $f$ in the frozen frame. In this argument the signs are absent on $R$.
+
+\subsection{Propagation}
+We keep the following assertions.
+\begin{enumerate}
+\item All open $R_r$ have the same set of occupied $q$ prefixes of length $h$, with a common positive even count $d_h$ in each of them.
+\item All $R,O$ lie in those prefixes. In each, $R_0$ and $O$ together have $d_h$ rows.
+\item The common row sum exists and
+\begin{equation}\label{eq:propagate}
+ \delta_h=\eta_h>0,\qquad D_h+(p-1)d_h\delta_h=N .
+\end{equation}
+\end{enumerate}
+At $h=1$ there is a single prefix with $d_1=d$. Put $z=(q-1)f_{11}$ in this frame. We have $\delta_1=\eta_1=1-z$ and $D_1=d[1+(p-1)z]$. These give the identity in \eqref{eq:propagate}, and strict positivity follows from \eqref{eq:strict}.
+
+Suppose a next digit remains. If $u>0$, the witness argument of Section~\ref{sec:first} makes each open $R_r$ divide equally among children everywhere. There are at least two noncentral letters and $O$ is nonempty, so both comparisons giving $\delta_h$ and $\eta_h$ apply. Thus $u^+-v^+=\delta_h>0$. This positive weight at $i=0$ makes the counts $R+O$ uniform by \eqref{eq:localmask}. Subtracting the open populations shows $R_0+O$ uniform as well. The new count $d_{h+1}=d_h/q$ is even. The increment of the Gram row sum is zero because each relevant character sums to zero on $R_r$. The two contrasts are multiplied by $q$ since $\varphi(q^{h+1})=(q-1)q^h$. All assertions persist.
+
+If $u=0$, every occupied prefix has all its $R$ rows in just one child. Otherwise there is a pair differing in the next digit and in $r$ since $r$ varies in each prefix, giving $\delta_h=-v$, impossible. For the new contribution to $T_r$, distinct prefixes give zero by \eqref{eq:ram}, and within a prefix the new digit is fixed. Consequently
+\[
+ D_{h+1}=D_h+(q-1)(p-1)d_h v<N
+\]
+by \eqref{eq:strict}, and $\delta_h>(q-1)v$. The even counts needed here are only those of the open $R_r$. Their occupied children retain $d_h$ rows each, so this use of \eqref{eq:strict} requires no information yet about the next digit of $O$. Each $O$ row follows its prefix's $R$ rows. A separation would give $\delta_h=\eta_h=-\widetilde v\le v$.
+
+If $v>0$, only the positive sign can occur there. Indeed the sum of $O$ at this $q$ order is nonzero. It is nonempty and at every prefix with $O$ the next letter is fixed, precluding equal counts in its children. Moreover $R_0[\nu]+O[\nu]=R_r[\nu]$ at this order for each open $r$, by equal prefix totals and the common child. Equation \eqref{eq:localopen} now gives the asserted sign. Hence in all cases $\widetilde v=v$, both contrasts decrease by $(q-1)v$ and remain strictly positive, and \eqref{eq:propagate} holds with $d_{h+1}=d_h$.
+
+At the full $q$ depth every occupied prefix still has two different open $r$ letters. Their comparison requires $\delta_h=0$. This contradiction excludes the positive sign.

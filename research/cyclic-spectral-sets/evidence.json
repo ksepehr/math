@@ -1,0 +1,83 @@
+{
+  "title": "Spectral sets in cyclic groups of order four times two prime powers",
+  "version": "v1",
+  "release_date_utc": "2026-12-30",
+  "scope": "Local checks of parts of a proposed proof. No claim of human review or a fully verified manuscript.",
+  "pdf": {
+    "file": "manuscript.pdf",
+    "sha256": "b2ce52d616d3e749f1ccaf2e33c20b71627cd8a709bb3ce8f5416161a566b2e9",
+    "pages": 30,
+    "engine": "pdfTeX 3.141592653-2.6-1.40.29 (TeX Live 2026)",
+    "two_local_builds_identical": true
+  },
+  "finite": {
+    "script": "checks/verify.py",
+    "sha256": "6337f2d6573dfb7bc0384658dfd5a0c6a31799ed17984ff55a2c66491f9dde03",
+    "python": "3.12.16",
+    "outcome": "pass",
+    "checks": [
+      "PASS  One spectrum, three 60-point sets, 48 section tests and one 15-point complement.",
+      "Only instances in C4 x C9 x C25. This order overlaps earlier results."
+    ]
+  },
+  "lean": [
+    {
+      "directory": "lean/packets",
+      "checked_utc": "2026-12-30",
+      "toolchain": "leanprover/lean4:v4.33.1 819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+      "packages": {
+        "Cli": "6130a47896ce867c6a4a55373441e59e565bad0f",
+        "batteries": "4488d40d070b9700d4d5a6aa342f0d40c31b2a2d",
+        "Qq": "92c15be17b7caf78c2ad767ec40f89052d908d81",
+        "aesop": "3448c0bcc5ce01b2d1546e483ec3620e32df3d0e",
+        "proofwidgets": "4be2e3d5087eeb272cf5a8853b8f9dd025ef5957",
+        "importGraph": "16f02aa7642864af59f1ff0e384a015994db9118",
+        "LeanSearchClient": "5f4d51b81cbd3f6b32b156bfad9056621a040404",
+        "plausible": "b7eb3304aeae834b12dda98993a37f6a41f6f0bb",
+        "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474"
+      },
+      "source_index_sha256": "42877f045f830795c9fad1738e38a6cd524e81f423f50d214073fea445609991",
+      "script_sha256": "e97daffb20683f5ad586bcf6681c74534707ad3292ea6e842c8f32d0ad3680d8",
+      "fresh_kernel_replay": "pass",
+      "groups": [
+        {
+          "subject": "Cyclic Fuglede, conditional packet exclusions",
+          "terminal_module": "PacketCapacity",
+          "sources": 10,
+          "theorem_declarations": 124,
+          "local_constants": 498,
+          "transitive_closure": 18107,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "checked_endpoints": [
+            "CF.Frame.form_eq",
+            "CF.Frame.form_nonneg",
+            "CF.Frame.form_le",
+            "CF.Frame.sum_gram_of_annihilation",
+            "CF.Frame.cut_eq",
+            "CF.Frame.varying_digit",
+            "CF.Frame.row_lt_of_even",
+            "CF.Fourier.orbit_eq",
+            "CF.Fourier.witness",
+            "CF.Fourier.positive_witness",
+            "CF.Fourier.negative_witness",
+            "CF.Fourier.low_eq",
+            "CF.Tree.Candidate.impossible",
+            "CF.Fourier.Frozen.impossible",
+            "CF.Negative.Ready.fixed",
+            "CF.Negative.Ready.separated",
+            "CF.Negative.Ready.exceptional",
+            "CF.Negative.Ready.advance",
+            "CF.Negative.Prefixes.impossible",
+            "CF.Negative.capacity_of_frame",
+            "CF.Frame.anchor_mask",
+            "CF.Frame.saturated_odd"
+          ]
+        }
+      ]
+    }
+  ]
+}

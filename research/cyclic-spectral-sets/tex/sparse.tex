@@ -1,0 +1,87 @@
+\section{When opposite parities do not separate}\label{sec:sparse}
+Keep the preliminary switches and the notation of Section~\ref{sec:sep}. Suppose no pair across the two parities is separated. With a single letter left this would force that letter fixed on $A$. Thus both letters remain. Some separated pair lies in one parity $I$, and the other parity $I'$ lies at its two crossed corners. If both corners are used then $I$ lies on the complementary two corners. Otherwise $I$ lies on the cross through the single point of $I'$. We use the following simple prohibition throughout:
+\begin{equation}\label{eq:prohib}
+ \text{Ordinary and parity-signed uniformity on $A$ cannot hold in the same letter.}
+\end{equation}
+Here the parity sign is $(-1)^i$. Otherwise $I'$ would be uniform in that letter despite using at most two values.
+
+\subsection{A direct allocation}
+If both $K_i$ and some $L_x$ with $x=(i,t)$ are available for the same parity, the two tables
+\begin{equation}\label{eq:both}
+ \tfrac12\big(L_x+(-1)^g K_i\big)
+       =w_g+h_{ig}/\alpha_i+(\gamma_x/2)d_x,\qquad g=0,1
+\end{equation}
+are nonnegative and additive. Take a complete positive line of the corresponding table through any $\W$ at $g$. No neighbour along that line can have $\HH_{ig}$ or $\DD_x$, as either gives both $c$ of the same $g$ and hence the two forbidden comparisons of \eqref{eq:prohib}. Thus all positions of the line have $\W$ of that $g$. The tag is constant along it, since a change and a repetition are also forbidden by \eqref{eq:prohib}. The table equals one everywhere on such a line. If two such perpendicular lines occur the table is identically one by additivity. Then on every parallel line through the first transverse line the same neighbour argument applies. Thus we can choose complete parallel lines for each $g$ and finish.
+
+\subsection{Two crossed corners}
+Suppose both corners are used, and we are outside the direct allocation. If either parity contains a separated pair of one tag $x$, that parity must have just this tag. Otherwise there would also be a separated pair between its tags. Now $L_x=S+\gamma_x d_x$ is additive. No $\DD_x$ can neighbour a $\W$, since the required uniform marginal on $x$ would use more than two letters. Two $\W$ of opposite $g$ cannot share a position or be neighbours, since the parity of $x$ cannot balance its high counts or have uniform signed high marginal. A complete positive line of $L_x$ through a $\W$ would thus contain at least three $\W$ of one $g$. A repeated tag gives an ordinary uniform marginal, impossible on this support.
+
+We are left with two tags in each parity, one at each of its two corners. Across either parity we have $K_i$. On any line through a $\W$, no other position can carry $\HH$. At the same $g$ this follows by \eqref{eq:prohib}. At the other $g$ it would require a uniform signed high marginal, impossible with the two tags at different letters and a third letter missing. Two $\W$ of opposite $g$ cannot be neighbours for the same reason. Repetition of an exact $\W$ tag is impossible as well. Thus such a line has at most two positions with nonzero $K_i$. A position with a single $\W$ has nonzero $K_i$, even if an opposite-$g$ $\HH$ occurs there, since $1/\alpha_i>1$. A position with both $\W$ has $K_i=0$.
+
+If a single $\W$ occurs, let the larger axis have size $q\ge5$. Its line through that position has at least $q-2$ zeros of $K_i$, and the transverse line has at least one zero. By additivity the parallel $q$ line through the transverse zero has at least $q-2\ge3$ equal nonzero entries. A line containing a $\W$ cannot have this many. If all are due to $\HH$ at this parity, a repeated $g$ would force a uniform marginal within the parity, again impossible.
+
+It remains to exclude a position with both whole waves. To state the comparison explicitly, shorten the odd row coordinates by their common prefixes in $A$ and translate this label to zero. Project every column onto the dual of the shortened group by reducing its odd coordinates modulo the two remaining prime powers. In comparing columns on $A$ this just removes a common phase. Call the columns of an indicated $\W$ a packet. The two packets have opposite $g$. For every actual column the odd character sums on the two tags in each row parity are equal, by comparison to the packet of opposite $g$. This holds also at zero frequency by high balance.
+
+At a nonzero projected frequency those sums vanish individually. Indeed on a nontrivial axis the two tags have distinct fixed first letters. At order one in the exponent the equality, written as a zero difference, has a missing third letter. At higher order the two first letters are in disjoint prefixes to which the equality localizes. Both give the vanishing by Section~\ref{sec:tools}. Thus applying unitarity to each tag indicator, with the removed phases restored if necessary, gives
+\[
+ m n_x=|B| n_x^2 .
+\]
+It follows that $n_x=n/4$, $|B|=4M$, and the area bound gives exactly $M$ columns of each tag.
+
+Consider a column at this label of a tag missing from the two indicated packets, paired with any row in $A$. A covering state at different depths would fix at least one next letter in its intersection with $A$, leaving at most one tag in each row parity. Comparison with the existing packet of opposite $g$ at the same position requires both high counts to balance in each represented parity, impossible. At these depths neither $\HH$ nor $\DD$ can cover the cell as each would overlap an existing packet. Thus all four $\W$ would have been present, contrary to the preliminary switches. This completes the crossed-corners case.
+
+\subsection{A cross with identical tags on its open arms}
+In the cross case move the centre to $(0,0)$ by translation. Both open arms are nonempty, and their rows have the same parity. If one can choose rows on opposite open arms both with equal and with unequal tags, the direct allocation \eqref{eq:both} applies. Otherwise the two arms each have a single tag. First suppose this tag is the same on both, and translate it to zero. All other tags are at the centre. We call the parity containing the arms $I$.
+
+The test $L_x$ for tag $x=0$ is available. Take a complete positive line of this table through any $\W$. If the associated letter is ordinary uniform on $A$, every column on this line must have the tag of the $\W$. For a different tag at a different position the noncentral letters in the comparison contribute their full common population, all in tag zero. The central letter, of the same size, cannot give that sum because some nonzero tag has a nontrivial binary phase (there are at least three tags). At the same position the open arm has more than half the population, also excluding cancellation. Thus the line consists of single $\W$ with fixed tag, since $\HH$ at $I$ or $\DD_x$ would require more column tags. Only one axis can be uniform, as the open arms are disjoint and $1/p+1/q<1$.
+
+Suppose next the letter is not ordinary uniform. An exact $\W$ tag cannot repeat on the line. There is no $\DD_x$ there. Indeed if row tag 2 occurs then a $\DD_x$ has all four column tags, forcing ordinary uniformity by comparison to the $\W$. If tag 2 is absent then row tags 1 and 3 both occur. A $\DD_x$ still balances the two $c$ at each represented $g$, so any such $g$ would have to be opposite to that of the $\W$. The signed high comparison forces the two centre tags 1 and 3 to have equal sizes, say $L$, as their signed difference is supported only at the central letter. But $n_x=n-2L$ would be even.
+
+An $\HH$ on parity $I$ must have $g$ opposite to every $\W$ on the line by the two-$c$ test or by overlap at a position. There is at most one such $\HH$. A repetition gives ordinary uniformity within $I$, while comparison of the $\W$ with a neighbouring $\HH$ gives signed high uniformity in $I$. This would make the nonempty centre tag 2 uniform. The $\HH$ requires this tag by Lemma~\ref{lem:mono}.
+
+If such an $\HH$ occurs, the line therefore has length three, with two $\W$ of the same $g$ and different $c$ and the $\HH$ on the remaining position. Otherwise it has length three as well, since it needs at least three different $\W$ tags and at most four are possible. Either way there is a neighbouring same-$g$ opposite-$c$ pair and a neighbouring opposite-$g$ comparison. Thus the two noncentral letters have a common population $d>0$, and the parity-signed and fourth-root counts at the central letter equal $d$ too. In detail, writing $a_j$ for the central letter populations of tags $j$, these give
+\[
+ a_0-a_1+a_2-a_3=d,\qquad a_0-a_2=d,\qquad a_1-a_3=0 .
+\]
+So $a_1=a_2=a_3=L>0$, $a_0=d+L$, and $n=3d+4L$. These totals forbid another $\W$ or an $\HH$ at $I$ alongside an existing $\W$, since high counts in $I$ are unequal and the parity sizes are unequal.
+
+For the two $\W$ and one $\HH$ case the three values of $L_x$ are
+\[
+ 1,\quad 1,\quad h=\frac{n}{3d+2L}\in(1,2).
+\]
+Every parallel line has the same differences. As each positive entry is at least one, none can be zero. The transverse line through either $\W$ is therefore entirely positive, and its length is at least five. It must correspond to an ordinary uniform letter by the line analysis just given. Yet its central letter contains at least $2d+3L>n/5$ rows. This is impossible. The only remaining exception consists of three $\W$ with distinct tags on a ternary line. We exclude it in Section~\ref{sec:ternary}.
+
+\subsection{A cross with different arm tags}
+Let the rows at $r\ne0$ have tag 0 and those at $s\ne0$ tag 2. Write $n(0),n(2)$ for the populations of these exact tags, including any at the centre. Put
+\[
+ e=n(0)-n(2),\qquad h=n/n_I,\qquad
+ K= w_0-w_1+h(h_{I0}-h_{I1}).
+\]
+Here $K$ is additive by \eqref{eq:k}. Compare a $\W$ with an actual column of opposite $g$. The real part in the sense of coefficients of $1,\ii$ uses the difference of the two even tags. It gives
+\begin{center}
+\begin{tabular}{c|cccc}
+changed label digits & neither & $p$ only & $q$ only & both\\ \hline
+required $e$ & $0$ & $P$ & $-Q$ & $P-Q$
+\end{tabular}
+\end{center}
+where $P$ is $p$ times the common noncentral $r$ count and $Q$ is $q$ times the common noncentral $s$ count. The common counts exist and are positive whenever used. Indeed the coefficient on the cross is a constant plus a sum of individual $p$ and $q$ roots. Vanishing forces the noncentral coefficients equal on each changing axis. Replacing each sum of nontrivial powers by $-1$ gives the displayed values. A $\W$ and an $\HH$ at $I$ with the same $g$ cannot be neighbours by \eqref{eq:prohib}.
+
+\named{Unequal high populations}
+If $e\ne0$, there is no overlap between the two $\W$ parities or between $\W$ and $\HH$ at $I$. Unless $h=2$, the signed $\W$ layer $w_0-w_1$ is additive by itself. Indeed if some $\HH$ at $I$ occurs then $1<h\le2$ and $v_2(h)=1$ by \eqref{eq:mass}. A nonzero four-corner contrast of $w_0-w_1$ would have absolute value at most four and be divisible by the reduced numerator of $h$. This forces numerator two and $h=2$.
+
+A diagonal pattern for this signed $\W$ layer is impossible. On the larger axis a block has at least three letters, so it has a repeated exact tag. Call this axis $r$, interchanging the axes and translating the row tags by two if necessary. Ordinary uniformity forces $P=n$. Comparing across the diagonal blocks gives $e=n-Q$, whence
+\[
+ Q=2n(2)+n_{I'}\ \ge\ 2(q-1)Q/q+n_{I'}>Q .
+\]
+Thus the layer consists of complete lines of constant $g$. Their exact tags are constant as well by \eqref{eq:prohib}.
+
+If $h=2$, the other parity has mass half at the centre, so neither letter can be ordinary uniform. Nor can it be parity-signed uniform, since the total signed mass is zero but the open arms have positive mass of just one parity. At a $\W$ no same-$g$ $\W$ or $\HH$ at $I$ can be a neighbour. Nonzero $K$ neighbours must have opposite sign and, by the values of $e$ above, can lie on only one axis. Negate $K$ if needed and index the table so that $K(0,0)=1$, $K(0,z)=0$ for $z\ne0$. Additivity gives
+\[
+ K(w,z)=K(w,0)-1\qquad(w,z\ne0).
+\]
+A value $-2$ at $(w,0)$ gives $-3$, impossible. A value $-1$ there gives a $\W$ next to a same-$g$ $\HH$ at $(w,z)$, also impossible. Hence all such $K(w,0)$ vanish, giving a whole block of $-1$ entries. These are neighbouring same-$g$ $\W$, another contradiction.
+
+\named{Equal high populations}
+If $e=0$, no $\W$ can have an actual opposite-$g$ neighbour. Neither letter can be ordinary uniform, as the noncentral letters would require more than half of $A$ in a single tag. If a $\W$ has $K\ne0$ at its position, every nonzero $K$ neighbour must be a $\W$ with the same $g$, and there can be at most one on each axis because the exact tag cannot repeat. On its two lines there are at least $p-2$ and $q-2$ zeros. The rectangle opposite those zeros has the same nonzero value throughout, the negative of the initial one. At least one side has length at least three. A line containing a $\W$ cannot have three such positions. A line where the three positions are contributed solely by $\HH$ at $I$ has two of the same $g$ and thus forces ordinary uniformity on $I$. Again the noncentral letters would require more than half of $I$ in one tag.
+
+It follows that $K=0$ at every $\W$. Since $h>1$, every such $\W$ is paired with a $\W$ of the opposite $g$ at its own position. Comparing these two packets forces equality of the two high counts in each parity. This leaves the paired configuration of Section~\ref{sec:pair}. Its exclusion and the ternary exclusion below finish the sparse case.

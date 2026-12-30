@@ -1,0 +1,51 @@
+\section{Small classes, residual states and the endpoint}\label{sec:small}
+The following argument combines the two-tag transition and the last stage after allocating all $\W$ in a larger class. Compare \cite[Appendix B]{LiangFour}. In particular we give a different-depth test for a missing partner of a $\DD$ that is valid at $4\mid m$.
+
+\subsection{Reduction to one or two tags}
+For a class with at most two tags let $E=A$. For a larger class, once all $\W$ have been assigned to lines, let $E=A_i$ in turn for each nonempty parity. In the latter case ignore the assigned lines in \eqref{eq:compare}. Remaining states at the two parities use disjoint row sets. Call a remaining state with row set $E$ \emph{whole} in this section. Write $e=|E|$.
+
+With just one tag, only $\DD$ can occur since a row set of one tag is odd. Every state on $E$ takes its entire column label. Skip a fixed letter if there is one. Otherwise a separated pair within $E$ gives an additive indicator of the states, so they form complete lines.
+
+Suppose $E$ has two tags $x,y$, of sizes $n_x,n_y$. All proper states on $E$ are $\DD_x$ or $\DD_y$. If a letter is fixed on $E$, all these and the whole states may skip it. In what follows every available letter varies on $E$.
+\begin{itemize}
+\item For two tags of the same parity, whole states are indexed by $g$, taking all of $B_g$. Indeed this holds for $\HH$ and for the one-parity convention on $\W$. Their grade is fixed by $e$. When both signs occur at a position, orthogonality on $E$ forces the two tags to have equal sizes. Each tag against $B$ then gives a saturated rectangle, so $e/2$ is odd. Thus the two inputs have grade one, since $\W$ would require $4\mid e$. Make the switch to the two $\DD$.
+\item Opposite parities arise here only for $E=A$. The whole states are $\W$, so if one occurs then $4\mid e$. No position can have two of them. Different $g$ would give a sum of two positive counts with phases differing by a primitive fourth root. Two different $c$ at fixed $g$ would give equal tag sizes, and either tag against the joined columns would be a saturated rectangle with a single tag and even row size.
+\end{itemize}
+After these changes at most one whole state occurs at a position. It cannot coexist with a $\DD$ on $E$ there.
+
+Write $o$ for the indicator of whole states and $d_x$ for the indicator of $\DD_x$. A separated pair within $x$ gives an additive table
+\begin{equation}\label{eq:small}
+ F_x=o+(e/n_x)d_x .
+\end{equation}
+A separated pair across $x,y$ gives the following additive signed indicators. For a single parity use $(-1)^g$ on the whole states, zero elsewhere. For opposite parities use, separately at each $g$, the sign $(-1)^c$ on its whole states and zero elsewhere. These assertions follow by multiplying \eqref{eq:compare} by $e$.
+
+\subsection{A separated pair across the tags}
+Parallel constant-sign lines already suffice. In particular with one letter left, variation implies a separated pair across the tags and the signed tests are constant. Suppose a signed table has the diagonal pattern \eqref{eq:diagonal}. On each axis some class has at least two letters, since both alphabet sizes are odd. Two same-sign whole states in that direction give ordinary uniformity on $E$ in that letter. Thus $E$ is uniform on both axes. Its larger tag, say $x$, varies in both letters because each letter contains less than half the population. Hence $F_x$ is available. Choose any two indices from different classes on each axis. At the two diagonal corners $F_x=1$, so the off-diagonal values sum to two.
+
+For same-parity tags these last values are zero or $e/n_x$. As $1<e/n_x\le2$, this forces $n_x=n_y$ and exactly one off-diagonal $\DD_x$. The choices of the two off-diagonal positions are independent, so exactly one full block carries $\DD_x$.
+
+At such a position $\DD_y$ must also occur. Take any $y$ row and any column at the position. Its covering state cannot have different depths. Otherwise compare it to a diagonal whole neighbour on the axis of greater depth. The row intersection with $E$ contains only tag $y$, as every $x$ row is already covered at that column. The odd ratio is constant there, contradicting orthogonality. At the same depths only $\DD_y$ can cover the cell in view of $\DD_x$, including when $E$ is a parity within a larger class. The argument with tags exchanged applies at every off-diagonal $\DD_y$. The two indicators therefore agree. The two column waves of the pair force equal counts of the two column parities on $B$. Restore the two $\HH$ there. The restored states have grade one and are whole on $E$. Each sign now fills parallel lines in its own direction. At a restored position both signs occur. Reapply \eqref{eq:compare} to the new partition. Each assigned line contributes separately, so at an intersection we subtract both contributions. The old indicator $o$ in \eqref{eq:small} was for the partition before restoration.
+
+For opposite-parity tags the off-diagonal values belong to $\{0,1,e/n_x\}$. A $\DD_x$ would require $n_x=e/2$, even, contrary to Lemma~\ref{lem:mono}. Thus both values are one. The other column parity fills the two off-diagonal blocks, a configuration we next exclude.
+
+\begin{lemma}[Alternating column parities]\label{lem:alternate}
+Suppose $A$ uses both row parities and one of them has just one tag. A table cannot have a $\W$ at every position with one column parity on both diagonal blocks and the other on both off-diagonal blocks.
+\end{lemma}
+\begin{proof}
+Let $R$ be the rows in the one-tag parity. Comparing two indicated $\W$ of opposite $g$ gives vanishing of their odd character sum over $R$ separately, by fourth-root comparison. Such pairs include a difference on each single axis and a difference on both. For the last choose two indices in one class on one axis and different classes on the other axis. Remove the fixed odd row prefixes, discarding the common phase, and shorten the odd groups accordingly. Conjugating by units on these shortened groups gives this vanishing on $R$ for the difference of any two distinct labels in the table.
+
+Fix a position $\beta$ and a column of its indicated $\W$. For an original column outside the table, some prefix differs from $\beta$ before its last digit. On the line through $\beta$ in that axis choose an indicated $\W$ of column parity opposite to the outside column. Its comparison to the outside column gives vanishing on $R$ as above. On the odd groups shortened by the fixed row prefixes, replacing that position by $\beta$ preserves the two difference orders. The earlier discrepancy is unchanged. Thus conjugacy again applies, after taking out fixed phases.
+
+The chosen column restricted to $R$ is consequently orthogonal to every column outside $B_\beta$. All columns within $B_\beta$ are proportional there. By unitarity $|R||B_\beta|=m$. There can be no opposite $g$ at $\beta$, since comparison with the indicated $\W$ would make the nonempty zero-frequency sum over $R$ vanish. As $|R|<n$, there are more than $m/n$ columns at $\beta$, so both $c$ of the same $g$ occur. This forces $|R|=n/2$ by orthogonality to the whole wave. But $4\mid n$ and $R\times B_\beta$ is saturated, contradicting Lemma~\ref{lem:mono}.
+\end{proof}
+
+\subsection{No separated pair across the tags}
+Here both letters remain, and some tag $x$ contains an internal separated pair since both letters vary on $E$. Use $F_x$ in \eqref{eq:small}. No neighbour of a whole state can carry $\DD_x$. Indeed choose a column of that $\DD_x$. Its comparison as a row wave with the whole wave gives zero on $A_x$. Its comparison as an original column gives zero on $E$, hence also on $A_y$ by subtraction. On either tag the binary ratio is constant, so both tags are individually uniform in the changing letter. The other letter must then be fixed on $E$ by Section~\ref{sec:local}, a contradiction.
+
+If there is a whole state, connectivity of the positive support of $F_x$ now shows that all its positive entries are whole states. Hence $o$ is additive and consists of complete parallel lines. Each line has the required constant binary restriction. Indeed for opposite row parities a change of $g$ gives separate uniformity on both tags immediately. With $g$ fixed in this case, or with both row tags of the same parity, a change of relative sign would give a change and a repetition, since a line has at least three positions. The two comparisons give ordinary and signed uniformity, and therefore uniformity on each tag again. This is impossible as above.
+
+\subsection{Disposition of the remaining states}
+After the whole lines have been assigned, each remaining $\DD_x$ skips a letter fixed on its support or has its own test \eqref{eq:small}. In the latter case subtracting the whole lines with their multiplicities makes the remaining $d_x$ additive, hence a union of parallel lines. This finishes both the small classes and the residual problem.
+
+\subsection{Full odd depths}
+Here each tag occurs at most once in $A$ and there is just one column label, containing all of $Y$. Every $\DD$ is a singleton row. If there is no $\W$, a parity touched by $\HH$ needs both $g$ to cover it. Indeed it has two rows, each $\HH$ uses $m/2$ columns and no $\DD$ can touch that parity. Switch to the two single rows. If a $\W$ occurs, $4\mid n$ gives $n=4$. All tags occur, so original row comparisons give equal global populations for the four column tags. No $\DD$ can coexist with this $\W$. For a $g$ touched by a $\W$ the opposite $c$ must also give a $\W$, since $\HH$ at that $g$ would overlap. Switch all such pairs and finish as before.

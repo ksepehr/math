@@ -1,0 +1,98 @@
+\section{Separated rows of opposite parity}\label{sec:sep}
+From now on $A$ has at least three tags. Assume every available next letter varies on $A$, and some axis remains. We first switch every same-$g$ pair of $\W$ at a label to the two $\HH$, then every pair $\HH_{i0},\HH_{i1}$ to the two $\DD$. These are switches of Section~\ref{sec:states}. At a position there is now at most one $\W$ at each $g$, and at most one $\HH$ at each $i$. We only need to assign lines to the remaining $\W$, allowing restorations, because Section~\ref{sec:small} then applies. Assume some $\W$ remains and put
+\[
+ M=m/n,\qquad \alpha_i=n_i/n,\qquad \gamma_x=n/n_x\quad(n_x>0).
+\]
+Then $M$ is odd and $4\mid n$. Every exact column tag at every position occurs at most $M$ times by the rank-one area bound on its product with $A$. In particular
+\begin{equation}\label{eq:mass}
+ \HH_{ig}\ \Longrightarrow\ \alpha_i\ge\tfrac12,\quad v_2(\alpha_i)=-1 ,
+\end{equation}
+since $|B_g|=M/\alpha_i\le2M$ has valuation one. We use the valuation on rational numbers.
+
+Let $w_g$ be the indicator of a $\W$ of parity $g$, and $\sigma_g$ its signed version, positive at $c=0$ and negative at $c=1$. Let $h_{ig},d_x$ be the indicators of $\HH_{ig},\DD_x$, respectively. Write $S=w_0+w_1$, $T=w_0-w_1$. By \eqref{eq:compare} multiplied by $n$ the following tables are additive under the conditions indicated.
+\begin{align}
+ \sigma_g &\qquad \text{for a separated pair across parities},\label{eq:sigma}\\
+ K_i=T+(h_{i0}-h_{i1})/\alpha_i
+     &\qquad\text{for a separated pair across the two tags of }i,\label{eq:k}\\
+ L_x=S+(h_{i0}+h_{i1})/\alpha_i+\gamma_x d_x
+     &\qquad\text{for a separated pair within }x=(i,t).\label{eq:l}
+\end{align}
+For the first line the two column parities separate over the odd cyclotomic field. For the second line the binary ratio is $(-1)^g$. We say the indicated test is \emph{available} when the corresponding pair exists.
+
+\subsection{A diagonal division}
+Assume for this section there is a separated pair across parities. If both signed indicators consist of parallel lines of constant sign, the $\W$ have been assigned, including the case of one remaining letter. Otherwise, interchanging the $g$ names if necessary, suppose $\sigma_0$ has the diagonal pattern \eqref{eq:diagonal}. This interchange just negates $K_i$. Call the two occupied blocks diagonal and the others off-diagonal. Choose two indices in distinct classes on each axis. For these four corners write $\sum_+$ for the diagonal sum, $\sum_-$ for the off-diagonal sum, and $\Delta=\sum_+-\sum_-$. Then
+\begin{equation}\label{eq:delta}
+ \Delta w_0=2,\qquad \Delta w_1\in\{-2,0,2\},\qquad \Delta T\in\{0,2,4\}.
+\end{equation}
+Indeed $w_1\equiv\sigma_1\bmod 2$. Each off-diagonal position has diagonal neighbours on both axes, of opposite $c$. On each axis some class contains two indices, giving two diagonal $\W$ of the same tag on a line. Thus $A$ is uniform on both next letters.
+
+By the column comparisons of Section~\ref{sec:local}, any actual column with $g=1$ at a diagonal position forces the two high counts to be equal within each row parity. At an off-diagonal position it forces uniformity of the signed high marginals in both letters, by comparison with the two diagonal neighbours. Both $c$ with $g=0$ at an off-diagonal position force ordinary uniformity on both row parities, by adding and subtracting the two comparisons. This last situation holds in particular for $\HH_{i0}$. If $\DD_x$ occurs for a tag whose parity contains both tags, all four column counts are equal at its position. Hence
+\begin{equation}\label{eq:quarter}
+ n_x\ge n/4,
+\end{equation}
+and at an off-diagonal position such a $\DD_x$ forces ordinary uniformity of every row tag on both axes, by combining the ordinary and signed comparisons.
+
+\subsection{When the two high tags can be compared}
+Here and below a cross is the union of the two coordinate lines through a point. We record a geometric observation. If a two-tag set varies on both axes and there is no separated pair across its tags, some tag contains a separated pair. The other tag is confined to the two crossed corners of this pair. If it uses both, the entire set lies in the resulting two-by-two square. Otherwise the set lies on the cross through the single point of the second tag. In particular a parity uniform on both axes with two tags admits $K_i$, as neither possibility allows uniformity. It admits at least one $L_x$ as well. Otherwise both tags would be confined to one line each, impossible since $2/p,2/q,1/p+1/q<1$.
+
+\begin{lemma}\label{lem:majority}
+In the diagonal situation, any parity with $\alpha_i\ge1/2$ and both tags admits $K_i$.
+\end{lemma}
+\begin{proof}
+It varies on both axes by the uniformity of $A$. Suppose it lacks the test. The square in the preceding observation has relative mass at most $2/\max(p,q)<1/2$ in $A$. Thus the parity lies on a cross. One tag $y$ is confined to the centre, and the other tag $x$ admits $L_x$. The relative mass of $y$ in $A$ is at most
+\[
+ 1/p+1/q-\alpha_i\le1/30,
+\]
+since the intersection of the two lines must be subtracted when counting their union. The high counts are unequal. Their signed difference cannot be uniform in both letters either. Indeed, taking $x$ positive, it would put total relative mass at least
+\[
+ (2-1/p-1/q)(\alpha_i-2/30)>\alpha_i
+\]
+on the two disjoint open arms, by summing over the noncentral letters on each axis.
+
+No $\DD_x$ is possible on a diagonal position by overlap, or off the diagonal by the resulting uniformity of all four tags in the parity comparisons. No $\HH_{ig}$ can occur on a diagonal position, as it would need $g=1$ and would balance the high counts. Off the diagonal $\HH_{i0}$ would force ordinary uniformity on the parity and $\HH_{i1}$ would force signed high uniformity. It follows that $\Delta L_x=0$ gives $2+\Delta w_1=0$. Both off-diagonal corners then have a $\W$ with $g=1$, again forcing signed high uniformity. This proves the lemma.
+\end{proof}
+
+\subsection{A completion rule}
+Suppose $\alpha_i=1/2$ and an off-diagonal position has $\HH_{i0}$. Every cell of $A_{1-i}\times B_0$ must be covered at these same depths. A state at different depths covering such a cell would omit parity $i$ in its intersection with $A$, because of the given $\HH$. Its comparison with a diagonal neighbour on the axis of greater depth gives a constant binary ratio there, since both columns have $g=0$. The odd ratio is constant as well, an impossibility.
+
+Hence the other parity has $\HH_{1-i,0}$ or a $\DD$ on each of its tags. Indeed $w_0=0$ and a state using $B_1$ cannot cover the chosen cells. In the latter case the parity must have both tags, since $n/2$ is even. Their $\DD$ states have equal row sizes by area and balance the two column parities by orthogonality of the column waves. Restore these to the pair of $\HH$. We now have both $\HH$ at $g=0$, and $|B_0|=2M$ with both exact tag counts $M$. They restore to $\W_{00},\W_{01}$. In particular, a parity consisting of a single tag cannot be the other parity in this completion.
+
+\subsection{Both parities split evenly}
+Whenever $K_i$ is available and $\Delta T>0$, there must be an $\HH$ at that parity and $\alpha_i\Delta T$ is integral. Equations \eqref{eq:mass} and \eqref{eq:delta} give $\alpha_i=1/2$. In fact its reduced denominator divides four and has valuation one, and $0<\alpha_i<1$.
+
+First suppose only three tags occur. No column with $g=1$ occurs on the diagonal, since it would balance the high counts in a one-tag parity. Thus $\Delta T>0$. If the two-tag parity $i$ admits $K_i$, the test requires $\HH_{i0}$ on an off-diagonal corner. There is no $\HH$ on the diagonal and an off-diagonal $\HH_{i1}$ has the wrong sign. This contradicts the completion rule. Consequently $\alpha_i<1/2$ by Lemma~\ref{lem:majority}. The other parity consists of just one tag $x$ of mass above half, so it varies in both letters and admits $L_x$. That test gives
+\[
+ 2+\Delta w_1=\gamma_x\sum_- d_x .
+\]
+Since $1<\gamma_x<2$ and the left side is zero or two, only zero is possible. Both off-diagonal corners have $w_1=1$. Signed high uniformity on the one-tag parity gives ordinary uniformity there and hence also on the other parity, giving the missing $K_i$. This rules out three tags in the diagonal situation.
+
+There are therefore four tags. Take a larger parity $i$, which admits $K_i$ by Lemma~\ref{lem:majority}. If some choice of corners has $\Delta T>0$, we have the desired balance. Otherwise $w_1=1$ everywhere on the diagonal and zero everywhere off it. Within each parity the two tags have equal sizes and identical marginal counts in each letter. The equal sizes follow from the two whole waves at a position. To see the marginal assertion compare opposite $g$ between neighbours in the same diagonal block, choosing a block with two indices on the axis in question. The signed marginal is uniform with total zero.
+
+Some tag $x$ of the larger parity now admits $L_x$. Otherwise one of its tags would be fixed in a letter, and the identical marginals would confine the whole parity to that letter, which has mass below half. The test $L_x$ forces an $\HH$ or $\DD$ at an off-diagonal position because the diagonal values are two and off the diagonal $S=0$. Either gives ordinary uniformity on both parities in both letters. For $\HH$ use the two choices of $c$ against the diagonal neighbours of its own $g$. Thus there is also an internal test in the smaller parity and hence an $\HH$ or $\DD$ there. By \eqref{eq:mass} or by \eqref{eq:quarter} with equal high counts, the smaller parity has mass at least half.
+
+We have proved $\alpha_0=\alpha_1=1/2$ and both $K_i$ are available.
+
+\subsection{Restoring one block}
+At least one $L_x$ is available. If some off-diagonal position has $\HH_{i0}$ or $\DD_x$, this follows from uniformity on both parities. Otherwise $\Delta K_i=0$ forces a column with $g=1$ somewhere on the diagonal, since without one the two diagonal values would be one and the off-diagonal values nonpositive. Each tag then has size $n/4$. Without an internal test each tag is confined to one letter on some axis. That axis must have length three since $1/5<1/4$. Uniformity of $A$ on that axis is impossible with each letter count a multiple of $n/4$.
+
+Whenever $L_x$ is available for $x=(i,t)$, add it to $K_i$. On taking the contrast we get
+\begin{equation}\label{eq:restore}
+ 4=4\sum_- h_{i0}+\gamma_x\sum_- d_x ,
+\end{equation}
+since on each diagonal position $w_0=1$, $h_{i0}=d_x=0$.
+
+Take an off-diagonal position with $\DD_x$. All four tags have uniform marginals there in the sense that on $A$ their counts in each letter are uniform, by the neighbour comparisons. Thus all $L$ tests hold. Since $\gamma_x>2$, equation \eqref{eq:restore} on any four corners through that position gives exactly one $\DD_x$ on the off-diagonal corners, $\gamma_x=4$, and no $\HH_{i0}$ there. The equation for $K_i$ implies
+\[
+ \sum_+ (w_1+2h_{i1})\ \ge\ 2 .
+\]
+Hence either a diagonal neighbour has $\HH_{i1}$, or both chosen diagonal neighbours have whole states at both column parities.
+
+We claim the other tag $x'=(i,1-t)$ at this parity has $\DD_{x'}$ at the very position of $\DD_x$. All four actual column tags occur there. In the first alternative choose a column with $g=0$ whose $c$ agrees with the diagonal $\W$ at $g=0$ on the other axis. Take a cell in this column on an $x'$ row. A covering state at different depths cannot be deeper on that other axis, because the indicated $\W$ would give constant ratio on the nonempty intersection with $A$. On the first axis comparison with $\HH_{i1}$ has nonempty intersection within $A_i$ and only tag $x'$, since all $x$ rows are already covered in this column. This too is impossible. In the second alternative take any column there with $g=0$. Whichever axis were deeper, comparison with the whole neighbour of $g=1$ forces both high counts to balance within each parity of the intersection. Yet $x'$ occurs there and $x$ is absent. Thus in either case the cell is covered at these depths, and $\DD_x$ excludes all possibilities except $\DD_{x'}$.
+
+Restore this pair of $\DD$ to two $\HH$ as in the completion rule. That rule then gives both whole states with $g=0$. To see exactly where to restore, fix any $x=(i,t)$ admitting $L_x$ and put on the off-diagonal positions
+\[
+ b=h_{i0}+\gamma_x d_x/4 .
+\]
+This is zero or one by \eqref{eq:restore} and the preceding argument. A one gives a restoration. Conversely any such restoration initiated at either parity requires $\HH_{i0}$ or both $\DD$ on parity $i$, by the completion rule, so is detected by $b$. Any two off-diagonal corners in opposite blocks have $b$ values summing to one, by \eqref{eq:restore}. They can be chosen independently. Thus exactly one full off-diagonal block is restored. Each sign of $\sigma_0$ now extends through that block to a family of complete lines.
+
+If both signed indicators need repair, determine both blocks before changing any state. At a position requested by both, first restore the necessary pairs of $\DD$ to pairs of $\HH$. The last restorations for the two values of $g$ use disjoint columns. A whole state already assigned to a line at the other parity is unchanged, since every restoration uses only the $\HH$ and $\DD$ specified in the construction. This completes the allocation when \eqref{eq:sigma} is available.

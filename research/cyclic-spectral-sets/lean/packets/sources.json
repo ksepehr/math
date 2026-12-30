@@ -1,0 +1,47 @@
+[
+  {
+    "title": "Cyclic Fuglede, conditional packet exclusions",
+    "sources": {
+      "PacketGram.lean": "e8fa0dcc1bf43c612f99a903379e669ad49e01d75dd59b2050ffc3fe7638ae25",
+      "PacketTree.lean": "82946d43616a3945868bf5f6a9ec52d99bc35defd2bfa1a37ba5428a1373bc62",
+      "PacketPositive.lean": "108f8de51207f9836120a7a222e96684c8a9688ead59b5e63e349bcd4cecbcf9",
+      "PacketFourier.lean": "b1fc6bd2567063b63a458a10c360ec10d581d85a0c43f05136c3f8116ac964cf",
+      "PacketWitness.lean": "983fec80ff4adc896429ab2e89592aa041c8aca1b607a1ccc8d8ab56af50470e",
+      "PacketObstruction.lean": "5b1fb3b32b626f71ccc570e9bb101743dc7a0a193d24cbf28030817f8672ce23",
+      "PacketLevel.lean": "59bedf8a7021dd6d40bd5383ce10e387a26c6549037493ab51bd2965f0c3f346",
+      "PacketMasks.lean": "0a5e6b8715a57640e8264b8ec1a44a3e7ab38d6f4d4f9cd5df6065d6096ac4c6",
+      "PacketNegative.lean": "d736edcac98681d65fcd9b2699cb3a62f425c4bc5e3d774ae12bf2846d951730",
+      "PacketCapacity.lean": "a569ef9e6d26702b72e5216674def154a3fd02ae3238390eab60e128e6b0f173"
+    },
+    "counts": {
+      "structure": 15,
+      "def": 37,
+      "theorem": 124,
+      "inductive": 1
+    },
+    "endpoints": [
+      "CF.Frame.form_eq",
+      "CF.Frame.form_nonneg",
+      "CF.Frame.form_le",
+      "CF.Frame.sum_gram_of_annihilation",
+      "CF.Frame.cut_eq",
+      "CF.Frame.varying_digit",
+      "CF.Frame.row_lt_of_even",
+      "CF.Fourier.orbit_eq",
+      "CF.Fourier.witness",
+      "CF.Fourier.positive_witness",
+      "CF.Fourier.negative_witness",
+      "CF.Fourier.low_eq",
+      "CF.Tree.Candidate.impossible",
+      "CF.Fourier.Frozen.impossible",
+      "CF.Negative.Ready.fixed",
+      "CF.Negative.Ready.separated",
+      "CF.Negative.Ready.exceptional",
+      "CF.Negative.Ready.advance",
+      "CF.Negative.Prefixes.impossible",
+      "CF.Negative.capacity_of_frame",
+      "CF.Frame.anchor_mask",
+      "CF.Frame.saturated_odd"
+    ]
+  }
+]

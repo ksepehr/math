@@ -1,0 +1,69 @@
+\section{Reaching a mixed order}\label{sec:first}
+We will reach an anchored frame in which $R$ and $O$ use a common next $q$ digit and both the first $p$ order and this next $q$ order occur together. In a local frame put
+\[
+ u^\pm=f_{01}^\pm,\qquad v^\pm=f_{11}^\pm,
+\]
+using $u,v$ for sums and $\widetilde u,\widetilde v$ for differences of sign weights. At the desired step $u=0$, $v>0$. If $f_{11}>0$ originally, this holds immediately by \eqref{eq:anchor}, and $R,O$ already have $s=0$ in common. In this case go directly to \eqref{eq:mixed} below.
+
+\subsection{Finding the step when the initial mixed order is absent}
+Suppose initially $f_{11}=0$. Drop the first $q$ letter by restricting to $s=0$, retaining all $R,O$. The initial conditions for the search are
+\begin{equation}\label{eq:node}
+ \begin{gathered}
+ f_{00}^+=1,\quad f_{00}^-=f_{10}=0,\qquad |R|+|O|=N\text{ even},\\
+ \sum_{r\ne0}|R_r|>0,\qquad |R|-|S|>0.
+ \end{gathered}
+\end{equation}
+The strict inequality comes from the open arm of $S$. In every such frame $O$ is nonempty. Otherwise the entire even set $R$ would satisfy Corollary~\ref{cor:odd} with a saturated constant column.
+
+\named{Variation in the first letter}
+We claim $R$ must vary in $r$. If fixed at a nonzero $r$, then at every supported positive $q$ order with $i=0$ or $1$, the signed counts $R-S$ split uniformly in all corresponding children. This follows for $i=0$ by \eqref{eq:fourmasks}. For $i=1$ the comparison there is between distinct $p$ letters with a third letter missing, so the $q$ sums on $R$ and $S$ vanish separately.
+
+Construct a probability on full $q$ words by starting at this node with positive difference $|R|-|S|$. At every digit just specified use the uniform distribution on all children, which retain positive difference. At any other digit choose one child of positive difference. Each final word reached contains a row of $R$. Select one such row per word. The resulting probability on $R$ has zero Fourier sums at every positive $q$ order used by $T_r$, by uniform splitting at the corresponding digit. Average $T_r\one=N\one$ over the chosen rows with this probability. Only the weight one at zero survives, giving $N=|R|$, impossible.
+
+Thus $R$ varies in $r$. There must be a next $q$ digit, for otherwise two rows of different $r$ would give $f_{00}-f_{10}=0$ by \eqref{eq:ram}.
+
+\named{A varying next digit of $R$}
+Some two $R$ rows differ in $r$ and this digit, giving $u-v=1$ by \eqref{eq:ram}. Hence $u>0$ and $R-S$ divides equally with positive difference in each child. We claim $v=0$. Otherwise each open $R_r$ splits uniformly, by the simultaneous-order test following \eqref{eq:localopen}. For two different children of a fixed nonempty open $R_r$, the entries of $T_r$ between them are all
+\[
+ 1-u-(p-1)v=-pv<0.
+\]
+For the indicator $e$ of one child, $e^*(NI-T_r)e$ equals the sum of $T_r$ entries from that child to the others, by \eqref{eq:gram}. This contradicts positive semidefiniteness. Hence $v=0$, $u=1$.
+
+If some open row and some row of $O$ differ in this digit, their signed comparison gives $\widetilde u=1$. Otherwise all open rows and all $O$ are in one child. A positive $u^-$ would give uniform differences $R-O$ by \eqref{eq:localmask}, say $w$ per child. The distinguished child has $w+|O|$ rows of $R$. The weight constant on them is at least $1+(q-1)u=q$, giving
+\[
+ q(w+|O|)\le N=qw+2|O|,
+\]
+impossible. Thus in either case $u^+=1$, and $R+O$ splits equally. Retain any child containing an open row. Shorten the $q$ word and divide weights and $N$ by $q$. This preserves \eqref{eq:node} by \eqref{eq:fold}, including integrality and evenness since $q$ is odd.
+
+\named{A fixed next digit of $R$}
+Here $u=0$ since $R-S$ cannot split equally with strictly positive child differences. If some row of $O$ uses a different child, its comparison to an open row gives $-\widetilde v=1$, so $v\ge1$. Divide $R$ by its $p$ letters and $O$ by its $q$ children. On each of the at most $p+q$ one-tag parts there is constant weight at least
+\[
+ 1+(p-1)(q-1)>p+q ,
+\]
+using distinct odd primes. The size bound on each part makes their sum strictly less than $N$, impossible. Thus $O$ follows $R$. If $v=0$, shorten at this common child with no change of scale. This preserves \eqref{eq:node} since the difference $|R|-|S|$ cannot decrease. All continuations shorten the $q$ word, and exhaustion is impossible as shown above. Thus we must reach $v>0$ with the required common digit.
+
+\subsection{The sign and the witness}
+We now have $f_{00}^+=1$, $f_{00}^-=f_{10}=0$, $u=0$, $v>0$ and a common next digit for $R,O$. Write $o=|O|>0$. By \eqref{eq:localopen}, after cancelling the common phase, there is a unique sign $\sigma$ at this mixed order and
+\begin{equation}\label{eq:mixed}
+ |R_r|=d>0\ (r\ne0),\qquad |R_0|=d-\sigma o,\qquad
+ N=pd+(1-\sigma)o .
+\end{equation}
+Here $d$ is even, as $N$ is even. This includes the case $f_{11}>0$ in the initial class, where $N=L+K$, $o=K$ and the two open arms are already known to be nonempty.
+
+It matters that the mixed order is witnessed by an actual original column. Fix such a column of sign $\sigma$ with projected orders $p,q^j$ on the original $H'$ of Section~\ref{sec:pair}. Consider a later positive $q$ order with $i=0$ and sign $\tau$. Choose an actual column at that order, with original projected orders $1,q^k$, $k>j$. Both choices are possible by \eqref{eq:fold} and the definition of the averaged support.
+
+Take the difference of the actual columns before varying the primitive roots. We never assume that the averaged support is itself a spectrum. In the full original group their difference has odd orders $p^{d_p+1}$ and $q^{d_q+k}$. Therefore the orthogonality of these two columns can be restricted to $A$ and to any retained $q$ prefix of length less than $k$ in the shortened coordinates. We use the same representative $\nu$ for the $q$ character of order $q^k$ in all comparisons, by independent unit conjugation. Removing a common phase at a prefix does not affect the comparisons.
+
+If the column parities differ, the two even row tags have equal character sums at the mixed difference. Together with $R[\nu]=S[\nu]$ for the later column by \eqref{eq:fourmasks}, this gives $R_r[\nu]=0$ for $r\ne0$ by the same subtraction as in Section~\ref{sec:gram}. If the parities agree, the binary factor is one on the even rows and $\sigma\tau$ on the odd rows. The comparison in the $p$ letter equates all the open sums to a common value $D$ and gives
+\[
+ R_0[\nu]-D+S[\nu]+\sigma\tau\big(O[\nu]+O'[\nu]\big)=0.
+\]
+For the later column itself,
+\[
+ S[\nu]=R_0[\nu]+(p-1)D=-\tau O[\nu]=-\tau O'[\nu].
+\]
+Substitution yields
+\begin{equation}\label{eq:witness}
+ pD=2(1-\sigma)S[\nu].
+\end{equation}
+In particular, if $\sigma=+1$, every later positive $q$ order at $i=0$ forces uniform splitting on each open $R_r$ at that digit over every earlier prefix. For $\sigma=-1$, any failure of that vanishing must satisfy \eqref{eq:witness} with coefficient four.

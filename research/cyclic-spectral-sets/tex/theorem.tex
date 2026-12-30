@@ -1,0 +1,88 @@
+\begin{center}
+{\small\sffamily\bfseries\color{ocean} RESEARCH PREPRINT\quad / \quad v1\quad / \quad 30 DECEMBER 2026}\\[13pt]
+{\LARGE\bfseries Spectral sets in cyclic groups of order\\[4pt] four times two prime powers}\\[13pt]
+{\normalsize Research directed by \textbf{Sepehr Karimi}\quad\href{https://github.com/ksepehr}{\texttt{@ksepehr}}}\\[4pt]
+{\small Mathematics, partial Lean formalization and manuscript by OpenAI Codex (GPT-6.3 Astra)}
+\end{center}
+\begin{abstract}
+Let $p,q$ be distinct odd primes. We give a proposed proof that in the cyclic group of order $4p^a q^b$, a spectrum of size divisible by four has a common tiling complement for all its spectral partners. Each of the four residue classes modulo four has the same size on each side. Projecting any one class on each side to the odd group gives another spectral pair. In combination with results of Cui and Liang this would give the common complement for every cardinality. We use Liang's saturated rectangles, retaining the fourth roots of unity through changes in both binary digits. The last obstruction is a pair of packets on a cross. Its exclusion uses positivity of a partially summed Fourier Gram matrix and a descent through one odd coordinate.
+\end{abstract}
+
+\section{Result and scope}\label{sec:result}
+Write $C_d=\Z/d\Z$. Work in
+\[
+ G=C_4\times C_{p^a}\times C_{q^b},\qquad H=C_{p^a}\times C_{q^b},
+\]
+with $a,b\ge1$. We identify the cyclic group and its dual with these products using dual Chinese remainder coordinates. A change by a unit on an axis preserves first-difference positions and pure character orders. It permutes the children over corresponding prefixes. We construct the complement in the chosen coordinates. For $x,y\in G$ let $\chi_y(x)$ be the product of the standard pairings $\exp(2\pi\ii xy/d)$ on the factors. A \emph{spectral pair} consists of two nonempty sets $X,Y$ of size $m$ for which
+\[
+ U=m^{-1/2}\bigl(\chi_y(x)\bigr)_{x\in X,\,y\in Y}
+\]
+is unitary. We call $Y$ a spectrum of $X$. Either set can serve as the spectrum.
+
+Read base-$s$ digits on an axis $C_{s^d}$ from the units digit, starting at position one. A prefix of length $j$ specifies the residue modulo $s^j$. Write $\Zc{s}(X)$ for the positions $j$ where the character sum over $X$ is zero at pure order $s^j$, meaning order $s^j$ on that axis and trivial on the others. We call these positions \emph{marked}. It is equivalent to require equal counts of all $s$ children over every prefix of length $j-1$ on that axis. We call $j$ and $d+1-j$ reflected positions.
+
+\begin{theorem}\label{thm:main}
+Suppose $4\mid m$. Every spectral pair in $G$ of size $m$ has the following properties.
+\begin{enumerate}
+\item $m=4p^u q^v$ with $0\le u\le a$, $0\le v\le b$. On each axis $C_{s^d}$,
+\[
+ |\Zc{s}(X)|=|\Zc{s}(Y)|=v_s(m),\qquad
+ \Zc{s}(X)=\{d+1-j:j\in\Zc{s}(Y)\}.
+\]
+\item Two distinct members of $X$ first differ on at least one axis at a marked position of $X$. The analogous property holds on $Y$.
+\item Each residue modulo four occurs $m/4$ times in each set. For any $c,c'\in C_4$ the two sections
+\[
+ X_c=\{h\in H:(c,h)\in X\},\qquad
+ Y_{c'}=\{h\in H:(c',h)\in Y\}
+\]
+form a spectral pair on $H$.
+\end{enumerate}
+\end{theorem}
+
+\begin{corollary}[All sizes, using earlier theorems]\label{cor:all}
+For every spectral pair in $G$, the size divides $|G|$, and the marked-position and first-difference assertions in parts 1 and 2 hold. In particular the set
+\[
+ T_Y=\{z\in G: z_{s,j}=0\ \text{whenever }d+1-j\in\Zc{s}(Y)
+                 \text{ on an axis } C_{s^d}\},
+\]
+where $z_{s,j}$ is a digit, satisfies $X\oplus T_Y=G$ for every partner $X$ of $Y$. Here $\oplus$ means that addition is a bijection from the product of the two sets.
+\end{corollary}
+\begin{proof}
+For $m\equiv2\pmod4$ the assertion about marks is Liang's Theorem~1.1 in \cite{LiangFour}, including the first-difference property. For odd $m$ use Cui's projection theorem~\cite[Theorem~2]{Cui}. The projection to $H$ is injective on both sets and preserves spectrality. On $H$ use the two-prime result, for instance \cite[Theorem~1 and Remark~14]{Liang}. No binary position is marked at odd size. The divisible-by-four case follows from Theorem~\ref{thm:main}.
+
+A nonzero difference in $X$ has a first nonzero digit on some axis at a position forced to zero in $T_Y$. A difference in $T_Y$ cannot start at that digit. This proves uniqueness of the sum, and the sizes give existence. The Fourier transform of $T_Y$ is nonzero at each product of powers from the marked lists of $X$ on distinct axes. Indeed the marks of $X$ are the reflections of the marks of $Y$. For an order $s^j$ with $j\in\Zc{s}(X)$, the only digit whose independent sum would vanish is the $j$th digit, which is fixed in $T_Y$. Thus the corresponding nontrivial character sums of $X$ vanish as well.
+\end{proof}
+
+\named{Background}
+In the finite cyclic version of Fuglede's problem \cite{Fuglede,Malikiosis}, one asks when a set admitting a spectrum tiles by translations, and conversely. Our concern here is the implication from a spectrum to a tiling. Choosing the same complement for all partners matters when a measurable set on the line gives many finite fibres with one spectrum \cite{DL,Liang}. The conclusion here is restricted to the indicated family of moduli.
+
+Song and Wang \cite{SW} treat two prime powers. For arbitrary cyclic groups, Cui~\cite[Theorem~1]{Cui} gives a common complement whenever $m$ has at most two distinct prime divisors. This includes $4p^u$ and $4q^v$ here. When $a=b=2$, see \cite{ThreeSquare} for the equivalence with tiling and Er1c0v0's Lean development \cite{ThreeLean} for the common complement. For one odd exponent equal to one see \cite{Terminal,Liang}. In fact Liang's replacement theorem already gives all sixteen pairs of sections in this case \cite[Corollary~12 and Proposition~13]{Liang}. Use the simple odd prime as colour and $C_4$ as a main axis. Both binary positions are selected. Pair each binary row digit with the opposite column digit by a permutation matrix. Keep the odd Fourier factors with their prescribed normalizations. The unitary matrix splits into four blocks, with one column label matched to each row label. Varying the two permutations gives every label pair.
+
+Wang~\cite[Theorem~9.1 and Corollaries~9.6, 9.8 and 9.9]{Wang} already gives reflected marks and a common complement in extensive ranges. These include all sizes when $b\ge2$, $q>4$ and $4q^{b-1}\le p^2$, or when $b=2$ and $4q<p^2$, allowing the axes to be exchanged. For $4\mid m$ the numerator of $|G|/m$ in lowest terms is odd, so his results include $|G|/m<45$. We seek uniform coverage and the section assertion for the actual partners. In $4p^a q^b$ the case $m\equiv2\pmod4$ presents the problem of deciding which binary digit to mark. Liang's proof \cite{LiangFour} uses two changes of the binary pairing to make that choice. At sizes divisible by four we will instead have to justify using \emph{both} binary digits.
+
+\named{Method and dependencies}
+The proof below of Theorem~\ref{thm:main} includes its mathematical inputs. We use the rectangle method, the digit comparison and the restriction argument of \cite{Liang}. We use the foreign-characteristic rank argument of \cite{Terminal,Wang} for a parity consequence of Liang's weighted frame theorem \cite{Frame}. Our local analysis builds on Appendices A--E of \cite{LiangFour}, including the identification of the three-letter obstruction there. We indicate where the change in cardinality requires a different step.
+
+We keep the original four-valued pairing throughout. Its two binary digits have different roles. A low digit separates two parities, and a high digit separates two tags in one parity. The transitions in the proof respect this order even when a previous split has to be undone. This permits the use of genuine fourth-root comparisons between rectangles at different depths.
+
+Here is the plan. Sections~\ref{sec:tools}--\ref{sec:extract} show how a sequence of rectangle partitions gives the result. The rest of the proof constructs the sequence. The table below indicates the principal decisions at a fixed pair of prefixes. Two rows are called separated here if they differ in both next odd digits.
+\begin{center}
+\renewcommand{\arraystretch}{1.23}
+\begin{tabular}{@{}p{.49\linewidth}p{.432\linewidth}@{}}
+\hline
+\textbf{Configuration}&\textbf{Where it is treated}\\
+\hline
+At most two row tags or no remaining whole rectangles
+ & Section~\ref{sec:small}, using two-tag comparisons\\
+Separated rows of opposite parities
+ & Section~\ref{sec:sep}, by restoring whole rectangles on one block\\
+No such pair
+ & Section~\ref{sec:sparse}, by the geometry of the two next digits\\
+Three different tags along a ternary line
+ & Section~\ref{sec:ternary}, by Fourier inversion in characteristic two\\
+Two whole rectangles at the same label on a cross
+ & Sections~\ref{sec:pair}--\ref{sec:negative}, by a weighted frame on an arm\\
+\hline
+\end{tabular}
+\end{center}
+The last case has a specific difficulty. The two rectangles can be combined after changing the binary pairing, yet there is no appropriate split in the original four-valued pairing. We show that the configuration cannot occur. In one of the two possible signs of a mixed frequency, a Gram matrix detects how much of a constant vector is accounted for at the current depth. Equality would give an odd cardinality on a set already known to have even size.
