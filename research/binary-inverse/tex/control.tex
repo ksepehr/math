@@ -1,0 +1,75 @@
+\section{Controlling all thresholds}\label{sec:control}
+In addition to the tests already specified, stop if $\|\Phi\|_\infty$ reaches $M^{2/3}$. This permits use of \eqref{eq:contacts} at the start of every step and just before a release. We will show that paths meeting the other bounds never reach this stop.
+
+\subsection{The linear part of a step}
+Fix a block and stage of either walk. At any one threshold $t$, the accumulated conditional variance of the \emph{linear} changes of $\Phi(t)$ in this block and stage is bounded, up to stopping, by
+\begin{equation}\label{eq:var}
+                              C_\delta M v^{1/4}.
+\end{equation}
+We bound contributions separately in the independent signs of the copies.
+
+\named{Reserves}
+By \eqref{eq:reserve} and \eqref{eq:dispersed}, these cost at most $C_\delta M v^{30}h^{-3}T_0$ over all operations and groups. This is smaller than required.
+
+\named{Active movements except the position split}
+Use $|g_i|\ll1$. At any step, per unit time the cost is at most a constant times the active count, hence by \eqref{eq:trace} at most a constant times the active trace plus $O(h^{-2}r)$. After integration, \eqref{eq:movement} gives
+\[
+                         Cu^{20}M+O(h^{-3}T_0 r)
+\]
+with the last step absorbed. Also the cost is $O(N h^{-1}T_0)$ by the number of slots in the block. The geometric mean of these bounds implies \eqref{eq:var}. At the first mass stage where the movement bound was excepted, $h=1/2$ and $O(NT_0)$ suffices.
+
+\named{Splitting positions}
+Call a slot exceptional if its designated parent had weight below $1/2$ at the start of the stage. By \eqref{eq:slotsettled} in the preceding stage, there are at most $2(2u)^{80}M$ such slots and none at stage one. In each other slot, on each side of the cell the designated parent retains actual mass at least $1/3$ throughout the split. Indeed its virtual mass is unchanged and the reserve changes in its two child bins are small by \eqref{eq:reservebudget}. These two parent intervals, one on each side, have length $h$ in the units $y=x/M$.
+
+The cumulative of the split stencil vanishes off the two intervals. Thus \eqref{eq:gradient} and the uniform bound on $g_i$ give
+\[
+                  |g_i(t)|^2\le C\sum_{J'}(\nu+\rho)(t-J'),
+\]
+where $J'$ runs over the two parent intervals of this slot. For each $x\in J'$, the set $t-J'$ lies within $h$ of $t-x$. Integrate over the slot's own mass on $J'$ and use the mass lower bound. Summing over slots and using positivity, the cost per unit time from the nonexceptional slots is at most
+\[
+                   C((\nu+\rho)*(\nu+\rho))([t-h,t+h])\ll hM,
+\]
+by \eqref{eq:contacts}, since $h\ge H$. Add the exceptional slots using $|g_i|\ll1$. The block length also gives a bound $O(N)$ per unit time. The total is therefore $O_\delta(T_0 M\min(h,a))$, proving \eqref{eq:var}.
+
+\named{Differences of thresholds}
+When $|t-t'|\le h2^{-s+1}$ for $s\ge1$, the variance bound for the difference of the linear terms is at most four times \eqref{eq:var}. Another bound is $C_\delta M v^{-6}2^{-2s}$ by the Lipschitz estimate after \eqref{eq:gradient}, using only the operator norms, the number of copies and their duration. Taking the geometric interpolation with weight $1/64$ on this second bound gives
+\begin{equation}\label{eq:diffvar}
+                       C_\delta M v^{1/8}2^{-s/32},
+\end{equation}
+since $(1/4)(63/64)-6/64>1/8$.
+
+\subsection{The quadratic part of a step}
+Write $\Delta\mu$ for the signed measure change in one step. Besides the linear term, the exact change in $\Phi(t)$ contains
+\[
+                   (\Delta\mu*\Delta\mu)((-\infty,t]).
+\]
+For one group of identical stencils its conditional expectation equals
+\begin{equation}\label{eq:drift}
+   \Delta\sum_s(\omega*\omega)((-\infty,t-2l_M-s])
+                              \sum_{i+j=s}(C_A+C_B)_{ij}.
+\end{equation}
+Cross terms disappear by conditional independence, including when copies share sites. Only boundedly many $s$ enter because $\omega$ has bounded support and zero total mass. The cumulative coefficients are bounded. By \eqref{eq:antisums} and the total duration with multiplicities, the accumulated drift over the entire shell is $M^{o(1)}$ uniformly, including at every partial operation or stop.
+
+For large $M$ the step bound gives $\|\Delta\mu\|_{\tvar}\le M^3\sqrt\Delta$. Hence the centered quadratic increments are bounded by $2M^6\Delta$, and the sum of squares of these bounds over the shell is $M^{-88+o(1)}$. By the bounded-range version of \eqref{eq:maximal} and a union bound, at every grid point used below the absolute value of the accumulated centered quadratic sum stays below one throughout the walk with probability $1-o(1)$. There are polynomially many grid points. This also bounds changes of the accumulated sum across any interval of steps by two.
+
+\subsection{Which tests to protect}
+At the start of each block in each stage start a fresh list. Use all points on the $h$-grid in $[0,10M]$ as individual tests of level zero. At level $s\ge1$ use the difference between each new point of mesh $2^{-s}h$ and the immediately preceding point of the previous grid. Continue until the mesh first falls below $M^{-5}$. There are $O(M h^{-1}2^s)$ tests at each level.
+
+Record the martingale sums of the linear terms for these tests, starting at zero for this block and stage. Whenever a level $s$ sum reaches in absolute value
+\begin{equation}\label{eq:protect}
+                         K\sqrt M\,v^{1/32}2^{-s/128},
+\end{equation}
+protect that test. At every subsequent step of this block and stage, impose that the \emph{current} gradient of the test annihilate the increments in each copy separately. This is one homogeneous linear constraint on each copy. The sum then stays fixed. The initial overshoot is less than $M^{-30}$ by the step bounds. Stop globally if more than $\lfloor r/64\rfloor$ tests are protected, as specified in Section~\ref{sec:walk}.
+
+From \eqref{eq:maximal}, \eqref{eq:var} and \eqref{eq:diffvar}, the expected number protected up to stopping is at most
+\[
+           C M h^{-1}\sum_{s\ge0}2^s
+                  \exp\big(-c_\delta K^2 v^{-1/16}2^{s/64}\big).
+\]
+The tests were fixed in advance and the conditional variance bounds apply through the triggering step. Divide this expectation by $\lfloor r/64\rfloor$ to bound the chance of exhausting the budget. Since $r\asymp v^{5000}aM$, the sum of the resulting bounds over all blocks and stages of both walks is arbitrarily small on taking $K$ sufficiently large at fixed $\delta$. In detail, $(ah)^{-1}=\delta/v$. Using $e^{-x}\le C_p x^{-p}$ with $p=80032$ leaves a bound proportional to $K^{-2p}v^{p/16-5001}2^{-s(p/64-1)}$ for a single level. The power of $v$ is one, and there are boundedly many blocks of any given length.
+
+Sum \eqref{eq:protect} and the overshoot bounds along the dyadic chain to each point of the last grid. Add the two bounds for the quadratic part. From the start of this block and stage up to any step therein the resulting change in $\Phi$ is at most
+\begin{equation}\label{eq:partial}
+                         C K\sqrt M\,v^{1/32}+M^{o(1)}
+\end{equation}
+on the grid. The change between any two states in this part of the walk is a cumulative convolution of a change on the current shell of density $O(1/h)$ with a measure of total variation $O(M)$. Thus the change, even in the presence of earlier atoms, is Lipschitz in $t$ with constant $O(M/h)$. It vanishes outside $[0,10M]$. This extends \eqref{eq:partial} to every real $t$. Summation over blocks and stages gives $O_{\delta,K}(\sqrt M)$, since positive powers of $v$ are summable and the number of summands is $M^{o(1)}$. We still have to control the independent releases.

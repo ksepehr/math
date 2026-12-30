@@ -1,0 +1,66 @@
+\section{The model and the shells}\label{sec:shells}
+Begin with the measure
+\[
+              \dd\rho_0(x)=\frac{\lambda}{2\sqrt x}\dd x
+                   \quad (x>0),\qquad \lambda=256 .
+\]
+The density of its convolution square is the constant $\pi\lambda^2/4$. The choice of a large $\lambda$ gives room to change the mass of a cell by a bounded integer. A final dilation will give any $\alpha$.
+
+Given $\beta$ in Theorem~\ref{thm:sharp}, choose $b_0\in[-1/2,1/2]$ with $\beta-b_0\in\Z$. Take consecutive shells
+\[
+         [X_M,X_{2M}),\qquad X_M=(M-b_0/\lambda)^2,\qquad
+          M=M_0,2M_0,4M_0,\ldots ,
+\]
+where $M_0$ is a sufficiently large power of two. The reader interested only in zero second term may take $b_0=0$. The model mass of a shell is exactly $\lambda M$. Leave the model below $X_{M_0}$ unaltered until Section~\ref{sec:end}.
+
+\subsection{The scale of a single step}
+Work in coordinates $y=x/M$ on the current shell. Push all measures forward under this rescaling. The model up to the right endpoint has the form
+\[
+   \dd\rho(y)=\frac{\lambda\sqrt M}{2\sqrt y}
+              \ind_{\{0<y<X_{2M}/M\}}\dd y .
+\]
+Let $\nu$ be the measure being built up to the same endpoint, with its earlier shells already fixed. Define the signed measure, its cumulative and the quadratic error by
+\begin{equation}\label{eq:defphi}
+ \mu=\nu-\rho,\qquad D(y)=\mu((-\infty,y]),\qquad
+             \Phi(t)=(\mu*\mu)((-\infty,t]).
+\end{equation}
+We will change $\Phi$ by at most $C\sqrt M$ uniformly in $t$ during the construction of this shell. The earlier quadratic error is just evaluated in new units, so geometric summation will give $\|\Phi\|_\infty=O(\sqrt M)$ at completion.
+
+Our intermediate measures will have the following deterministic bounds. In the units of each shell the discrepancy $D_{\rm sh}$ of that shell alone is supported in its closure and satisfies
+\begin{equation}\label{eq:primitive}
+    \|D_{\rm sh}\|_\infty+
+        \left\|\int_{-\infty}^{\,\cdot} D_{\rm sh}(y)\dd y\right\|_\infty\le C.
+\end{equation}
+The integral need not vanish past the shell. For an earlier scale $m$ the second bound gains $m/M$ in the current units. Thus \eqref{eq:primitive} also holds for the total $D$ with a numerical constant. This gives
+\begin{equation}\label{eq:linearerror}
+                 |(\rho*D)(t)|\ll\sqrt M.
+\end{equation}
+Indeed for $0<y<1$ use boundedness of $D(t-y)$. For $y\ge1$ integrate by parts against $y^{-1/2}$ using the bounded primitive.
+
+One consequence will be used during the walk. If $\|\Phi\|_\infty\le 2M^{2/3}$, then for every interval $J'$ of length $l$,
+\begin{equation}\label{eq:contacts}
+           ((\nu+\rho)*(\nu+\rho))(J')\ll Ml+M^{2/3}.
+\end{equation}
+Expand the left side using $\nu+\rho=2\rho+\mu$. The density of $\rho*\rho$ is bounded by $\pi\lambda^2 M/4$ by the beta integral. For the mixed term use \eqref{eq:linearerror} at the two endpoints, and for $\mu*\mu$ use the assumed bound. One-sided limits cover closed intervals. The stopping threshold $M^{2/3}$ is well above the final error. For the interval lengths $l$ at which we use~\eqref{eq:contacts}, it is also $o(Ml)$, so the first term in the upper bound suffices there.
+
+\subsection{Rounding the mass of each cell}
+The shell starts at $l_M=X_M/M$ and has length $3M-2b_0/\lambda$. Divide it into $n=3M$ consecutive cells indexed from $0$, of unit length except that the last has length $1-2b_0/\lambda$. Flatten $\rho$ on each current cell to uniform density of the same mass $a_i$. This produces a cumulative error $O(1/M)$ within each cell by the derivative bound for the model. Thus \eqref{eq:primitive} holds for this change and its contribution to the change of $\Phi$ is $O(1)$ by using the cumulative bound against a total variation of $O(M)$.
+
+Take $Q_{-2}=Q_{-1}=0$ and $Q_i-2Q_{i-1}+Q_{i-2}=a_i$. For $0\le i<n-2$ allow a variable $x_i$, initially zero, to move in the interval
+\begin{equation}\label{eq:xrange}
+       [\,2\lfloor Q_i/2\rfloor-2-Q_i,\ 2\lfloor Q_i/2\rfloor+4-Q_i\,].
+\end{equation}
+At either endpoint $Q_i+x_i$ is even. Set $x_{-2}=x_{-1}=x_{n-2}=x_{n-1}=0$ throughout, and give cell $i$ uniform mass
+\[
+                       n_i=a_i+x_i-2x_{i-1}+x_{i-2}.
+\]
+The total stays $\lambda M$, and all masses are in $[40,160]$ for large $M$ since $63\le a_i\le129$ and $|x_i|\le4$. At the right end of cell $i$ the cumulative change is $x_i-x_{i-1}$. The integral of its linear interpolation is bounded by telescoping, including a bounded adjustment for the last length. This proves \eqref{eq:primitive} throughout these movements.
+
+When all the variables reach endpoints in \eqref{eq:xrange}, the first $n-2$ masses are even. Round the penultimate mass to a nearest even integer and compensate on the last cell, which is then even too. The total is unchanged and all masses lie between 2 and 200. The bounded change on these two cells preserves \eqref{eq:primitive} and costs $O(1)$ in $\Phi$ by integration against the bounded cumulative of the other factor in the difference of squares.
+
+\subsection{Rounding positions}
+Give cell $i$ a list of $n_i/2$ pairs. Call each place in the list a slot. For a unit cell the two positions in a slot corresponding to $w\in[0,1]$ are
+\[
+             l_M+i+w/2,\qquad l_M+i+1-w/2.
+\]
+Use the analogous affine convention on the last cell. Initially $w$ is uniform. Until the final choice, use the sum of the two marginal measures of each slot. At depth $j$ the probability distribution of $w$ is uniform within each of $2^j$ equal bins with variable nonnegative weights summing to one. Every pair retains its mass and first moment. Thus the change of its cumulative integrates to zero across its cell. This proves \eqref{eq:primitive} for all position changes, including the final choice of individual points.

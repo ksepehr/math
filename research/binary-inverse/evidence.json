@@ -1,0 +1,104 @@
+{
+  "title": "A sharp inverse to the binary Erdős–Fuchs theorem",
+  "version": "v1",
+  "release_date_utc": "2026-12-30",
+  "scope": "Local checks of parts of a proposed proof. No claim of human review or a fully verified manuscript.",
+  "pdf": {
+    "file": "manuscript.pdf",
+    "sha256": "79b6e2ab30736dcb6db00cdb9d5ce5ce29f0be2327b39da640f13fc3d91aece6",
+    "pages": 22,
+    "engine": "pdfTeX 3.141592653-2.6-1.40.29 (TeX Live 2026)",
+    "two_local_builds_identical": true
+  },
+  "finite": {
+    "script": "checks/verify.py",
+    "sha256": "9fc84a6a2d101ff350e4f48bc7d0b0b059cc6d16c1954ba2ed31afc357e3fab3",
+    "python": "3.12.16",
+    "outcome": "pass",
+    "checks": [
+      "PASS  Exact orthogonality, JK_s + K_s J = 0, and opposite-shift signs for N = 2,4,8,16.",
+      "Checks finite identities in the covariance section only. No probabilistic step is tested."
+    ]
+  },
+  "lean": [
+    {
+      "directory": "lean/inverse",
+      "checked_utc": "2026-12-30",
+      "toolchain": "leanprover/lean4:v4.33.1 819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+      "packages": {
+        "Cli": "6130a47896ce867c6a4a55373441e59e565bad0f",
+        "batteries": "4488d40d070b9700d4d5a6aa342f0d40c31b2a2d",
+        "Qq": "92c15be17b7caf78c2ad767ec40f89052d908d81",
+        "aesop": "3448c0bcc5ce01b2d1546e483ec3620e32df3d0e",
+        "proofwidgets": "4be2e3d5087eeb272cf5a8853b8f9dd025ef5957",
+        "importGraph": "16f02aa7642864af59f1ff0e384a015994db9118",
+        "LeanSearchClient": "5f4d51b81cbd3f6b32b156bfad9056621a040404",
+        "plausible": "b7eb3304aeae834b12dda98993a37f6a41f6f0bb",
+        "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474"
+      },
+      "source_index_sha256": "a498be64cc37fd2493411b1a0296f6302080df7b4eb2cb09605ec9eae8c72ffe",
+      "script_sha256": "c0256072bb57ae3bdd0120121d6f83a97c325026b8e0580adacde3bef30a2e36",
+      "fresh_kernel_replay": "pass",
+      "groups": [
+        {
+          "subject": "Finite covariance",
+          "terminal_module": "CovarianceBound",
+          "sources": 25,
+          "theorem_declarations": 357,
+          "local_constants": 835,
+          "transitive_closure": 48222,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "checked_endpoints": [
+            "Opposed.covariance",
+            "Opposed.ordinary_covariance",
+            "InverseReview.covariance_bound"
+          ]
+        },
+        {
+          "subject": "Deterministic transfer",
+          "terminal_module": "ShellBoundary",
+          "sources": 4,
+          "theorem_declarations": 91,
+          "local_constants": 146,
+          "transitive_closure": 23565,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "checked_endpoints": [
+            "InverseTransfer.of_real_points",
+            "InverseTransfer.UnitFamily.unordered_examples",
+            "InverseTransfer.CombinedInput.replace_points",
+            "InverseTransfer.from_prefix",
+            "InverseReview.from_shell_estimates",
+            "SemanticAudit.PrefixEstimates",
+            "SemanticAudit.IntegerAssertion",
+            "SemanticAudit.shell_boundary"
+          ]
+        },
+        {
+          "subject": "Standalone covariance",
+          "terminal_module": "HankelCovariance",
+          "sources": 1,
+          "theorem_declarations": 356,
+          "local_constants": 819,
+          "transitive_closure": 48197,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "checked_endpoints": [
+            "Opposed.covariance",
+            "Opposed.ordinary_covariance"
+          ]
+        }
+      ]
+    }
+  ]
+}

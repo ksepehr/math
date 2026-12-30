@@ -1,0 +1,30 @@
+\section{Choosing individual points}\label{sec:release}
+We now treat the choice of mass endpoints, the choice of histogram bins, and the final draws of positions within bins. At each release condition only on the history before it. The choices in that release are independent. For the last two releases one variable governs a reflected pair.
+
+Each variable changes the measure on boundedly many neighboring cells and preserves its total mass. The change from its conditional mean has expectation zero as a signed measure. Consequently only the same-variable quadratic terms contribute to the conditional expectation of the change of $\Phi$. Each has bounded variation and its cumulative vanishes off the doubled neighborhood of its cells. At each fixed threshold only boundedly many variables can therefore contribute, giving conditional bias $O(1)$.
+
+\subsection{Endpoints and bins}
+For the first two releases changing one choice alters $\Phi(t)$ by a bounded amount, uniformly in all other choices. Use the convolution difference of squares, the bounded variation of one choice's change and the bounded cumulatives from \eqref{eq:primitive} for both outcomes.
+
+Reveal the choices one by one. The increments in the martingale of conditional expectations of $\Phi(t)$ are bounded, and each has conditional variance at most a constant times the probability of a value other than the most likely one. Indeed one may bound the variance by the second moment of the difference from the conditional value at that most likely choice. The sum of these probabilities is $O(u_J^{80}M)$ by \eqref{eq:masssettled} or \eqref{eq:slotsettled}, where $u_J=\delta H$. For the endpoint choice its two possible values are six units apart.
+
+For fixed $t$ the probability of deviation greater than $\sqrt M$ from the conditional expectation before the release is thus at most
+\[
+                     2\exp\big(-c/(u_J^{80}+M^{-1/2})\big).
+\]
+For completeness, if the martingale increments $Y$ have $|Y|\le L$, then for $|s|\le1/L$ the conditional exponential moment is at most $\exp(Cs^2\Var(Y\mid\text{past}))$ by Taylor's formula. Iterate and take $|s|$ a sufficiently small constant times the minimum of $1/L$ and $\sqrt M$ divided by the variance bound.
+
+\subsection{Points inside bins}
+Here use \eqref{eq:contacts} for the measure before this draw. A replacement in slot $i$ has its cumulative difference supported on the two intervals $J'$ for its chosen bin and reflection, of length at most $H$. For a partner slot, each possible position is in a corresponding interval of length at most $H$. If that interval meets $t-J'$, all the mass on that side of the partner slot before the draw is within $H$ of $t-J'$.
+
+It follows that the change in $\Phi(t)$ on altering slot $i$, uniformly in all other outcomes, is bounded by
+\[
+                C\min\left(1,\ \sum_{J'}(\nu+\rho)
+                                   \big(t-J'+[-H,H]\big)\right).
+\]
+Here $\nu$ is the measure before the draw. The first bound follows from \eqref{eq:primitive} as above. For the second, integrate the cumulative of the change against the sum of the two possible signed measures. Earlier shells and the model are fixed. For the current shell use the observation about partner intervals, also for this slot's own contributions.
+
+The sum of squares of these bounds over slots is $O(HM)$. Indeed $\min(1,x)^2\le x$ for $x\ge0$. Average on each $J'$ against the pre-draw mass there of its own half of the slot, which is one. Sum by positivity and use \eqref{eq:contacts} on $[t-2H,t+2H]$. Thus \eqref{eq:maximal} for bounded differences gives probability at most $2\exp(-c/H)$ of deviation greater than $\sqrt M$ from conditional expectation.
+
+\subsection{Interpolation at a jump}
+All three tail bounds permit a union bound on a grid of mesh at most $M^{-5}$ with $O(M^6)$ points in $[0,10M]$. To pass to all thresholds, in the expansion of $\Phi$ separate out the positive cumulative pair counts with at least one entry in the current shell. The earlier--earlier counts are unchanged. The positive counts after the release are nondecreasing. Those before it are Lipschitz with constant $O(M/H)$ because the changing shell has density $O(1/H)$. On an interval of length $l$ the mixed terms with the model vary by $O(M\sqrt{Ml})$, since every model interval of length $l$ has mass $O(\sqrt{Ml})$. Sandwich the new positive counts between their values at the two grid neighbors and use these continuity bounds on the remaining changes. The extra error is $o(1)$. This proves, for each release reached before a halt, that the change in $\Phi$ is uniformly $O(\sqrt M)$ except for probability $o(1)$.

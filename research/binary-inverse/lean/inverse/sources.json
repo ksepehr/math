@@ -1,0 +1,84 @@
+[
+  {
+    "title": "Finite covariance",
+    "sources": {
+      "inverse/inverse-matrix-lean/Opposed.lean": "2987eccb653dc72ba48bc94d14755a0e44a562cc7a85746aa091c0c445094b71",
+      "inverse/inverse-matrix-lean/Delocalization.lean": "58f3ef35c69353312354ef9fe40b50a2b120434de1776b16f1c9eae116fcef82",
+      "inverse/inverse-matrix-lean/Fourier.lean": "4ba939a729f4a3d11a989627012ce8489ea034fcb1b35db6e8ec51974873897a",
+      "inverse/inverse-matrix-lean/Energy.lean": "8b74c3f81d91697d78275cfafc50d4c98f44cfc8e483344a39b586b81bd6c47a",
+      "inverse/inverse-matrix-lean/Projections.lean": "962a462a8d99e775b8de7410c3683de89c887e00505dc81d823b6c7ab7d8c335",
+      "inverse/inverse-matrix-lean/Majority.lean": "7897cc6f0cce68ca3a23f306e08b7fd66870432ee427b6cca426e6cfce66fd43",
+      "inverse/inverse-matrix-lean/Spectral.lean": "9be60ee931ba25d0d774f153ab41f6f71827948c0ac5eb56217b2268d4ad5d4f",
+      "inverse/inverse-matrix-lean/Cosecant.lean": "aec06b9a3adc0c2ca44a9353c6f2c81781880513bd76b5cc0dfc225e07e214fc",
+      "inverse/inverse-matrix-lean/Profile.lean": "1df914b2e2a590baae481b02d28b2d7bbdd02a70533c251302326f831c5c00c1",
+      "inverse/inverse-matrix-lean/Testing.lean": "9a0bb32b1348bf2500c31e4b8fe5bc5545eb348f17be691b0b1ce672adf7905c",
+      "inverse/inverse-matrix-lean/Rectangles.lean": "f7b6da5a2b11c8ccaa639859c2d5b2c13fde5a67c1ee30558546b89a452d4207",
+      "inverse/inverse-matrix-lean/Corners.lean": "8e67fe35c33ca39f0a2ed57cc9086d96cb53c0175824d2f9b93f3cd089f61f50",
+      "inverse/inverse-matrix-lean/Defects.lean": "76faf9c50c1fe16525f448a52e605f513c2d5fe35eae0fc3053e8224678b0b0f",
+      "inverse/inverse-matrix-lean/Reserve.lean": "f28d62721ac38d4e2827655caaadd137b82ea8dfe967d1f65e52418d34ea296f",
+      "inverse/inverse-matrix-lean/Schur.lean": "4acd21197c77b133b81c6dfc91f3090754266fd4777c92c21788f91973f056c4",
+      "inverse/inverse-matrix-lean/Clip.lean": "53c8bbe75a2ad724ab94beda11941c968f950bef6498bd53848523c9b0e66e7e",
+      "inverse/inverse-matrix-lean/Divided.lean": "dafbab6ea33a6c193b8de56550e121c3dfbcb5e24d3711c04f44194ba564a097",
+      "inverse/inverse-matrix-lean/Displacement.lean": "359f2420ede16d60248793c65cb2ecae0082055c2a55ee39e5952e11fe2ea8a3",
+      "inverse/inverse-matrix-lean/Frobenius.lean": "2522efb96a94161c97aa36397e48942ce212a9f5e61f5dc3e462995a96ed37e0",
+      "inverse/inverse-matrix-lean/Diagonal.lean": "fef9e2fd26dbc0be6714088aa29931c225148573c326183a330d1813a74a4f78",
+      "inverse/inverse-matrix-lean/Active.lean": "3dfb8ba8c5dd41f6a544e9a9c35aaa6e701bfe0e61d89dd85905c226fe127b2e",
+      "inverse/inverse-matrix-lean/Separation.lean": "cb29b62d303e5aa118fa2faf3df533d48a0226fc621c3cfe6b504e3529b29b45",
+      "inverse/inverse-matrix-lean/Covariance.lean": "cf915fe89f807fa542f859dee82593ce616a5abc21f0bd77683ff3274b181a61",
+      "inverse/inverse-matrix-lean/Ordinary.lean": "5995a55449bc3f1af93c5d88ff23a813c2ecc8c7ef66f7d380f1a4f69e872ee6",
+      "supplement/CovarianceBound.lean": "a725366263ecb5c6457c98b0d885b4993004ae95852bb20aa53e40df6c34733b"
+    },
+    "counts": {
+      "abbrev": 5,
+      "def": 97,
+      "theorem": 357,
+      "structure": 4
+    },
+    "endpoints": [
+      "Opposed.covariance",
+      "Opposed.ordinary_covariance",
+      "InverseReview.covariance_bound"
+    ]
+  },
+  {
+    "title": "Deterministic transfer",
+    "sources": {
+      "inverse/inverse-transfer-lean/Transfer.lean": "54f1741379bf71f80ec64289d5feacc12a5324aeae9d796c0af169833bdd9152",
+      "inverse/inverse-transfer-lean/Prefix.lean": "81c2247e0cb2888cfd52715465a7e053fac144a892751d32cc4dc03a622f490e",
+      "supplement/AnalyticInput.lean": "ca8f1586f2ff4ae313ccf22622a0047cd84a445b5e1fb2627a943352a6890978",
+      "supplement/ShellBoundary.lean": "446e6af165f35e7c2ec0b80f951d9cfb353c246eab31c42616c3ffe91c6c2aa5"
+    },
+    "counts": {
+      "def": 31,
+      "theorem": 91
+    },
+    "endpoints": [
+      "InverseTransfer.of_real_points",
+      "InverseTransfer.UnitFamily.unordered_examples",
+      "InverseTransfer.CombinedInput.replace_points",
+      "InverseTransfer.from_prefix",
+      "InverseReview.from_shell_estimates",
+      "SemanticAudit.PrefixEstimates",
+      "SemanticAudit.IntegerAssertion",
+      "SemanticAudit.shell_boundary"
+    ]
+  },
+  {
+    "title": "Standalone covariance",
+    "sources": {
+      "inverse/inverse-matrix-lean/standalone/HankelCovariance.lean": "778ce20d782877525adf2e0ca3eaf20758c35e7f10a785a49e1644771619d488"
+    },
+    "counts": {
+      "abbrev": 5,
+      "def": 97,
+      "theorem": 356,
+      "structure": 4
+    },
+    "endpoints": [
+      "Opposed.covariance",
+      "Opposed.ordinary_covariance"
+    ],
+    "compare": 0,
+    "namespace": "Opposed."
+  }
+]

@@ -1,0 +1,83 @@
+\section{Fourier estimates for the tests}\label{sec:net}
+
+For a shape $\omega$ used at stage $j$, the derivative of $\Phi(t)$ in the associated scalar at cell $i$ is
+\begin{equation}\label{eq:gradient}
+             g_i(t)=2\int \Psi(t-l_M-i-y)\dd\mu(y).
+\end{equation}
+By \eqref{eq:primitive} and integration by parts, $|g_i(t)|\ll1$ and
+$|g_i(t)-g_i(t')|\ll |t-t'|/h$. For the second estimate use the variation of $\Psi'$ and the $L^1$ norm of its translation difference. We claim that for every such test, at every step in the block and stage in question, we can require
+\begin{equation}\label{eq:dispersed}
+                         P_r(g(t)|_B)^2\le C_\delta v^{30} M
+                      \qquad(t\in\R).
+\end{equation}
+This estimate uses only the operator norm bounds on the covariances, the geometry of the walk and the budgets already established. In particular, it will be valid under the later choice of which gradients to annihilate.
+
+Although the gradients involve all earlier shells, we cannot ask for a new random choice on any of them. We therefore impose a property on each shell while choosing it, sufficient for all the later uses of that shell.
+
+\subsection{A family of tests on one shell}
+In this subsection write $m$ for the scale of the shell under construction, $z=x/m$ for its own coordinate (so $z/d$ is the coordinate at scale $M=dm$) and $\mu_m$ for its current measure minus its model, restricted to that shell. The following condition includes its final atomic measure. Given $b=2^{-k}$ for an integer $k\ge2$ with
+\[
+                   m^{-1/100000}\le b\le 1/4 ,
+\]
+allow all the following parameters.
+\begin{itemize}
+\item $d$ is a power of two with $1\le d\le b^{-60}$.
+\item $\Psi$ is any stencil cumulative from Section~\ref{sec:walk} of mesh $h'\ge b$, including the mass stencil. The possible meshes are dyadic.
+\item $1\le N'\le 4dm$ is integral. The indices of $B'$ are $3N'$ consecutive integers. Translation of $B'$ can be absorbed in $t'$ and a Fourier phase.
+\end{itemize}
+Form
+\begin{equation}\label{eq:testfuture}
+                  U_i=\int\Psi(t'-i-z/d)\dd\mu_m(z),
+                           \qquad i\in B',\quad t'\in\R .
+\end{equation}
+At padded length $4N'$ require the Euclidean norm of \emph{any} at most $b^{4500}m$ Fourier coordinates of $U$ to be at most $C_\delta b^{35}\sqrt m$. The constant will be the same for all shells.
+
+\subsection{A finite net of projections}
+The Lipschitz estimate after \eqref{eq:gradient} holds also for $U_i$ as a function of $t'$ with $h'$ in place of $h$. In applying integration by parts the rescaling $z/d$ does not increase the total variation. Thus a grid of mesh $m^{-4}$ in $t'$ has negligible error even in Euclidean norm over $B'$. Only an interval of length $O(dm)$ matters. Apart from frequency subsets and test vectors all these choices cost polynomially many tests in $m$.
+
+Take a $1/2$-net on the unit sphere of complex vectors supported on each chosen subset of frequencies. For fixed $b$ the logarithm of the total number of tests is at most
+\begin{equation}\label{eq:entropy}
+            C_1 b^{4500}m\log(2/b)+O(\log m).
+\end{equation}
+Use the binomial bound on subsets of an ambient set of size $O(b^{-60}m)$ and an exponential-in-dimension net by volume comparison. If the allowed size exceeds the padded length, a net on the whole sphere suffices. For each subset, a bound on all scalar projections in its net implies twice the bound on the Euclidean norm.
+
+After transforming back, and taking real or imaginary parts, each scalar projection on the shell tests against a function
+\[
+             q(z)=\sum_i \xi_i\Psi(t'-i-z/d),\qquad
+                            \sum_i |\xi_i|^2\le1 .
+\]
+For a cell $k$ let $b_k$ be the sum of $|\xi_i|$ over those indices that can meet the cell or the two following cells. Only boundedly many translated supports can meet any such union, and each index enters $O(d)$ unions. It follows that
+\begin{equation}\label{eq:localq}
+  \sum_k b_k^2\ll d,\qquad
+  \sup_{\text{cell }k}|q|\ll b_k,\qquad
+  \operatorname{Lip}_{\text{cell }k}q\ll b_k/(d h').
+\end{equation}
+The deterministic flattening and two-cell adjustment cost $O(1)$ on each scalar projection by bounded total variation of these changes.
+
+\subsection{Controlling the net during the walk}
+Treat the mass walk and the position walk separately. For the latter the starting projection is the final mass projection after the two-cell correction, since the initial position laws are uniform within each cell. In each walk monitor up to and including the first stage of mesh at most $b^{100}$, or the last stage if earlier. Include the independent releases of that walk if the last stage is reached. In either case the sum of the conditional subgaussian variance parameters of one scalar projection, up to any global stop, is
+\begin{equation}\label{eq:netvariance}
+                             O_\delta(d b^{-600}).
+\end{equation}
+Indeed the derivative of the projection against an active or reserve copy at $k$ is $O(b_k)$ from \eqref{eq:localq}. Use the operator norm bounds \eqref{eq:active} and \eqref{eq:reserve}. In one stage there are $O(h^{-3})$ copies with repetitions per block, each lasting at most $T_0$. The tripled blocks have bounded overlap and $h\gg b^{100}$ for the monitored stages. Thus \eqref{eq:localq} gives \eqref{eq:netvariance} on summing. For independent releases use the bounded-range exponential inequality on each variable. For example, if $X$ is centered with $|X|\le D$, convexity gives $\E e^{sX}\le\cosh(sD)$. Each variable here contributes $O(b_k)$ to the range, and there are boundedly many per cell. This applies to the continuous draws as well. These estimates require no assumption about which further linear constraints are imposed.
+
+By \eqref{eq:maximal}, the probability of a projection changing from its starting value by more than $K_1 b^{40}\sqrt m$ during either monitored walk is bounded by
+\[
+                      C\exp(-c_\delta K_1^2 b^{740}m).
+\]
+We used $d\le b^{-60}$. Take $K_1$ sufficiently large depending on $\delta$ to dominate \eqref{eq:entropy} throughout the given range of $b$. Since $b^{740}m\ge m^{0.992}$ for large $m$, the union of these failures has probability $o(1)$.
+
+If later stages remain, use \eqref{eq:marks} at the marking mesh $h\le b^{100}$. For the mass walk, at that time and later, the sum of distances from the marked endpoints is at most $h^{40}m$. As each distance is at most six, Cauchy--Schwarz and \eqref{eq:localq} give a change of $O(\sqrt{dm}\,h^{20})$ from the marking time. In the position walk, for the mass in the marked bin use the oscillation bound $C b_k h/(d h')$ on each reflected interval. Use this bound on the common mass in that bin at the two times. Any change in its total weight is bounded by the sum of the two outside weights. For all remaining mass use the supremum bound and Cauchy--Schwarz as in the mass walk. There are boundedly many slots per cell. The total change is at most
+\[
+                       C\sqrt{dm}\,(h^{20}+h/h').
+\]
+These bounds are $O(b^{35}\sqrt m)$ by $h'\ge b$ and $d\le b^{-60}$. Adding in the deterministic $O(1)$ changes, the net estimate and interpolation prove the property following \eqref{eq:testfuture}. A stopped probability estimate includes the update that triggers the stop. A deterministic implication of a budget at the new state requires that the budget still hold there. We can therefore stop on the first failed test, charging a simultaneous failure of a mark budget and a late Fourier bound to the mark failure.
+
+\subsection{Summing the shells}
+Return to the current scale $M$ and choose dyadic $b\in[v,2v)$. For $v^{50}M\le m\le M$ we have $b\ge m^{-1/100000}$ once $M$ is sufficiently large. In the test \eqref{eq:testfuture} take $d=M/m$, $N'=N$, $h'=h$ and absorb $l_M$ into $t'$. The range conditions hold, including $v^{-50}\le b^{-60}$, and
+\[
+                     r\le b^{4500}m.
+\]
+Hence the contribution of these shells to $P_r$ in \eqref{eq:dispersed} is at most $C_\delta v^{35}\sqrt M$ by the triangle inequality and geometric summation. This includes the shell currently being chosen.
+
+All earlier shells together are supported in $[0,5v^{100}M]$ in the present units and have bounded cumulative discrepancy. In \eqref{eq:gradient} they affect $O(1+v^{100}M)$ entries, by $O(1)$ per entry by integration by parts. The unitary transform preserves the full Euclidean norm. This proves \eqref{eq:dispersed}. It uses only a property already secured for earlier shells and the stopped estimates of this section for the present shell.

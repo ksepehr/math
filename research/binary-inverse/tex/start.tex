@@ -1,0 +1,78 @@
+\begin{center}
+{\small\sffamily\bfseries\color{ocean} RESEARCH PREPRINT\quad / \quad v1\quad / \quad 30 DECEMBER 2026}\\[14pt]
+{\LARGE\bfseries A sharp inverse to the binary\\[4pt]Erd\H{o}s--Fuchs theorem}\\[14pt]
+{\normalsize Research directed by \textbf{Sepehr Karimi}\quad\href{https://github.com/ksepehr}{\texttt{@ksepehr}}}\\[4pt]
+{\small Mathematics, partial Lean formalization and manuscript by OpenAI Codex (GPT-6.3 Astra)}
+\end{center}
+
+\begin{abstract}
+We give a proposed construction of one infinite set of positive integers for which the cumulative number of ordered pairs with sum at most $x$ is $cx+O(x^{1/4})$ for every large $x$. The leading constant can be prescribed. The counting function of the set differs from $2\sqrt{cx/\pi}$ by a bounded amount. The main step is a rounding argument for a quadratic count. We keep a small amount of probability available at each site to control the quadratic bias of correlated choices. A spectral estimate for finite Hankel matrices makes the resulting extra noise small against a large family of linear tests.
+\end{abstract}
+
+\medskip
+\noindent{\footnotesize\sffamily\color{ocean}\textbf{Status}\quad
+Proposed proof. Lean checks parts of the argument. No human peer review is claimed.}
+\medskip
+
+\section{Statement and method}\label{sec:start}
+For $A\subseteq\Z_{>0}$ and real $x\ge0$, write
+\[
+   A(x)=\#\{a\in A:a\le x\},\qquad
+   R_A(x)=\#\{(a,b)\in A^2:a+b\le x\}.
+\]
+Both orders of unequal terms count and the diagonal counts once.
+
+\begin{theorem}\label{thm:sharp}
+For each $\alpha>0$ and each real $\beta$ there is an infinite set $A$ of distinct positive integers such that
+\begin{equation}\label{eq:sharp}
+ \begin{split}
+ A(x)&=\alpha\sqrt x+O(1),\\
+ R_A(x)&=\frac{\pi\alpha^2}{4}x+2\alpha\beta\sqrt x+O(x^{1/4}).
+ \end{split}
+\end{equation}
+The estimates hold as $x\to\infty$ through all real values.
+\end{theorem}
+
+The principal case is $\beta=0$. Taking $\alpha=2\sqrt{c/\pi}$ gives the stated slope $c$. The global little-$o$ obstruction of Jurkat and Montgomery--Vaughan~\cite{MV} makes the error order sharp for $\beta=0$. For unordered pairs with prescribed slope $c$ use $\alpha=\sqrt{8c/\pi}$. To include the diagonal choose $\beta=-1/(2\sqrt2)$ and use $(R_A(x)+A(x/2))/2$. For unordered pairs excluding it choose $\beta=1/(2\sqrt2)$ and use $(R_A(x)-A(x/2))/2$. These are separate examples.
+
+\subsection{Previous results and the remaining logarithm}
+
+Erd\H{o}s and Fuchs~\cite{EF} ruled out an error $o(x^{1/4}/\sqrt{\log x})$ for a positive linear main term. On p.~68 they also suggested the possibility of an increasing sequence with error $O(x^{1/4})$. Dai and Pan~\cite[remark following Thm.~1.1]{DP} explicitly expect such a set for each $c>0$. The sharper obstruction cited above rules out $o(x^{1/4})$. In the opposite direction, Ruzsa~\cite{R} found a set with error $O(x^{1/4}\log x)$. Yang and Zhao~\cite{YZ} reduced the factor to $\sqrt{\log x}$ by moving points in neighboring bins in opposite directions. We use reflected pairs for a related purpose. Yan and Guo~\cite[Theorems~E, G and 1.1]{YG} recall the binary bound and obtain the sharp order for $k$ summands with $k\ge3$.
+
+For distinct positive integer weights, a recent manuscript and its addendum~\cite{Unequal} claim errors below the fourth-root scale for every positive slope. The addendum claims a power saving. Their argument exploits the different dilations. With equal weights one encounters the fourth-root obstruction above, and here the issue is to attain its order.
+
+For unordered pairs, a manuscript directed by Garc\'ia-Arg\"uelles~\cite[Thms.~2--4]{GA} studies gaps and counting discrepancy under bounds for the representation error. It includes zero, omits the pair $(0,0)$, and attains the fourth-root scale in finite means. Theorem~2 there gives examples with exponentially weighted squared error $O(X^{3/2})$ at scale $X$, also reported there for an unpublished companion~\cite[pp.~4 and 21, reference 16]{GA}. The pointwise constructions allow a factor $\sqrt{\log x}$. For comparison, adjoining zero to our set with $\alpha=\sqrt{8/\pi}$ and $\beta=-1-1/(2\sqrt2)$ gives the count $A(n)+(R_A(n)+A(n/2))/2=n+O(n^{1/4})$ in that convention. We do not prescribe long gaps.
+
+The distinction between one threshold and all thresholds is important. A collection of order $M$ random choices can have fluctuations of order $\sqrt M$ at any given threshold. Bounding the maximum at order $M$ thresholds by a tail estimate and a union bound can cost a factor of $\sqrt{\log M}$. Ruzsa discusses this source of loss in his concluding remarks. We instead keep track of the thresholds whose fluctuations have begun to grow. We arrange that their subsequent first-order changes vanish. The main difficulty is to keep the resulting correlations from producing a large \emph{second-order} change.
+
+\subsection{Where the matrix estimate enters}
+
+Suppose a signed mass change is a sum of translates of the same shape $\omega$, with random coefficients $X_i$. In the convolution square, the coefficient at translation $s$ of $\omega*\omega$ is $\sum_{i+j=s} X_iX_j$. For centered $X$ the expected coefficient is an antidiagonal sum of the covariance matrix. Annihilating a list of linear tests on $X$ by orthogonal projection can make some of these sums large.
+
+Our construction keeps a little mass free to move, even where a choice is already almost determined. We call this the \emph{reserve}. On the main variables we want a large total variance, to move them toward final choices. On the reserve we want little movement at each site. Lemma~\ref{lem:covariance} provides these two features and controls \emph{all ordinary antidiagonal sums} of the combined covariance. It also bounds the variance on the reserve against each test by its Fourier energy in a small number of frequencies.
+
+The proof of the lemma uses the symmetry of the large eigenvalues of a Hankel matrix up to a logarithmic error in trace norm. The negative directions pay for the possible positive bias from restricting the main variables. We spread their influence over a longer interval by translating them in opposite directions. An orthogonal transform controls the unwanted terms up to the same logarithmic error.
+
+\subsection{How to read the proof}
+
+Each step below can be read with Lemma~\ref{lem:covariance} as a black box. The article is self-contained apart from standard background in analysis, linear algebra and probability.
+
+\medskip
+\noindent\begin{tabular*}{\textwidth}{@{}p{0.17\textwidth}@{\extracolsep{\fill}}p{0.69\textwidth}r@{}}
+\textbf{Section}&\textbf{Question}&\textbf{Page}\\[3pt]\hline\\[-6pt]
+\ref{sec:covariance}&How can correlations suppress linear changes without making the quadratic bias large?&\pageref{sec:covariance}\\[5pt]
+\ref{sec:shells}&What has to be controlled on one shell? Why does the number of contributing pairs matter?&\pageref{sec:shells}\\[5pt]
+\ref{sec:walk}--\ref{sec:progress}&How does the walk approach integer masses and then single points? How much probability remains available?&\pageref{sec:walk}\\[5pt]
+\ref{sec:net}&Why can the reserve move without large fluctuations, even in tests involving earlier choices?&\pageref{sec:net}\\[5pt]
+\ref{sec:control}&Which thresholds do we protect? How do the variance and bias estimates add up?&\pageref{sec:control}\\[5pt]
+\ref{sec:release}--\ref{sec:end}&How can the final choices be made independently and extended to a single infinite set of integers?&\pageref{sec:release}
+\end{tabular*}
+
+\named{Three lengths}
+A shell at distance of order $M^2$ contains order $M$ points. After dividing positions by $M$, we use blocks of $N$ unit cells and refine positions to a fraction $h$ of a cell. The matrix dimension depends on $N$, even at the finest resolutions.
+
+\named{Order of the estimates}
+We first give the rules of the walk conditional on a budget of linear constraints. With any such rules the movements and the Fourier projections admit probability bounds. We then specify the actual constraints and show that their number fits the budget. All bounds are for walks stopped on violations. Earlier shells are fixed before starting the current one. We do not condition the law of a walk on final success.
+
+\named{Scope}
+The construction is existential. The separate question following (5) of Montgomery and Vaughan~\cite[p.~332]{MV} asks about a \emph{lower} bound for a prefix maximum at every large cutoff. Theorem~\ref{thm:sharp} supplies no counterexample to such a bound. In fact for $\beta=0$, Dai and Pan~\cite[Thm.~1.1]{DP} imply that $|R_A(n)-cn|\ge\delta n^{1/4}$ on a set of positive lower density for some $\delta>0$. For a sufficiently small fixed $\eta>0$, at least $\eta N$ such integers lie in $[\eta N,N]$ for every large $N$. Hence $\sum_{n\le N}(R_A(n)-cn)^2\gg_{A,c} N^{3/2}$, and these particular sets have prefix maxima of order $N^{1/4}$.

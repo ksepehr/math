@@ -1,0 +1,74 @@
+\section{A walk that keeps a reserve}\label{sec:walk}
+
+Run two successive walks. The first rounds the mass variables of Section~\ref{sec:shells} and ends with an independent choice of their interval endpoints. After the two-cell correction, the second walk rounds the positions and ends with independent choices of bins and of points inside them. Sections~\ref{sec:progress}--\ref{sec:release} justify the construction. We describe it now so that all the later probability estimates refer to the same experiment.
+
+Confining subsequent steps to the kernel of a nearly tight test has a precedent in the partial coloring method of Lovett and Meka~\cite[\S5]{LM}. For the choice of a covariance with prescribed null directions, substantial trace and bounds on variances, compare the vector colorings of Bansal and Garg~\cite[Thm.~6]{BG} and their covariance formulation in Bansal~\cite[Thm.~2.5]{B}. Here one needs both the reserve bounds~\eqref{eq:reserve} and simultaneous control of the quadratic drift~\eqref{eq:antisums}.
+
+\subsection{Lengths, margins and blocks}
+Both walks have stages $1\le j\le J$ with
+\begin{equation}\label{eq:h}
+   (\log M)^{-20}\le H=2^{-J}<2(\log M)^{-20},\qquad
+   h=2^{-j},\qquad u=\delta h,\qquad \sigma=u^{200}.
+\end{equation}
+Choose $\delta\le2^{-8}$ a small fixed dyadic constant. The letter $H$ now denotes the final mesh. The position histogram has mesh $h$ in the $w$ coordinate at stage $j$. In the mass walk $h$ just sets the precision of the stage. We allow large fixed powers throughout to separate the successive error estimates.
+
+Partition the cell indices into blocks except for two ends. On the left half divide each interval
+\[
+               [3M2^{-l-2},3M2^{-l-1}),\qquad l=0,1,\ldots
+\]
+into four blocks of equal length $N$. Reflect for the other half. Stop after the first $l$ with $a=N/M=3\cdot 2^{-l-4}\le H^{300}$. For large $M$ the used lengths are even integers with $N\ge MH^{300}/2$. Each interval $B$ obtained by tripling a block leaves at least $3N$ cells at both ends of the shell. Thus the three-cell changes of the walk involve only unit cells. They have bounded overlap, since the distance to the nearer endpoint is comparable to the block length at every point of $B$. The omitted end parts have a total of $O(H^{300}M)$ cells. These still take part in the final independent choices.
+
+For one block $I$ at stage $j$ set
+\begin{equation}\label{eq:v}
+                 v=ua,\qquad r=\lfloor v^{5000}N\rfloor .
+\end{equation}
+At fixed $\delta$ the reciprocal of $v$ is bounded by a fixed power of $\log M$ for all sufficiently large $M$. Thus $r\ge M^{0.99}$ eventually. Every polynomial in $1/v$ and $\log M$ is $M^{o(1)}$ uniformly over the construction. Sums of any fixed positive power of $ah$ over all blocks and stages are bounded.
+
+\subsection{Shapes of the changes}
+A unit change in one scalar variable adds a translate by $l_M+i$ of a signed measure $\omega$ of total mass zero. We use the following list of shapes.
+\begin{itemize}
+\item In the mass walk use uniform measures on the three successive unit cells starting at zero with coefficients $1,-2,1$.
+\item In the position walk transfer probability between two different bins of the $w$ histogram, including the two reflected terms. Orient each unordered bin pair consistently. There are at most $h^{-2}$ shapes. A split uses two siblings in a common parent of mesh $2h$.
+\end{itemize}
+Write $\Psi$ for the cumulative of $\omega$. These functions are supported in $[0,3]$, with total variation and supremum bounded by numerical constants. Their Lipschitz constants and the variations of their piecewise constant derivatives are $O(1/h)$. All sites used by the walk have the same translated shapes. The independent mass release later includes $x_{n-3}$, whose third cell has the actual final width $1-2b_0/\lambda$. Its change still has mass zero, is supported on a translate of $[0,4]$ and has bounded total variation.
+
+\subsection{One operation}
+Within each stage process blocks successively. One operation in a block lasts
+\[
+                   T_0=C_0\lceil 1+|\log u|\rceil
+\]
+units of auxiliary time for a sufficiently large numerical integer $C_0$. Use steps of duration $\Delta=M^{-100}$. In the position walk a slot at an index in $I$ can have at most one active transfer at a time. Collect the active variables into groups by shape and slot number, giving at most one at each index in a group. In the mass walk there is just one group. The number of groups is at most $100h^{-2}$. Empty groups may remain still.
+
+Apply Lemma~\ref{lem:covariance} at each step to each nonempty group. The active copy acts on its current set of indices in $I$. The reserve uses the \emph{same} shape on all indices of $B$, applying it to the mass variables in the first walk and to slot number one in the second. Every cell has such a slot. The two copies can affect the very same variable, in which case their changes add. For each covariance $C$ use the increment
+\[
+                     \sqrt\Delta\, C^{1/2}\varepsilon
+\]
+with independent symmetric signs in $\varepsilon$, fresh for every step, group and copy. The choices of covariance depend only on the past. For one shell with the past fixed these choices are on a finite tree. The continuous point draw is last.
+
+The conditional covariance is $\Delta C$. A component step in a single copy is at most $\sqrt{3N\Delta}$ in absolute value. Even after adding all groups the change per coordinate is less than $M^{-40}$ for large $M$. A predictable linear statistic of the increments has conditional exponential moment at parameter $s$ at most $\exp(s^2 V/2)$, where $V$ is its conditional variance, by $\cosh x\le\exp(x^2/2)$. For its martingale sum we will repeatedly use
+\begin{equation}\label{eq:maximal}
+ \Prob\{\text{absolute value reaches }z\text{ through variance }W\}
+       \le 2\exp(-z^2/(2W)).
+\end{equation}
+Here we monitor the sum while its accumulated conditional variance is at most $W$. Apply the exponential supermartingale at the first crossing with $s=\pm z/W$.
+
+\subsection{Stopping rules}
+There are local stops for variables that reach a margin and global stops if a budget fails. We specify all budgets in the course of the proof. Condition estimates for a reached operation on its incoming history alone. After a global stop freeze the experiment, counting skipped updates as zero. A local stop freezes the corresponding active change only. Check the numerical preconditions needed for a step before performing it. Include the full step on which a violation is detected, and check again after a complete independent release or deterministic correction. An exposure of independent variables one at a time in a probability estimate only analyzes the product sample. There is no rejection partway through a release.
+
+Two lists of homogeneous constraints enter the covariance lemma. The first prevents further use of a reserve coordinate in a group if it has moved too far. The second protects a small list of thresholds for the current block and stage, as explained in Section~\ref{sec:control}. Each list uses at most $\lfloor r/64\rfloor$ constraints per copy. Stop globally if either budget is exceeded. There is room in the lemma for both lists simultaneously.
+
+\named{Active and actual values}
+At the start of each stage record the actual values. During that stage form virtual values by adding only the active changes to the recorded values. Determine all active choices and local stops using these virtual values. For the actual mass distribution add in the reserve changes as well. In particular every gradient is evaluated at the actual distribution. A pending block's virtual variables do not change under reserve moves from earlier blocks of this stage.
+
+\named{Reserve caps}
+For each group of each operation record its cumulative reserve change separately. When a reserve coordinate reaches $v^{250}$ in absolute cumulative change, impose its vanishing on this reserve copy for the rest of the operation. By \eqref{eq:reserve} each coordinate has total conditional variance at most $T_0 r/N$. Thus by \eqref{eq:maximal} the probability of reaching its cap, including with earlier global stops, is at most
+\[
+                      2\exp\big(-v^{500}/(2T_0 v^{5000})\big).
+\]
+Markov's inequality on the number of such sites gives probability at most $O(v^{-5000})$ times this quantity for exhausting the reserve constraints on this copy. There will be at most $1/h$ operations per block and stage, so $O(h^{-3})$ copies with repetitions. Summing over $a,h$ gives arbitrarily small total failure probability for sufficiently small $\delta$.
+
+At every prefix of a stage, the absolute value of the \emph{sum} of the reserve increments to any scalar or histogram entry is bounded by
+\begin{equation}\label{eq:reservebudget}
+                  C \sum_a h^{-3}(ua)^{250}<\sigma/8.
+\end{equation}
+Indeed sum the cap bounds per copy, allowing the negligible one-step overshoots. This bounds displacement even when many copies use the same slot. We do not need a bound for total variation along the sample path. Consequently a virtual margin $\sigma$ up to a one-step overshoot leaves an actual margin of at least $\sigma/2$.

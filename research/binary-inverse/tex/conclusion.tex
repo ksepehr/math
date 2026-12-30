@@ -1,0 +1,48 @@
+\section{Closing the construction}\label{sec:end}
+\subsection{Order of choices}
+First fix the integer $C_0$ in the operation length as in \eqref{eq:timeout}. Take $\delta$ sufficiently small for the reserve caps, progress, movement and marked-list estimates of Sections~\ref{sec:walk} and~\ref{sec:progress} to have joint failure probability below $1/8$ for large $M$. Fix the constant for Section~\ref{sec:net}, then take $K$ in \eqref{eq:protect} sufficiently large to make the probability of exhausting the protected lists less than $1/8$. For all sufficiently large $M$ the remaining error probabilities sum to less than $1/8$.
+
+The stopped probability estimates include the full step or release at which a violation is detected. Each conditional variance bound uses the starting state of the update. We use deterministic consequences of budgets at the resulting state only on paths still meeting those budgets. In particular \eqref{eq:dispersed} follows from Section~\ref{sec:net} on those paths meeting its projection bounds and the earlier budgets. That section did not assume \eqref{eq:dispersed} as an estimate on the law of the walk. It used only the operator norms of the matrices. This permits us to check \eqref{eq:dispersed} before every step in Section~\ref{sec:control}.
+
+The stop at $\|\Phi\|_\infty=M^{2/3}$ or above cannot occur on a path avoiding the other failures. Indeed, \eqref{eq:partial}, the deterministic changes and Section~\ref{sec:release} bound every change from the start of this shell by $C_*\sqrt M$ with a fixed $C_*$. The completed earlier shells, selected with the same bounds, cost at most a fixed geometric multiple of this. Choose the first scale $M_0$ so large that the total is below $M^{2/3}/2$. At a first putative crossing the estimates for the triggering step or release used \eqref{eq:contacts} only before the crossing. This gives a contradiction.
+
+Thus there exists a successful choice on this shell including the Fourier property for future shells. All the threshold suprema are measurable, since the cumulatives are right-continuous and one may take suprema over rationals. Fix one successful outcome, taking points away from bin endpoints, an event of conditional probability one for the final draw. Continue inductively over the countably many scales. For $X_M\le x<X_{2M}$ no later shell can contribute to a count at $x$. By \eqref{eq:defphi}, \eqref{eq:primitive}, \eqref{eq:linearerror} and the bound on $\Phi$, the resulting locally finite measure has mass $\lambda\sqrt x+O(1)$ up to $x$, and its convolution square has mass
+\[
+                     \frac{\pi\lambda^2}{4}x+O(x^{1/4})
+\]
+up to that same point. Here $\sqrt M\asymp x^{1/4}$. Only the initial segment still carries a continuous measure.
+
+\subsection{Choosing the second term and slope}
+The initial model below $X_{M_0}$ has mass $\lambda M_0-b_0$. Replace it by any
+\[
+                  \lambda M_0+(\beta-b_0)
+\]
+positive real points below that boundary, taking $M_0$ large enough initially for this integer to be positive. The resulting change in total mass is $\beta$. For $y$ in the initial segment the mass in later shells through $x-y$ is $\lambda\sqrt x+O(1)$ uniformly as $x\to\infty$. Integrate this estimate against the fixed signed change of initial measure and count both orders. The pair count changes by $2\lambda\beta\sqrt x+O(1)$, including $O(1)$ from the pairs within the initial segment.
+
+Multiply all positions by $q=(\lambda/\alpha)^2$. The new counts at $x$ are the old ones at $x/q$. This proves the two expansions \eqref{eq:sharp} for an infinite multiset of positive real points.
+
+\subsection{Passing to distinct positive integers}
+Erd\H{o}s and Fuchs~\cite[pp.~68--69]{EF} already compare real and integer sequences by moving the thresholds. Here we ensure distinct integers by controlling the displacement under a greedy rule. List these points as $y_1\le y_2\le\cdots$, retaining multiplicities. Set $a_0=0$ and $a_i=\max(\lfloor y_i\rfloor,a_{i-1}+1)$ for $i\ge1$. Then
+\[
+      a_i=\max\left(i,\max_{1\le j\le i}(\lfloor y_j\rfloor+i-j)\right).
+\]
+An interval of length $l$ contains at most $\alpha\sqrt l+O(1)$ points by the first estimate of \eqref{eq:sharp} and one-sided limits. Thus $i-y_i$ is bounded above, and each term of the inner maximum exceeds $y_i$ by at most
+\[
+               \alpha\sqrt{y_i-y_j}-(y_i-y_j)+O(1)\le\alpha^2/4+O(1).
+\]
+Downward displacement is at most one. Therefore $|a_i-y_i|\le D_0$ for a fixed $D_0$. Each ordered pair sum moves by at most $2D_0$. Sandwich the integer counts between the corresponding real counts at thresholds displaced by $\pm D_0$ and $\pm2D_0$, respectively. Both expansions survive unchanged. The $a_i$ form an infinite strictly increasing sequence of positive integers, proving Theorem~\ref{thm:sharp}. \hfill$\square$
+
+\clearpage
+\named{Related work}
+Section~\ref{sec:covariance} shares text and the argument by opposite translations
+and sign comparison with Section~8 of our preprint \emph{Small prefix maxima
+for binary additive representations}. The latter uses a more general matrix
+and a diagonal comparison.
+
+\named{Contributions and verification}
+Sepehr Karimi directed this research.
+OpenAI Codex (GPT-6.3 Astra) developed the mathematical argument, wrote the Lean files,
+drafted the manuscript and conducted the internal AI reviews and literature searches.
+Separate Lean files check a finite covariance result and a deterministic transfer.
+The general measure estimates assumed in the transfer, allowing an arbitrary bounded initial part of the prescribed mass and support, are equivalent to the integer existence assertion. For the reverse implication fix $|b_0|\le1/2$. Take the formal prefix parameter $m=1$ in place of $M_0$, put mass $256-b_0$ at zero and use the integer assertion with $\alpha=256$ and $\beta=b_0-256$. The mixed terms cancel the square-root term. The burden of constructing the measures remains. The walks, the probability estimates and their assembly are paper arguments.
+These checks do not establish priority or substitute for independent review.

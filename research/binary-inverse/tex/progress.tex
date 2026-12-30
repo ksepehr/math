@@ -1,0 +1,64 @@
+\section{Progress and movement}\label{sec:progress}
+
+\subsection{The two walks}
+In the mass walk use one operation per block at each stage. Move each active virtual variable in \eqref{eq:xrange} until its distance to a nearer endpoint is at most $\sigma$, allowing the one-step overshoot. A variable already that close may be left still. If a variable remains active at the end of the operation, call it unfinished at this stage. At the start all variables have room, since the previous stage's actual margin is at least $(2u)^{200}/2$ and the first stage has the initial slack in \eqref{eq:xrange}.
+
+In the position walk halve the old bin weights into equal child weights at the start of each stage. The child weights start at least $(2u)^{200}/4$ except in the first stage, where they start at $1/2$. The following operations are done in parallel across slots in the block, using the grouping of Section~\ref{sec:walk}. Break ties in index order.
+
+\begin{enumerate}
+\item In each slot designate the heaviest old bin using the weights recorded before any reserve changes of this stage. The first operation, called the split, transfers probability between the two children of that bin. Continue until the smaller weight is at most $\sigma$, allowing one step of overshoot. Retain the heavier child as candidate.
+\item In order, compare the candidate with each child bin outside the designated parent. Each comparison is one operation with the same transfer and local stopping rule. Keep whichever of those two bins is now heavier as the new candidate.
+\end{enumerate}
+
+If the time for a transfer runs out with both weights still above $\sigma$, call that slot unfinished and skip its further comparisons during this stage. Comparison number $k$ uses the same scheduled operation across all slots. A comparison whose smaller weight is already at most $\sigma$ is immediate. A slot that finishes a comparison early or immediately stays inactive until the next operation. Each slot takes at most $1/h$ operations. All these decisions involve the virtual values. Each transfer preserves the sum of its two weights, all virtual weights stay at least $\sigma-M^{-40}$, and in every finished slot all but one have weight at most $\sigma$. By \eqref{eq:reservebudget} the actual weights remain positive and sum to one, with the required margin. Every new stage tries again on all slots.
+
+\subsection{How many variables finish?}
+For one operation, the expected count still active at its scheduled end is at most
+\begin{equation}\label{eq:timeout}
+                        C\big(u^{200}N+h^{-2}r\big).
+\end{equation}
+Count zero survivors after an earlier global halt. Count timeouts at an operation endpoint before applying any terminal tests there. To see \eqref{eq:timeout}, write $A_s$ for the active count summed over groups at step $s$. The sum of the active covariance traces at that step is at least
+\begin{equation}\label{eq:trace}
+                        A_s/32-O(h^{-2}r)
+\end{equation}
+by \eqref{eq:active}. Over any stretch within this operation, the expected time integral of the active traces is at most 36 times the starting active count. Indeed each active scalar is a martingale of range at most six in the mass walk, and we can use either of the two weights in each transfer in the position walk. Its second moment of change is the expected sum of the corresponding diagonal variances. Freeze it after any local or global stop.
+
+No finished transfer is replaced within an operation, so $A_s$ is nonincreasing. Over a stretch of integer duration $D$, integrate~\eqref{eq:trace} to get
+\[
+  \E(A_{\rm end}\mid\text{starting history})\le (1152/D)A_{\rm start}+O(h^{-2}r).
+\]
+Take $D=2304$ and $C_0=300D$ with natural logarithms. Each stretch halves the initial contribution. Iterating over the stretches in $T_0$ gives~\eqref{eq:timeout}, since $300\log2>200$.
+
+At each stage require that at most $u^{100}M$ variables are unfinished, counting also the omitted end regions. This costs an arbitrarily small total failure probability. Indeed the end regions cost $O(H^{300}M)$ deterministically, which is $o(u^{100}M)$ uniformly at fixed $\delta$. Sum \eqref{eq:timeout} over blocks and operations and divide by $u^{100}M$. The resulting bounds are summable over $j$ and their sum tends to zero with $\delta$ for sufficiently large $M$.
+
+It follows that at each stage end the actual values satisfy, respectively,
+\begin{align}
+   &\sum_i \dist(x_i,\{\text{two endpoints for }i\})\le u^{80}M,
+                      \label{eq:masssettled}\\
+   &\sum_{\text{slots}}(1-\max_k p_k)\le u^{80}M,\label{eq:slotsettled}
+\end{align}
+where $p_k$ are the weights of the bins in a slot. Use the bounded ranges, \eqref{eq:reservebudget}, and the bound $O(\sigma/h)$ for weight outside a finished candidate. These are tests at the end of the stage, with a halt if they fail.
+
+At stage $J$ of the mass walk choose independently between the two endpoints for each variable with mean equal to its actual current value $x_i$, including the reserve changes, then apply the two-cell correction. In the position walk, after stage $J$ choose independently one bin in each slot according to its weights, still using the uniform measure within the chosen bin. Finally draw independent left positions in these bins and reflect them. These last choices, called releases, are analyzed in Section~\ref{sec:release}.
+
+\subsection{Two budgets for later use}
+Let $\mathcal V$ denote the time integral of the active traces over a stage. In the position walk only include the comparisons \emph{after} the split in each block. We can require
+\begin{equation}\label{eq:movement}
+                         \mathcal V\le u^{20}M ,
+\end{equation}
+except at the first mass stage where we use $O(T_0M)$.
+
+To prove this, a martingale remaining in an interval of length six has variance at most six times the initial distance to a nearer endpoint, by comparison with that endpoint and the mean identity. Thus in the mass walk from the second stage on, the expected integrated trace is at most $6(2u)^{80}M$ by \eqref{eq:masssettled} at the preceding stage. The virtual quantities start at those actual values and only they count toward $\mathcal V$.
+
+In the position walk, the expected active trace integral over comparisons in a block is half the expected increase in the sum of squared virtual weights, since each transfer changes two weights by opposite amounts. In one slot the sum of squares is at most one. Just after the split, the expected total shortfall from one per slot, counting blocks reaching the comparisons, is bounded by
+\[
+                   C\big((2u)^{80}+u^{100}+\sigma\big)M .
+\]
+Indeed the mass outside the designated parents before splitting totals at most $(2u)^{80}M$ by \eqref{eq:slotsettled}, or zero in stage one. It does not change virtually during the split. In a successful split one child has weight at most $\sigma$, and the expected number of timeouts is bounded by \eqref{eq:timeout}. Use $1-\sum p_k^2\le2(1-\max p_k)$. These bounds hold also with stopping, since future active movements are zero after a halt. Markov's inequality and summation give \eqref{eq:movement} outside an arbitrarily small failure probability. Stop on crossing the budget, counting the triggering step, whose contribution is $O(h^{-2}M\Delta)$.
+
+\named{Tracking later movement}
+At the end of each successful stage mark the nearer endpoint of each mass variable, or the heaviest bin per slot in the position walk. Keep these marks as the walk continues. For each fixed list the sum of distances to the marked endpoints, or the total weight outside the marked bins, is a nonnegative martingale through the rest of that walk, including its independent releases up to the deterministic correction. Distance to a \emph{fixed} interval endpoint is affine on the interval. For positions use all descendants of a marked bin. By \eqref{eq:masssettled}, \eqref{eq:slotsettled} and the maximal inequality for nonnegative martingales, except for probability at most $u^{40}$ per list,
+\begin{equation}\label{eq:marks}
+ \text{the marked-list quantity at every later time is at most }u^{40}M .
+\end{equation}
+These quantities use actual values, including the reserve. Impose the tests for all earlier lists, stopping at a violation.
