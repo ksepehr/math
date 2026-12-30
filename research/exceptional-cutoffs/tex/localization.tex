@@ -1,0 +1,67 @@
+\section{Removing slow oscillations and controlling the primitive}\label{sec:localization}
+
+A small error in intensity need not have a small primitive over a long interval. Even subtracting the mean from a narrow positive pulse may leave its primitive large almost everywhere. Here the clock \eqref{eq:clock} makes it possible to control the primitive locally. We filter the positive functions before applying any temporal envelope.
+
+\subsection{The cost of removing slow oscillations}
+Order the fields in $\cW_r$ as in \eqref{eq:vel}, fastest first. Given $\varnothing\ne S\subset W_l$, let $w=\max S$, $p_*=p_w$. The period of the second, slower digit of $w$ in the clock is $\mathcal T_w=p_*/\nu_{w,2}$. Set
+\[
+    \delta_0=1/8,\qquad F_w=\mathcal T_w p_*^{-\delta_0}.
+\]
+Take a real even Schwartz function $K$ with smooth Fourier transform supported on $[-2,2]$ and identically 1 on $[-1,1]$. Write $K_F(s)=K(s/F)/F$. Replace \eqref{eq:allpositive} by
+\begin{equation}\label{eq:hp}
+       \lambda_{r+1}\sum_{\varnothing\ne S\subset W_l}
+                  (I-K_{F_{\max S}}*)G_S .
+\end{equation}
+Each $G_S$ is a finite trigonometric sum in the clock variable. The convolution is on that entire real line. We will use a gap in the digit velocities after $\cW_r$, provided by $E_r$, such that the sum of the deeper velocities times $\mathcal T_w$ tends to zero for every $w\in\cW_r$.
+
+We claim $\|K_{F_w}*G_S\|_\infty\ll p_*^{\delta_0}$. Any nonzero digit preceding the last digit of $w$ puts the frequency outside $[-2/F_w,2/F_w]$. Indeed the first digit of $w$ alone has spacing $\gg p_*/\mathcal T_w$ and the later tail cannot cancel the first nonzero place. With all preceding digits zero, at most $O(p_*^{\delta_0})$ harmonics of the last digit can survive, even allowing the deeper digits. For each such harmonic its coefficient as a function of the deeper digits has magnitude at most one. The earlier $G_{w'}$ contribute their constant Fourier coefficients, equal to one. The remaining coefficient of $G_w$ has modulus at most one by nonnegativity and normalization. Finally $\sum_y B_y\le1$. The $L^1$ cost of the convolution is fixed. This proves the claim. After multiplication by $\lambda_{r+1}$ the cost is $O(U^{-b_r'(1/2-\delta_0)})$, uniformly including the regions where the signed terms need protection.
+
+\subsection{The coefficients are exactly the child prescriptions}
+Terms with all current digits zero depend only on the deeper fields. They are killed in \eqref{eq:hp} by the gap. Group the other terms by the nonempty set $S'$ of their nonzero current pairs. Before filtering, a given term occurs in $2^{|W_l|-|S'|}$ products, one for each $S\supseteq S'$. All these occurrences have the same coefficient.
+
+Put $k=l/L_{S'}$. For a leading tuple $m^0$ on $S'$ the translations \eqref{eq:center} give
+\[
+ \prod_{w\in S'}e\left(-\frac{m_w\cdot Z_{w,l}(y,j)}{p_w}\right)
+ =\left(\prod_{t\in\cR_{r+1}}
+       e\left(k C_t(m^0)\frac{s_t^*(y_t)}{p_t+1}\right)\right)
+   e\left(k C_{\rm t}(m^0)\frac{s_{\rm t}^*(j)}{q+1}\right)
+\]
+with $C_t(m^0)$ exactly as in \eqref{eq:inherit}, omitting the last factor for a single cell. On each deeper field the sum over $y_t\ne0$ now uses \eqref{eq:line} with negative Fourier sign and labels on perpendicular lines. Taking perpendiculars twice gives the original line. Including the factor $p_t^{-2}$ of the kernel gives zero at the zero frequency pair and $p_t^{-1}e(k C_t(m^0)s(m_t)/(p_t+1))$ at each permitted nonzero pair, times its windows. Here $k C_t(m^0)$ is nonzero modulo $p_t+1$ by the size choice. The combined scalar factor from the deeper fields is therefore $1/D_{r+1}$. The windows of the leading and remaining digits have exponent $l=kL_{S'}$.
+
+If $S'$ has at least two members, some nonzero digit precedes the last digit of $\max S$ in every occurrence, so no subtraction takes place. For $S'=\{w\}$ only those occurrences with $\max S=w$ can require subtraction. The multiplier for this child is consequently
+\begin{equation}\label{eq:filtered}
+ d_k(\beta_m)=
+ \begin{cases}
+ 2^{|W_l|-|S'|},& |S'|\ge2,\\
+ 2^{|W_l|-1}-2^{|\{t\in W_l:t<w\}|}\widehat K(F_w\beta_m),
+                  & S'=\{w\}.
+ \end{cases}
+\end{equation}
+For example, if $W_l=\{w_1,w_2\}$ with $w_1<w_2$, the supports $\{w_1\},\{w_2\},\{w_1,w_2\}$ have multipliers $2-\widehat K(F_{w_1}\beta_m)$, $2-2\widehat K(F_{w_2}\beta_m)$ and $1$, respectively. The derivatives of~\eqref{eq:filtered} in the normalized deeper digits are bounded since $F_w\nu_i$ is bounded there. The multiplier is real and even, so conjugation supplies the required negative frequencies. With $\lambda_{r+1}$ and the common envelopes restored, this is \eqref{eq:masktarget} at depth $r+1$. In particular the sum \eqref{eq:hp} is generated within the square-root calculation. There is no extra additive perturbation to its Fourier identity.
+
+\subsection{Small primitive outside an exceptional set}\label{sec:smallprim}
+Let $M_0$ exceed the total number of individual spatial digits and fix $0<\omega<\delta_0/(20M_0)$. We will have $\mathcal T_w\ll p_*^{M_0+2}$. The window orders in \eqref{eq:window} can be chosen using only $M_0$ and $\omega$ for the estimates that follow.
+
+Divide each enlarged lifted cell in the clock into intervals of length $\mathcal T_w$. In one such interval and its two neighbors, all deeper digits change by $o(1)$ by the gap. Call a vector $y$ relevant if every one of its digits is within $2p_*^\omega$ of the corresponding clock digit somewhere in the enlarged interval, with distances taken modulo the digit's prime. There are $O(p_*^{M_0\omega})$ possibilities. In the middle interval exclude all points where the slow digit of $w$ is within $3p_*^{1-\delta_0/2}$ of its center in \eqref{eq:center} for any relevant $y$. This digit makes one turn in $\mathcal T_w$. We therefore exclude a fraction
+\begin{equation}\label{eq:except}
+                         O(p_*^{-\delta_0/2+M_0\omega}).
+\end{equation}
+Two partial intervals at the ends cost $o_T(1)$ in relative measure. The clock speed $\dd s/\dd t$ in physical time stays between two fixed positive constants.
+
+At any point retained, consider also the clock neighborhood of radius $F_w p_*^{\delta_0/3}$. The last digit changes by at most $p_*^{1-2\delta_0/3}$ there, so for a relevant $y$ it stays at distance $\gg p_*^{1-\delta_0/2}$ from its center. For all other $y$ at least one deeper digit is far away. Thus $G_S$ is $O(p_*^{-A_0})$ throughout this neighborhood for any fixed required order $A_0$, taking the window orders sufficiently high. In detail, the product of the $p_t^2$ for $t\in S$ costs at most $O(p_*^{2M_0})$. For relevant $y$ we gain a factor $O(p_*^{-(1-\delta_0/2)2m_{r+1}'})$ and sum the deeper weights. For the other $y$ use the union bound over the distant deeper digit and sum its polynomial tail, gaining $O(p_*^{-\omega(2m_{r+1}'-1)})$. All other deeper grid sums are bounded. This uses no bound depending on the sizes of the deeper fields.
+
+The same smallness holds at the retained points for the part of \eqref{eq:majorant} with localized factors indexed by $S$, also for the primitive. Indeed the coefficient preceding the sum is at most $O(p_*^{1/2})$ by \eqref{eq:pay}, and the comparisons to $G_S$ still apply. The term without localized factors is uniformly small. We take the union of the exceptions for all $S$.
+
+
+To treat the new positive corrections define
+\[
+     J_F(s)=\ind_{[0,\infty)}(s)-\int_{-\infty}^s K_F(v)\dd v .
+\]
+It has integral zero by evenness of $K$, and $|J_F(s)|\ll_N (1+|s|/F)^{-N}$ for every $N$. Therefore $J_{F_w}*G_S$ is the clock primitive of $(I-K_{F_w}*)G_S$ with vanishing constant coefficient. In the indicated neighborhood the convolution is $O(F_w p_*^{-A_0})$. Outside it the tail is
+\[
+    O_N\left(F_w\,p_*^{2M_0}(p_*^{\delta_0/3})^{1-N}\right).
+\]
+Choosing $A_0$ and $N$ large in terms of $M_0,\omega$ makes both bounds $O(p_*^{-1})$. By \eqref{eq:primitive}, the exact physical primitive equals the clock primitive multiplied by the envelopes, the scalar $\lambda_{r+1}$ and the reciprocal clock speed. Indeed the physical frequency of a term is its clock frequency times $\dd s/\dd t$. Differentiating the envelopes or the reciprocal speed contributes only $O_L(T^{-1})$ to the intensity. This explains why we filtered before applying the envelopes.
+
+There are finitely many stages and rows per family, independently of $L$. For a fixed row in a repeated family the indices $j$ lie in $|j_i|\le C H$ and the lifted cells have width $O(\ell)$ in $x$. At any given $x$, only a bounded number cover it. To see this, there are $O(1)$ possible integers $\pi_0(j)$. Given such an integer, the lowest available place of $j$ is determined modulo $H$, hence has $O(1)$ choices. Subtract its contribution and continue in order. This costs a constant depending on the fixed dimension. The sum of all lifted cell lengths per row is $O(H^d\ell)=O(1)$, and is $O(\ell)$ for a single cell. Thus \eqref{eq:except} applies in relative measure on $[0,T]$ after summing the lifted intervals of one family. The pointwise estimates also hold after this summation. The number of different families will be accounted for next.
+

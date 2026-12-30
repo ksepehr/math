@@ -1,0 +1,112 @@
+\section{Frequency digits and the phase choices}\label{sec:coding}
+
+\subsection{Coordinates and frequency places}
+At depth $r$ let $\cW_r$ contain all the assigned coordinates of that depth in the maximal tree. Different stages, rays, and labels at a depth have distinct coordinates. Give coordinate $w$ the field $\F_{p_w}^2$ with $p_w$ an odd prime. Put the coordinates in depth order, with one extra field $E_r$ following each nonempty depth of assigned coordinates, and a final field at the very end. These extra fields have no assignments. Write $\cR_r$ for the list from depth $r$ on, including the final field and all remaining extra fields. Even a terminal stage uses all its remaining fields. Put
+\[
+                     D_r=\prod_{w\in\cR_r}p_w,\qquad Q=D_0^2.
+\]
+The size of a spatial frequency grid at depth $r$ is thus of order $D_r^2$, apart from its leading coordinates. The temporal field of \eqref{eq:gridpoly} is separate and is never included in $D_r$.
+
+Each field has two integer digits. Within the whole list write $P_i$ for the prime at digit $i$, so a prime occurs twice for its field. For positive velocities $\nu_i$ set
+\begin{equation}\label{eq:vel}
+ \beta_m=\sum_i\frac{\nu_i m_i}{P_i},
+ \qquad
+ \frac{\nu_i}{P_i}=\frac{\zeta\,c_i'}{B_0^i\prod_{j\le i}P_j},\quad
+                           1\le c_i'\le 1.1 .
+\end{equation}
+We choose the same factor $c_i'$ for both digits of each field. It may depend on the family. The scale $\zeta$ tends to zero. Every digit lies in $|m_i|\le R_1P_i$ with a fixed $R_1$ chosen to include \emph{all} the enlarged supports below. Use $B_0>100(1+R_1)$. The first differing integer place dominates the tail of any difference. In particular the minimum spacing in one grid is $\gg\zeta/Q$. The implied constant may depend on the fixed number of digits.
+
+A frequency tuple of a stage at depth $r$ consists of
+\begin{enumerate}
+\item a leading pair $m_w\ne0$ in each $w\in S\subset\cW_{r-1}$ for the child with leading set $S$, and zero on all other earlier fields;
+\item a pair $m_w\not\equiv0\bmod p_w$ in every $w\in\cR_r$.
+\end{enumerate}
+There are no leading digits at the root. Let $m^0$ denote the leading tuple. Nonroot frequencies are supported in $|m_i|\le P_i/8$. The sign of a nonroot $\beta_m$ is determined by $m^0$, so it suffices to synthesize the positive half and add its conjugate. A root harmonic of positive order has positive frequency even with negative $\beta_m$. Its digit range may include several lifts of a single residue. At a fixed time the physical phase from these digits is
+\[
+       e(\beta_m s)=e\left(\sum_i m_i z_i/P_i\right),\qquad z_i=\nu_i s .
+\]
+
+\subsection{The prescribed root primitive}
+Let $S_0(y)=\sum_{1\le|k|\le K_0}a_k^{\rm F} e(ky)$ be the real mean-zero trigonometric polynomial to be used for one of the components. We use translates of $S_0$ on most of the cells. In one spatial digit take a nonnegative interpolation function $I$ which is the convolution of $\ind_{[-1/2,1/2]}$ with a narrow nonnegative even Schwartz function of integral one and smooth compactly supported Fourier transform. Such a smoothing function is obtained by squaring the absolute value of the inverse Fourier transform of a smooth compactly supported even bump, normalizing and rescaling. Then
+\[
+      \sum_{j\in\Z}I(z-j)=1,\qquad
+                 W_0=\widehat I\ \text{is smooth of compact support}.
+\]
+Use the product of these weights in the digits, periodically summing each coordinate with period $P_i$. At an integral grid vector $y$, use the phase value
+\[
+                   \prod_{w\in\cR_0}\chi_{kC_w}(y_w)
+\]
+with integer labels specified shortly. Interpolate separately for every signed harmonic $k$, using exactly the same nonnegative weights. Denote the result at $z_i=\nu_i s$ by $\mathcal I_k(s)$. By \eqref{eq:line} its expansion in $e(\beta_m s)$ has coefficients
+\begin{equation}\label{eq:rootinterp}
+       D_0^{-1}\prod_i W_0(m_i/P_i)
+       \prod_{w\in\cR_0}e\left(\frac{k C_w s(m_w)}{p_w+1}\right),
+\end{equation}
+on the allowed nonzero residue pairs, and zero otherwise. To verify this, each two-dimensional periodic interpolation contributes the factor $p_w^{-2}$ times the two windows and the unnormalized Fourier sum of the phase values, which equals $p_w$ times the displayed phase. Take $R_1$ larger than the support radius of $W_0$ with room for a smooth outer cutoff.
+
+Use the analogous character on the repeated temporal grid. Our prescribed primitive for a component, with constant angle $\gamma_0$, is
+\begin{equation}\label{eq:prescribed}
+ \begin{split}
+ &(g_A*g_B)(j/H)\,\Lambda(u/\ell)\\[-2pt]
+ &\qquad{}\times \sum_{1\le|k|\le K_0}
+ a_k^{\rm F}\,e\big(k(Tf_\pm(u)+\gamma_0)\big)\,
+       \chi_{kC_{\rm t}}(j)\,\mathcal I_k(T\tau_\kappa(u)).
+ \end{split}
+\end{equation}
+Here $\Lambda$ is smooth with values in $[0,1]$, supported in $(-1/2,1/2)$ and equal to one on as large a fixed inner interval as desired. Omit both temporal grid factors for a single cell. Set all $C_w,C_{\rm t}$ equal to one nonzero integer $C_{\rm base}$ for one member of the pair and its negative for the other. The grid angles now cancel within each pair. A punctured origin gives zero for every harmonic. Thus the interpolation is a convex combination of translates of $S_0$ and possibly zero. Its derivative in the modulation clock is $O(\sum_i\nu_i)=O(\zeta)$ since $\sum_{j\in\Z}|I'(z-j)|$ is uniformly bounded and the other weights sum to one.
+
+
+\subsection{Splitting the labels between the two inputs}
+Each stage has labels $C_w=C_w(m^0)$ at the remaining fields and a temporal label $C_{\rm t}=C_{\rm t}(m^0)$ in the repeated case. For this paragraph onward take the root labels to \emph{include} the multiplier $k$ for the chosen positive harmonic. On nonroot bands they will be nonvanishing integral linear forms on the allowed leading tuples. At field $w$ give input $A_i$ the phase
+\[
+                   e\left(C_{w,i}\frac{s(m_w)}{p_w+1}\right)
+\]
+and $B_i$ the complementary phase using $C_w-C_{w,i}$. On the temporal grid use the corresponding coefficients of \eqref{eq:gridpoly}. Row $(M,n)$ has combined coefficient
+\begin{equation}\label{eq:rowphase}
+                 M C_w+\sum_i n_i C_{w,i}
+\end{equation}
+at each field, including the temporal one. We include all admissible rows through degree $2J$ in the nonvanishing conditions to cover products in the square.
+
+\named{An assigned field of this stage}
+For $w=(\text{stage},v,h)$ write $v=(M,n)$ and $g_0=\gcd_i |n_i|>0$. Choose $u'\in\Q^{2J}$ satisfying $M+n\cdot u'=0$ but $M'+n'\cdot u'\ne0$ for every row through degree $2J$ off this ray. The exclusions are finitely many proper affine subspaces of the prescribed hyperplane. Choose $z'\in\Z^{2J}$ with $n\cdot z'=g_0$ and set
+\begin{equation}\label{eq:assigned}
+             C_{w,i}=u_i' C_w+z_i'\frac{p_w+1}{h g_0},
+                 \qquad p_w\equiv-1\bmod h g_0 .
+\end{equation}
+Take $C_{\rm base}$ and every place weight below divisible by a fixed common denominator of all $u'$. On row $lv$ the combined label is $l(p_w+1)/h$, divisible by $p_w+1$ precisely for $h\mid l$. Off the ray, $(M'+n'\cdot u')C_w$ is a nonzero integer of magnitude below $(p_w+1)/(2h g_0)$ by the size choices below. The other term is a multiple of $(p_w+1)/(h g_0)$, so there is no unintended divisibility.
+
+\named{Other current fields}
+Choose a fixed integer vector $d'$ with $M+n\cdot d'\ne0$ for every row through degree $2J$. Set $C_{w,i}=d_i'C_w$ for all other current fields and the extra $E_r$. If $\cW_r$ is empty in the maximal tree, apply this rule also to the final field and to the temporal field when present. All resulting labels are nonzero with magnitude smaller than their respective moduli $p_w+1$ or $q+1$.
+
+
+\named{Deeper fields}
+If $\cW_r$ is nonempty, use the following rule even at a node with no local children. For every $t\in\cR_{r+1}$ and for the temporal label if used, take
+\begin{equation}\label{eq:move}
+             C_{t,i}=d_i'C_t+e_i'\sum_{w\in\cW_r} H_{wt}\cdot m_w .
+\end{equation}
+Here $e'$ is an integer vector with $n\cdot e'\ne0$ for every unbalanced row through degree $2J$. The pairs $H_{wt}$ are positive integer place weights. They may be chosen the same for every deeper $t$. Use the same $H_{wt}$, $e'$ and velocities for both components and all harmonics at the node. Use the actual integer lifts $m_w$ in this formula. Only the line $s(m_w)$ is read modulo $p_w$.
+
+We give the size rule explicitly. Bound $|(M+n\cdot d')C_t|$ over all rows through degree $2J$, leading tuples, and possible base labels by $D_{\rm old}$. Order the individual new places. Require each new weight $H_j'$ to be a multiple of the fixed common denominator and satisfy
+\begin{equation}\label{eq:alias}
+             H_j'>2\left(1+D_{\rm old}
+                  +\sum_{i<j}\lceil R_1 P_i\rceil H_i'\right),
+\end{equation}
+using the digit moduli of the ordered places in the sum. Take the smallest such multiple. This range includes the enlarged root cutoffs, even at spatial aliases outside a centered residue interval. Hence every nonzero tuple in the range has weighted sum of magnitude $>D_{\rm old}$. In \eqref{eq:rowphase} its coefficient is $n\cdot e'$, a nonzero integer for an unbalanced row. For a balanced row the combined label is simply $M C_t\ne0$. All combined labels are smaller in magnitude than their moduli by increasing the later field sizes. The bounds in \eqref{eq:alias} are polynomial in the current and preceding field sizes, with powers independent of $R_1$ and the fixed harmonics.
+
+The additional phase from \eqref{eq:move} has a specific purpose. In the spatial sums perform the Fourier transformations in the deeper coordinates first. On a nonzero grid point $y_t$ of each such field, \eqref{eq:line} replaces the frequency line by its perpendicular line. In temporal coordinates \eqref{eq:gridmult} does the same at the translated index $j$. Thus at row $lv$ of a primitive ray $v=(M,n)$, the dependence on $m_w$ from all these factors is exactly a translation of $z_w$ by the negative of
+\begin{equation}\label{eq:center}
+ Z_{w,l}(y,j)=-p_w l(n\cdot e')
+   \left(\sum_{t\in\cR_{r+1}} H_{wt}\frac{s_t^*(y_t)}{p_t+1}
+             +H_{w{\rm t}}\frac{s_{\rm t}^*(j)}{q+1}\right).
+\end{equation}
+In particular the spatial exponential at that field becomes $e(m_w\cdot(z_w-Z_{w,l})/p_w)$ with the actual integer lift $m_w$. Reducing this lift too early could change the translation. The temporal summand is absent for a single cell. For a repeated cell with $j\equiv0\bmod p_0$, the entire leading term, including its corrections, is taken to be zero. In a deeper noncollapsing field, the transform of the periodic phase at grid index zero vanishes after summing over that field with the other indices fixed. This is the cancellation of the line phases in \eqref{eq:line}. The smooth multiplier is incorporated by interpolation as in Section~\ref{sec:masks}. The origins in active fields are retained by \eqref{eq:collapsed}. The interpolation at real arguments is an ordinary sum of the remaining grid contributions. The smooth interpolation of the spatial variables is justified in Section~\ref{sec:masks}.
+
+In particular the centers \eqref{eq:center} are independent of the initial harmonic, orientation and main phase. This is why two opposite modulations and all the harmonics within a family can use identical corrections for each late row.
+
+\subsection{Inheritance}
+For the child with leading set $S$ attached to $v$ as above, define the new label at each remaining field $t$, including the temporal field, by
+\begin{equation}\label{eq:inherit}
+               C_t(m^0)=L_S(n\cdot e')
+                       \sum_{w\in S} H_{wt}\cdot m_w .
+\end{equation}
+By \eqref{eq:alias} this does not vanish, and it is a multiple of the required denominator. It is an odd function of the leading tuple. The child therefore has exactly the type of prescribed labels used at the start of this section. The balanced Fourier coefficients obtained by conjugation on the negative bands agree with these labels, since negating a nonzero pair leaves its line unchanged. Unbalanced negative bands are always formed as conjugates of the actual positive packets. We will verify \eqref{eq:inherit} by expansion of the positive corrections.
+

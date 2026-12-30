@@ -1,0 +1,139 @@
+\section{The continuous construction and its Fourier coordinates}\label{sec:carriers}
+
+We turn to Proposition~\ref{prop:real}, returning to frequency in cycles. The construction uses a finite sum $G$ of smooth, compactly supported oscillations in $(0,T)$. We set $f=G'$ and $p=b+f$ on the observation interval. Each oscillation will have the form
+\[
+      a(t/T-c)\,e\big(T\phi(t/T-c)\big)
+\]
+or its complex conjugate. We refer to its translate by $c$ in the variable $x=t/T$ as a packet centered at $c$. Only real sums of packets enter $G$.
+
+\subsection{The three tasks}
+There are two kinds of packets. The first are prescribed. We want $B(t)+G(t)$ to resemble a sum of staircases of total slope $b(t)$ on most of the interval. For a phase $y$ increasing by one per step, adding the periodic function $1/2-\{y\}$ to $y$ makes a staircase. Thus we will prescribe copies of a smoothed periodic function at several phases whose sum is $B$. The phases come in pairs, with equal and opposite modulations. This preserves their sum while distributing each oscillation among many frequencies.
+
+The second kind of packet is chosen to perform three tasks simultaneously.
+\begin{enumerate}
+\item Cancel the large terms in the cumulative convolution on the time interval of interest.
+\item Keep the total extra derivative bounded below by a quantity tending to zero, so a small margin in the prescribed density ensures positivity.
+\item Keep the extra primitive small outside a set of vanishing relative length, so that the staircases still control rounding.
+\end{enumerate}
+The added derivatives can be very large on small sets. All the oscillations, including these corrections, must fit in the bands allowed by \eqref{eq:sparse}.
+
+Here is the plan for the proof. We work on one family of cells first. The precise main phases and simultaneous separation of all families are supplied in Section~\ref{sec:packing}. Translations and dilations in Fourier space generate a finite tree of times. Section~\ref{sec:delays} gives the scalar calculation prescribing the desired terms in a square root. Section~\ref{sec:coding} assigns the Fourier phases. Sections~\ref{sec:masks} and~\ref{sec:localization} give the positive corrections and control their primitives. Section~\ref{sec:estimates} checks the cancellation and all size choices. This order will let us make the main phases add up \emph{exactly} at the end.
+
+\subsection{The model and the square root}
+For this calculation extend $b(t)=\sqrt{T/(\pi t)}$ by its formula on the entire positive half-line and by zero elsewhere. We have $b*b=T$ for positive times. Thus the cumulative error of $b+f$, divided by $T$, has Fourier transform
+\begin{equation}\label{eq:fouriererror}
+ \frac{2M_\xi D(\xi)+D(\xi)^2}{2\pi i\xi},\qquad
+ M_\xi=(2\pi i\xi)^{-1/2},\qquad D(\xi)=T^{-1/2}\widehat f(\xi).
+\end{equation}
+Use the principal branch. Indeed the time function is $(2b*G+f*G)/T$, and $T^{-1/2}\widehat b=M_\xi$ by exponential damping and the gamma integral. The formula is valid distributionally, with the quotient at zero interpreted using $\widehat G$. We deal with the integrable singularity at zero in Section~\ref{sec:estimates}.
+
+We want $D/M_\xi$ to be the beginning of the formal series $\sqrt{1+Z}-1$ for a sum $Z$ of inputs located at positive times. The expression \eqref{eq:fouriererror} then contains just $M_\xi^2 Z/(2\pi i\xi)$ and terms arriving after the cutoff. The series may have very large coefficients. Only its time ordering is used. We will make the surviving inputs cheap in squared norm by restricting their bandwidth.
+
+\subsection{Coordinates for time and frequency}
+A family in this construction is one pair of main phases on a specified set of cells. The two phases will share all the auxiliary choices for the tree, including the clocks and their velocities. The cell width is $\ell=\sigma/L$ in $x$, with $\sigma$ small and fixed. We use the following two cases.
+
+\begin{itemize}
+\item In a repeated family, $L=H^D$ for an odd integer $H=p_0 B_1$ with $p_0$ an odd prime. The cell centers are
+\begin{equation}\label{eq:cells}
+ x_0+\ell\pi_0(j),\qquad
+ \pi_0(j)=\sum_{i=1}^{d} H^{a(i)}j_i,\qquad
+ j\in\Z^d,\quad |j_i|<H/2 .
+\end{equation}
+Here $a(i)$ are distinct members of $\{0,\ldots,D-1\}$ and $d\ge2$ is even. Any fixed digits have already been absorbed into $x_0$. The curvature scale is $\kappa=1$.
+\item A single family has just one cell centered at $x_0$, and $\kappa=\theta$ is a small power $L^{-C_1}$. Omit all grid factors in this case and put $\pi_0=0$.
+\end{itemize}
+The symbols $p_0,D$ here denote the grid prime and dimension. The transform $D(\xi)$ in \eqref{eq:fouriererror} always has an argument.
+
+Within a cell let $u$ be $x$ minus its center. Use main phases $T f_+(u)$ and $T f_-(u)$, up to constant angles. The same two functions are used on every repeated cell of this family. On a fixed enlargement of the cell they are smooth and satisfy
+\[
+              f_\pm'\asymp 1,\qquad |f_\pm''|\asymp \kappa .
+\]
+All comparabilities here and below may use the fixed outer parameters. The modulations use the clock $s=T\tau_\kappa(u)$, where $\tau_h(u)=u+h u^2/2$. For the $k$th positive harmonic of either member, the individual frequency components have phases
+\begin{equation}\label{eq:rootphase}
+   T\phi_m(u),\qquad \phi_m(u)=k f_\pm(u)+\beta_m\tau_\kappa(u).
+\end{equation}
+Here $1\le k\le K_0$ with $K_0$ fixed. The subscript $m$ ranges over finite digit vectors, and $\beta_m$ is a linear combination of their entries with small real coefficients. We will specify it below. The largest $|\beta_m|$ tends to zero, so the displayed derivative bounds hold also for $\phi_m$. For correction stages the phases are instead
+\begin{equation}\label{eq:lowphase}
+                   \phi_m(u)=\beta_m\tau_h(u),
+    \qquad h\asymp\kappa,\qquad \beta_m>0 .
+\end{equation}
+Negative frequencies use complex conjugates throughout. Distinct carrier bands, meaning the ranges of the indicated $\phi_m'$ on the necessary enlarged intervals, will be separated. All the times generated from a single $\phi_m$ deliberately use the \emph{same} band.
+
+\subsection{Stationary phase and delayed copies}\label{sec:station}
+For $\xi=\phi_m'(u)$ put
+\[
+    \mathcal L_m(\xi)=u\xi-\phi_m(u),\qquad
+    J_m(u)=e(\sgn(\phi_m'')/8)\,|\phi_m''(u)|^{-1/2}.
+\]
+The normalized transform, divided by $\sqrt T$, of a packet of intensity with amplitude $a(u)$ centered at $c$ is
+\begin{equation}\label{eq:station}
+        J_m(u)a(u)e\big(-T(c\xi+\mathcal L_m(\xi))\big)+O_L(T^{-1})
+\end{equation}
+on its band. The first term extends by zero. We always use smooth amplitudes supported strictly in the enlarged intervals. At fixed $L$ all amplitudes and phase shapes have bounded derivatives at every required order, uniformly in $T$, allowing scalar factors of modulus one. Off the enlarged band the transform is $O_{L,N}(T^{-N}(1+|\xi|)^{-N})$ for each fixed $N$, by integration by parts.
+
+For clarity, \eqref{eq:station} is the one-dimensional stationary phase formula. In a fixed small neighborhood of a critical point $u$, put
+\[
+ z=\sgn(v-u)\sqrt{2|\phi_m(v)-\phi_m(u)-\xi(v-u)|}.
+\]
+The change is smooth there with derivative $|\phi_m''(u)|^{1/2}$ at $u$ and gives phase $\pm z^2/2$ after subtracting the constant. The Fourier transform of $e(\pm Tz^2/2)$ is $T^{-1/2}e(\pm1/8)e(\mp \xi^2/(2T))$, by the Gaussian integral with damping. Applying this identity to the smooth localized amplitude and replacing the last factor by 1 costs $O_L(T^{-3/2})$ before the normalizing factor $\sqrt T$, by the finite second absolute moment of its Fourier transform. The complementary integral has no critical point. Compactness of the enlarged interval and the support margin give the uniform estimate, including when the critical point is outside the support.
+
+Replacing the action $\mathcal L_m$ by $\rho\mathcal L_m$ for $\rho>0$ realizes phase $\rho\phi_m(v/\rho)$ at physical displacement $v=x-c$. Its Jacobian is $\sqrt\rho\,J_m(v/\rho)$. In particular the modulating phase has clock
+\begin{equation}\label{eq:clock}
+       T\rho\tau_h(v/\rho)=T\tau_{h/\rho}(v).
+\end{equation}
+The dependence on the entire digit vector is still linear. This lets us sum over the digits \emph{in time} after forming products in frequency. We implement every desired intensity amplitude $a(v)$ by using as its exact primitive the packet
+\begin{equation}\label{eq:primitive}
+          \frac{a(v)}{2\pi i\phi_m'(v/\rho)}
+                           e\big(T\rho\phi_m(v/\rho)\big).
+\end{equation}
+The derivative has the desired amplitude plus $O_L(T^{-1})$, with the same oscillation. Equivalently, \eqref{eq:station} for a prescribed primitive uses $2\pi i\xi$ times its amplitude for the leading intensity transform. No constant tails are introduced.
+
+
+\subsection{A Fourier identity on lines}
+We use the two-dimensional vector space over a finite field of order $q$. Fix a nontrivial additive character via the field trace to the prime field. Label the $q+1$ lines through the origin by $0,\ldots,q$ in any order. Write $s(m)$ for the label of the line through $m\ne0$ and $s^*(j)$ for that perpendicular to $j\ne0$. For an integer $C$ define $\chi_C(j)=e(C s^*(j)/(q+1))$ off the origin and $\chi_C(0)=0$. If $q+1\nmid C$, then
+\begin{equation}\label{eq:line}
+   \frac1q\sum_{m\ne0} e\left(\frac{C s(m)}{q+1}\right)
+                \psi(m\cdot j)=\chi_C(j).
+\end{equation}
+Here $\psi$ is the additive character. On each punctured line the inner character sums to $q-1$ if it is trivial there, and to $-1$ otherwise. For $j\ne0$ exactly one line is perpendicular. The $q+1$ line phases sum to zero. These facts prove \eqref{eq:line}, including at $j=0$. The same identity holds with the negative sign in the additive character. If instead $q+1\mid C$, the left side equals
+\begin{equation}\label{eq:collapsed}
+                         q\ind_{\{j=0\}}-1/q .
+\end{equation}
+The change from amplitude one to concentration at a single point will be used at specific delayed times.
+
+\subsection{Translating many cells at once}
+In \eqref{eq:cells} set $q=p_0^{d/2}$, identify the $d$ base-field coordinates with two extension-field coordinates, and choose dual bases on the two sides. This is possible by nondegeneracy of the trace pairing. The additive characters in \eqref{eq:line} are then $e(m\cdot j/p_0)$. For smooth compactly supported $g$ on $\R^d$, let
+\begin{align}
+ A_g&=H^d/q,\qquad
+ \cP_{C,g}(z)=A_g^{-1}\sum_{j\in\Z^d}g(j/H)\chi_C(j)e(-j\cdot z).
+ \label{eq:gridpoly}
+\end{align}
+The normalization $A_g$ is common to every envelope $g$ on this grid. For $q+1\nmid C$, Poisson summation and \eqref{eq:line} give
+\begin{equation}\label{eq:poisson}
+ \cP_{C,g}(z)=\sum_{\substack{m\in\Z^d\\m\not\equiv0\bmod p_0}}
+     e\left(\frac{C s(m)}{q+1}\right)\widehat g\big(H(z-m/p_0)\big).
+\end{equation}
+All line labels here are taken on residue vectors. As $H/p_0=B_1$ grows, all but a nearest lattice point contribute $O_N(B_1^{-N})$ for each fixed $N$, uniformly in the continuous variable $z$ and the line label coefficient. This follows by summing a Schwartz bound of order greater than $N+d$. It remains true at ties and if the nearest term has been omitted. The functions are uniformly bounded. For any fixed number of factors we have
+\begin{equation}\label{eq:gridmult}
+ \prod_{i=1}^{b_1}\cP_{C_i,g_i}(z)
+   =\cP_{\sum C_i,\,g_1*\cdots*g_{b_1}}(z)+O_N(B_1^{-N})
+\end{equation}
+provided none of the $C_i$ and not their sum is divisible by $q+1$. To see this, keep just the common nearest term in \eqref{eq:poisson}. Its phases add and its amplitudes multiply. The convolution in \eqref{eq:gridmult} is on $\R^d$.
+
+We use $z_i=T\ell H^{a(i)}\xi$. No independence of these coordinates is required. Expanding \eqref{eq:gridpoly} translates a packet by $\ell\pi_0(j)$ in $x$. Convolutions enlarge the support to a box $|j_i|\le C_*H$ with a fixed $C_*$. For a fixed projected integer, in increasing order of the exponents $a(i)$ the next digit has a prescribed residue modulo $H$. Thus projection has multiplicity at most $(2C_*+2)^d$, including all carries. At a given time, packets of width $O(\ell)$ have bounded overlap with a constant allowed to depend on $d$. Importantly,
+\[
+                   |\pi_0(j)|\le 2C_*H^D
+\]
+with no dimension factor. In the single-cell case set $A_g=1$ and omit $\cP$, $g$, and the line on the temporal grid from all formulas.
+
+We shall use the effective factor
+\begin{equation}\label{eq:gain}
+                       A_*=\frac{A_g}{\sqrt\kappa}.
+\end{equation}
+In both \eqref{eq:rootphase} and \eqref{eq:lowphase}, $\sqrt{\kappa}\,J_m/M_\xi$ and its reciprocal have bounded magnitude. On low bands this uses $\phi'_m\asymp\beta_m$ and $\phi_m''\asymp\kappa\beta_m$. A Fourier coefficient of $D/M_\xi$ multiplying a translated action $\cP_{C,g}(z)e(-T(c\xi+\rho\mathcal L_m(\xi)))$ therefore costs physical amplitude of its own size times $O(1/A_*)$ at each lifted $j$. More precisely the factor is
+\begin{equation}\label{eq:inversefactor}
+        \frac{g(j/H)\chi_C(j)}{A_g\sqrt\rho}\frac{M_\xi}{J_m(u)},
+        \qquad u=\frac{x-c-\ell\pi_0(j)}{\rho},\quad \xi=\phi_m'(u).
+\end{equation}
+For a single cell take the numerator to be 1. Here $c$ denotes the actual packet center before the grid translation. For a delay $\rho$ applied to a stage of center $c_{\rm stage}$, the $c$ in \eqref{eq:inversefactor} is $\rho c_{\rm stage}$.
+

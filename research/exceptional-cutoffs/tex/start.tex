@@ -1,0 +1,99 @@
+\begin{center}
+{\small\sffamily\bfseries\color{ocean} RESEARCH PREPRINT\quad / \quad v1\quad / \quad 30 DECEMBER 2026}\\[13pt]
+{\LARGE\bfseries Small mean squares at exceptional cutoffs\\[4pt]
+in the binary Erd\H{o}s--Fuchs problem}\\[13pt]
+{\normalsize Research directed by \textbf{Sepehr Karimi}\quad\href{https://github.com/ksepehr}{\texttt{@ksepehr}}}\\[4pt]
+{\small Mathematics, partial Lean formalization and manuscript by OpenAI Codex (GPT-6.3 Astra)}
+\end{center}
+
+\begin{abstract}
+We propose a counterexample to Chen and Tang's Conjecture 1.5 for ordered pairs. For one fixed set of integers, the mean square of the error in the cumulative pair count up to $X$ can be arbitrarily small compared with $\sqrt X$ along a sequence of cutoffs. The same set would answer Montgomery and Vaughan's unweighted increment question. The counting function can stay within any prescribed divergent error of $2\sqrt{x/\pi}$. We give a converse ruling out even a bounded root mean square counting error along these cutoffs. The construction combines a delayed square root in frequency space with a rounding argument that suppresses fluctuations in narrow bands.
+\end{abstract}
+
+\medskip
+\noindent{\footnotesize\sffamily\color{ocean}\textbf{Status}\quad
+Proposed proof. Lean checks selected finite sums. No human peer review is claimed.}
+\medskip
+
+\section{The question and the construction}\label{sec:start}
+For a set $A\subseteq\Z_{\ge0}$ let
+\[
+ A(x)=\#\{a\in A:a\le x\},\qquad
+ R_A(x)=\#\{(a,b)\in A^2:a+b\le x\}.
+\]
+Both orders of unequal summands count, and the diagonal counts once.
+For a fixed $c>0$ put
+\[
+ \cE_{A,c}(X)=X^{-3/2}\int_0^X |R_A(t)-ct|^2\dd t .
+\]
+In their generalization of the circle problem, Chen and Tang~\cite[Conj.~1.5]{CT} ask for a strictly positive lower bound at all sufficiently large cutoffs, allowing the constant to depend on the sequence and on $c$. Their question includes repetitions and higher numbers of summands. A set with $c=1$ and two summands suffices to test the assertion.
+
+\begin{theorem}\label{thm:main}
+For every $G:[0,\infty)\to(0,\infty)$ tending to infinity there exists an infinite set $A\subseteq\Z_{\ge0}$ such that
+\[
+ \liminf_{X\to\infty}\cE_{A,1}(X)=0,\qquad
+ \left|A(x)-2\sqrt{x/\pi}\right|\le G(x)\quad\text{for all sufficiently large }x .
+\]
+The set can also be required to satisfy $R_A(x)=x+o(x)$.
+\end{theorem}
+
+Chen and Tang's Theorem~1.2 gives a positive lower bound along an unbounded sequence of cutoffs. Yan~\cite[Cor.~1.3 and the remark on p.~3]{Yan} obtains a bound of order $(\log X)^{-3/2}$ for the normalized quantity in the binary case and settles the conjecture for three or more summands. His Corollary~1.4 further controls the logarithmic density of the exceptional cutoffs. Our cutoffs may be arbitrarily far apart. By Chen and Tang's lower bound, the normalized mean square has positive limsup.
+
+In fact no set in Theorem~\ref{thm:main} can have $R_A(n)-n=O(n^{1/4})$ for all large $n$. Indeed $R_{A+1}(n+2)=R_A(n)$, so that bound would apply also to $A+1$. By Dai and Pan~\cite[Thm.~1.1]{DP} and translation back, $|R_A(n)-n|\ge\delta n^{1/4}$ on a set of positive lower density for some $\delta>0$, reducing the constant to absorb the shift. For small fixed $\eta>0$ this gives at least $\eta N$ such terms in $[\eta N,N]$ for every large $N$. Hence $\sum_{n\le N}(R_A(n)-n)^2\gg_A N^{3/2}$, contradicting the integral conclusion by the comparison below with $N=\lfloor X\rfloor-1$.
+
+\begin{corollary}\label{cor:MV}
+The uniform estimate proposed by Montgomery and Vaughan~\cite[p.~332, (6)]{MV} fails. More precisely, set $E(n)=R_A(n)-n$ for $n\ge0$ and $E(n)=0$ otherwise. There are integers $N$ tending to infinity along which, for every fixed $\sigma>0$ and $H=\lfloor\sigma\sqrt N\rfloor$,
+\[
+       \sum_{n=0}^N (E(n)-E(n-H))^2=o(HN).
+\]
+\end{corollary}
+\begin{proof}
+Use integer endpoints $X=N+1$ from the proof below. Constancy of $R_A$ on $[n,n+1)$ gives
+\[
+ E(n)^2\le 2\int_n^{n+1}|R_A(t)-t|^2\dd t+2.
+\]
+The increment sum is bounded by $4\sum_{n=0}^N E(n)^2=o(N^{3/2})$. One may take $\sigma$ smaller than any proposed positive range constant.
+\end{proof}
+This leaves intact their geometrically weighted theorem. We do not settle their separate question about the prefix maximum following (5). Their sequence may contain zero. Our construction may start with an empty prefix through zero.
+
+The counting bound in Theorem~\ref{thm:main} admits a qualitative converse. Section~\ref{sec:converse} proves that the root mean square discrepancy of $A(t)$ from $2\sqrt{t/\pi}$ must tend to infinity along any sequence of cutoffs where $\cE_{A,1}$ tends to zero. Its proof is independent of the construction.
+
+\subsection{Why a construction at one cutoff might work}
+On a continuous half-line the density $1/\sqrt{\pi x}$ has convolution square identically one. At a cutoff $N=T^2$ it is convenient to change to physical time $t=x/T$. The corresponding primitive and density are
+\[
+       B(t)=2\sqrt{Tt/\pi},\qquad b(t)=\sqrt{T/(\pi t)} .
+\]
+The interval of interest is now $[0,T]$, with order one mass per unit near its right end. To round $b$ to atoms, one might split it into unit masses and draw one point from each. The rounding noise on the scale of a single bin is then large enough to cost the whole target error. We will first change the density so that its primitive is usually close to an integer.
+
+The obstruction is the same convolution that we want to control. A small periodic change in the primitive can produce a large term when its derivative is convolved with itself. The construction uses disjoint narrow frequency intervals. Within each interval, one can specify a desired change at a given time as the product of two smaller changes at earlier times. A truncated square root cancels the unwanted products in the pair count. The terms that grow towards the right can be moved onto thin sets by a finite Fourier calculation. Further terms, positive there and small on the negative side everywhere, protect the sign of the density. These corrections in turn create larger terms, but only at strictly later times. The fixed cutoff makes this a finite recursion.
+
+The cost of sign correction is that a small rounding error can interact with a very large Fourier coefficient of the resulting density. These coefficients occur in bands of small total width. To round safely we reserve a few whole atoms in long blocks and couple all the choices by a martingale. It preserves the exact one-point laws while reducing variance sharply in the dangerous bands. Additional moment constraints on shorter intervals handle the square-root singularity of the model transform at frequency zero.
+
+\subsection{Conventions and order of the limits}
+Write $e(u)=\exp(2\pi i u)$ and $\widehat f(\xi)=\int f(t)e(-t\xi)\dd t$. Integrals without domains are over $\R$. Functions and measures on a bounded interval are extended by zero when convolved. Cumulative counts include the upper endpoint. We write $\|\cdot\|_2$ for the ordinary, unnormalized $L^2$ norm. Integer lattice frequencies in the finite Fourier argument are in cycles, as are the frequencies in the rounding lemma.
+
+Throughout, fix a small tolerance first. Several integers, including a dimension, are allowed to depend on the tolerance. A second parameter $L$ then tends to infinity along specifically chosen values. Only after fixing it do we take $T$ large. An error denoted $o_L(1)+o_T(1)$ tends to zero in that order, meaning that its absolute value has zero iterated upper limit $\limsup_L\limsup_T$. Constants in the $T$ limit may depend on $L$. No rate relating these two limits is required. Density bounds are understood almost everywhere. In Section~\ref{sec:rounding} we temporarily use angular frequency, and choose a finite mesh after fixing $L$ and $T$. No limiting stochastic process is needed to produce the set.
+
+
+\subsection*{Guide to the proof}
+\noindent Proposition~\ref{prop:real} and Lemma~\ref{lem:round} can be checked separately. The converse is independent of both.
+
+\medskip
+\noindent\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}p{0.71\linewidth}r@{}}
+\textbf{\color{ocean}Section}&\textbf{\color{ocean}Question}&\textbf{\color{ocean}Page}\\[4pt]
+\ref{sec:criterion}&How does a construction at one cutoff produce a single set for infinitely many cutoffs?&\pageref{sec:criterion}\\[4pt]
+\ref{sec:rounding}&How can a density be rounded to unit atoms while keeping the convolution error small?&\pageref{sec:rounding}\\[4pt]
+\ref{sec:carriers}--\ref{sec:delays}&How does a square root on a frequency interval prescribe terms at different times?&\pageref{sec:carriers}\\[4pt]
+\ref{sec:coding}--\ref{sec:localization}&How do the finite fields concentrate the unwanted terms? How do the corrections protect positivity without spoiling rounding?&\pageref{sec:coding}\\[4pt]
+\ref{sec:estimates}&How small is the surviving convolution error, and in what order are the sizes chosen?&\pageref{sec:estimates}\\[4pt]
+\ref{sec:packing}--\ref{sec:assembly}&How do the main phases add up exactly, and how close is the resulting primitive to integers?&\pageref{sec:packing}\\[4pt]
+\ref{sec:converse}&Why is some divergence of the counting error necessary?&\pageref{sec:converse}
+\end{tabular*}
+
+\named{Three time scales}
+For a cutoff $N=T^2$, physical time $t$ runs to $T$ and the fraction $x=t/T$ runs to one. A primary interval of fixed length $\sigma$ in $x$ has $L$ cells of width $\ell=\sigma/L$. Each lasts $T\ell$ units of physical time, enough for many oscillations.
+
+\named{Where the cutoff matters}
+Terms arriving after $x=1$ have no stationary point on the observed interval. Farther out they can be large and can contribute to lower bounds for integrals with exponential weights.
+\newpage
+

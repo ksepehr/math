@@ -1,0 +1,177 @@
+\section{Why the counting error must grow}\label{sec:converse}
+
+We give a converse which does not use the construction. It yields a threshold for the counting estimate in Theorem~\ref{thm:main}. For the counting measure of any locally finite sequence of nonnegative real numbers, repetitions allowed, put
+\[
+   C_X=\left(\frac1X\int_0^X
+             \left|A(y)-2\sqrt{y/\pi}\right|^2\dd y\right)^{1/2}.
+\]
+Counts of pairs use ordered indices. In the following result all constants are absolute.
+
+\begin{theorem}\label{thm:converse}
+For all sufficiently large $X$,
+\begin{equation}\label{eq:converse}
+       \cE_{A,1}(X)\gg \big(\log(2+C_X)\big)^{-3/2}.
+\end{equation}
+In particular if $\cE_{A,1}(X)$ tends to zero on a subsequence, then $C_X$ tends to infinity on that subsequence.
+\end{theorem}
+
+The idea is to test a smooth version of the density at a scale where it has many holes. We need an upper bound for its squared difference from the model. The square of a complex transform does not determine the sign of its square root. We will integrate the only term sensitive to that sign against Poisson kernels, reducing it to positive real Laplace transforms.
+
+\subsection{Rescaling and a positive extension}
+Put $X=T^2$, $C=C_X$ and $e_*=\sqrt{\cE_{A,1}(X)}$. On $[0,T]$ let $\mu$ be the counting measure of the rescaled points $a/T$, and write
+\[
+ U(t)=\mu([0,t])-B(t),\qquad
+ H(t)=T^{-1}\big((\mu*\mu)([0,t])-Tt\big).
+\]
+Then $\int_0^T |U|^2=C^2T$ and $\int_0^T|H|^2=e_*^2$. Choose $t_*\in[T/2,3T/4]$ with $|U(t_*)|\le 2C$. Keep $\mu$ through this point and continue with the density $b$ thereafter, using the same notation for the new measure and the functions it defines. The function $U$ is constant beyond $t_*$. We will use the old bound on $H$ only through $T/2$.
+
+For $\Re z>0$ write $\widetilde h(z)$ for the Laplace transform of a function or measure. Put
+\[
+   M(z)=z^{-1/2},\qquad D(z)=\frac{\widetilde\mu(z)}{\sqrt T}-M(z)
+                      =\frac{z\widetilde U(z)}{\sqrt T}.
+\]
+The function $D$ is the transform of a finite signed measure of compact support divided by $\sqrt T$, hence is bounded on the right half-plane for each fixed instance. We have
+\begin{equation}\label{eq:Lapidentity}
+       z\widetilde H(z)=2M(z)D(z)+D(z)^2 .
+\end{equation}
+For real $v>0$, $\widetilde\mu(v)\ge0$, so
+\begin{equation}\label{eq:realsign}
+             \sqrt v\,|D(v)|\le v^2|\widetilde H(v)|.
+\end{equation}
+In fact $2M(v)+D(v)\ge M(v)$.
+
+Take $\lambda=A_0\log(2+C)$ with $A_0$ a large absolute constant, and put
+\[
+                      s=\lambda/T,\qquad a=\sqrt\lambda .
+\]
+We may assume $\lambda\le T^{2/3}$. Otherwise the distance from $y$ to the nearest integer, a lower bound for $|R_A(y)-y|$, already gives $e_*^2\gg1/T\ge\lambda^{-3/2}$. Thus $0<s<a/2$ for all large $T$. We may assume also $e_*\le1$.
+
+\subsection{The Poisson weight}
+In the next estimates $z=s+i\omega$ and Fourier integrals use $\dd\omega/(2\pi)$. Define
+\[
+ W(\omega)=\frac{|z|}{a^2}\int_s^a
+       \left(\frac{1}{u^2+\omega^2}-\frac{1}{4a^2+\omega^2}\right)\dd u,
+ \qquad V_s(\omega)=\frac{\sqrt{a|z|}}{(a+|\omega|)^2}.
+\]
+The weights satisfy
+\begin{equation}\label{eq:Pweight}
+              W(\omega)\asymp\frac{a}{(a+|\omega|)^3},
+              \qquad |z|W(\omega)\ll V_s(\omega).
+\end{equation}
+Indeed the difference in the integrand is comparable to
+$a^2/((u^2+\omega^2)(a^2+\omega^2))$. For $|\omega|\le a$, the integral of $(u^2+\omega^2)^{-1}$ from $s$ to $a$ is comparable to $1/(s+|\omega|)$ since $s<a/2$. Above $a$ it is comparable to $a/\omega^2$.
+
+We claim
+\begin{equation}\label{eq:Pupper}
+   I:=\int W(\omega)|D(z)|^2\frac{\dd\omega}{2\pi}
+            \ll\int V_s(\omega)|\widetilde H(z)|\dd\omega .
+\end{equation}
+By \eqref{eq:Lapidentity},
+\[
+        |D|^2+2\Re(D\overline M)=\Re\big(\overline D(D+2M)\big)
+                     \le |z\widetilde H|.
+\]
+By \eqref{eq:Pweight} it remains to bound the integral with weight $W$ of $D\overline M$. Since $|z|\overline M=\sqrt z$, this integral is
+\begin{equation}\label{eq:Poissondiff}
+ \frac{1}{2a^2}\int_s^a
+      \left(\frac{\sqrt{s+u}\,D(s+u)}{u}
+       -\frac{\sqrt{s+2a}\,D(s+2a)}{2a}\right)\dd u .
+\end{equation}
+We used the half-plane Poisson formula with boundary $\Re z=s$. For any analytic $F$ there of growth $O(1+|z|^{1/2})$ on the closed half-plane,
+\[
+              F(s+u)=\frac1\pi\int
+                     \frac{u F(s+i\omega)}{u^2+\omega^2}\dd\omega .
+\]
+This follows by closing the contour to the right, where the semicircle contributes $o(1)$. The growth condition holds for $\sqrt z\,D(z)$ and for $\sqrt z\,\widetilde H(z)$ by \eqref{eq:Lapidentity}. All integrals used for \eqref{eq:Poissondiff} converge absolutely.
+
+For $u\ge s$ use \eqref{eq:realsign} at $v=s+u$ and apply the same Poisson formula to $\sqrt z\,\widetilde H(z)$. We get
+\[
+ \frac{\sqrt{s+u}\,|D(s+u)|}{u}
+  \ll \sqrt u\int \frac{u}{u^2+\omega^2}
+                  \sqrt{|z|}\,|\widetilde H(z)|\dd\omega .
+\]
+Now $\int_s^a u^{3/2}/(u^2+\omega^2)\dd u\ll\sqrt a(1+|\omega|/a)^{-2}$, by considering $|\omega|$ above and below $a$. The same bound holds for the integrand evaluated at $2a$ multiplied by the interval length. Substituting proves \eqref{eq:Pupper}.
+
+
+\subsection{Estimating the unobserved part}
+Take a smooth $\psi$ on $\R$, zero on $(-\infty,1/4]$, equal to one on $[1/2,\infty)$ and between zero and one elsewhere. Split $H$ by the cutoffs $1-\psi(t/T)$ and $\psi(t/T)$. The first part on the right of \eqref{eq:Pupper} is at most $O(e_*/\sqrt a)$ by Plancherel and $\|V_s\|_2\ll a^{-1/2}$.
+
+For the second part write the damped function as the product
+\[
+      \big(e^{-st/2}\psi(t/T)\big)\big(e^{-st/2}H(t)\big).
+\]
+Let $\Psi$ denote the angular Fourier transform of the first factor. Then for some absolute $\delta>0$,
+\[
+        \int |\Psi(v)|(1+|v|/s)^3\dd v\ll e^{-\delta\lambda}.
+\]
+Indeed after scaling $y=st$ the function is $e^{-y/2}\psi(y/\lambda)$, supported in $y\ge\lambda/4$, and its first six derivatives and itself have $L^1$ norms $O(e^{-\lambda/8})$ for $\lambda\ge1$. Use integration by parts. Since
+$V_s(\eta+v)\ll(1+|v|/s)^3 V_{s/2}(\eta)$, convolution bounds the remaining contribution by
+\begin{equation}\label{eq:tail}
+           O(e^{-\delta\lambda})
+                  \int V_{s/2}(\eta)|\widetilde H(s/2+i\eta)|\dd\eta.
+\end{equation}
+At $z'=s/2+i\eta$, \eqref{eq:Lapidentity} gives
+\[
+              \widetilde H(z')=
+          2M(z')\frac{\widetilde U(z')}{\sqrt T}
+                      + z'\frac{\widetilde U(z')^2}{T}.
+\]
+The $L^2(\dd\eta)$ norm of $\widetilde U(z')/\sqrt T$ is $O(C)$ by Plancherel, the bound through $t_*$ and the constant extension. Moreover $\|V_{s/2} M\|_2\ll a^{-1}$ and $\|V_{s/2} z'\|_\infty\ll1$. Thus \eqref{eq:tail} costs at most $O(e^{-\delta\lambda}(C/a+C^2))$. We have shown
+\begin{equation}\label{eq:pu2}
+          I\ll e_* a^{-1/2}+e^{-\delta\lambda}(C/a+C^2).
+\end{equation}
+
+
+\subsection{The holes at the test scale}
+For large $\lambda$, $5T/\lambda\le T/2$. We have
+\[
+                    \mu([0,2T/\lambda])\ll T/\sqrt\lambda .
+\]
+Indeed for $4T/\lambda\le t\le 5T/\lambda$ the cumulative pair count is at least the square of this mass. Its average there is at most $5T^2/\lambda+T e_*\sqrt{\lambda/T}$ by Cauchy--Schwarz. This suffices since $e_*\le1$ and $\lambda\le T^{2/3}$.
+
+Take a nonzero smooth nonnegative function $g$ supported inside $[0,c_0]$ for a sufficiently small absolute $c_0>0$, and put $g_a(t)=g(at)$. We have $|\widetilde g_a(z)|^2\ll W(\omega)$ by scaling and two integrations by parts, using $s<a/2$ and \eqref{eq:Pweight}. Hence Plancherel gives
+\[
+       I\gg \frac1T\int_0^\infty e^{-2st}
+                  |g_a*(\mu-b)(t)|^2\dd t .
+\]
+On $[T/\lambda,2T/\lambda]$ the damping is bounded below. The union of the windows of length $c_0/a$ starting at the atoms of $\mu$ through $2T/\lambda$ has length $O(c_0T/\lambda)$ by the mass estimate. Choose $c_0$ so this is at most half the interval length. At every remaining point $g_a*\mu=0$, whereas $g_a*b\gg1$ since $b\gg\sqrt\lambda=a$ throughout the contributing interval and $\int g_a=(\int g)/a$. For large $T$ those intervals stay in positive time. It follows that $I\gg1/\lambda$.
+
+Choose the absolute $A_0$ in $\lambda=A_0\log(2+C)$ large enough to absorb the second term of \eqref{eq:pu2} into this last bound, uniformly in $C\ge0$. We obtain $e_*\gg a^{-3/2}$, which proves Theorem~\ref{thm:converse}.\hfill$\square$
+
+For a slope $c>0$, dilation of every point by $c$ and of $X$ to $cX$ gives the corresponding lower bound for $\cE_{A,c}(X)$ with $2\sqrt{cy/\pi}$ in the definition of $C_X$ and a constant depending on $c$.
+
+
+\subsection{An example with bounded counting discrepancy}
+For comparison consider $\kappa=\pi/4$, $y_j=\kappa(j+1/2)^2$ for $j\ge0$, and the set
+\[
+                         A=\{\lfloor y_j\rfloor:j\ge0\}.
+\]
+The gaps of the $y_j$ exceed one, so the integers are distinct. We have $A(t)=2\sqrt{t/\pi}+O(1)$. In this case
+\[
+                     \cE_{A,1}(X)\asymp 1
+\]
+for every large $X$. Theorem~\ref{thm:converse} gives the lower bound.
+
+For the upper bound write $D_2(u)$ for the number of lattice points $(a,b)\in\Z^2$ with $a^2+b^2\le u$. The ordered count $R_y$ for the unrounded points satisfies
+\[
+                4R_y(t)=D_2(2t/\kappa)-D_2(t/\kappa).
+\]
+In fact taking both signs gives the odd-odd points of squared norm at most $4t/\kappa$. The map $(a,b)\mapsto((a+b)/2,(a-b)/2)$ sends these bijectively to points of opposite parity and halves squared norms. Points with equal parity in the smaller disk are the image of all the lattice points of squared norm at most $t/\kappa$ under $(a,b)\mapsto(a+b,a-b)$. This gives the formula. The classical circle mean square recalled in \cite[p.~279, (1.2)]{CT} bounds $\int_0^X |D_2(t)-\pi t|^2\dd t$ by $O(X^{3/2})$. The same upper bound follows for the integral of $|R_y(t)-t|^2$. Finally $R_y(t)\le R_A(t)\le R_y(t+2)$, which transfers it to the set.
+
+\named{Related constructions}
+Ruzsa~\cite{R} samples one point in each of a sequence of intervals. Yang and Zhao~\cite{YZ} correlate positions in neighboring bins. Their bounds apply globally with logarithmic factors. In Section~\ref{sec:rounding} we impose many simultaneous linear constraints on a coupling. For the use of protected directions and for covariance bounds in discrepancy theory, compare Lovett and Meka~\cite{LM}, Bansal and Garg~\cite{BG} and Bansal~\cite{Ban}.
+
+For unequal positive integer weights, the manuscripts~\cite{Unequal} also use frequency separation, corrections of a primitive and rounding. Their separation uses the different dilations of the two factors. Here both factors in the convolution are the same, and the construction uses the freedom to place terms after a chosen cutoff.
+
+Garc\'ia-Arg\"uelles~\cite[pp.~1--4, 7--8]{GA} studies unordered pairs including zero and omitting $(0,0)$, and extends the exponentially weighted inverse estimate to labelled pairs. Lemma~2.1 there also resolves a square-root ambiguity by testing at positive real arguments, using geometric kernels in the disk. Here the weight and extension of the measure must accommodate a sharp cutoff. The same paper~\cite[pp.~4 and 21, reference 17]{GA} reports an unpublished sharp-cutoff lower bound using local close pairs. Its exact hypotheses and conclusion are unclear. We make no priority claim for this converse.
+
+\named{Relation to the prefix problem}
+Our companion preprint \emph{Small prefix maxima for binary additive representations} uses the same delayed square root and finite-field masks. Sections~4--8 here and Sections~25--29 there share substantial parts of the argument and text, including the localization proof. Its stronger control of the pair error, if valid, already gives the mean-square and increment counterexamples. The present construction additionally allows any divergent counting-error allowance and yields $R_A(x)=x+o(x)$. Its proof does not use the prefix theorem. The converse is independent of both constructions.
+
+\named{Contributions and verification}
+Sepehr Karimi directed this research.
+OpenAI Codex (GPT-6.3 Astra) developed the mathematical argument, wrote the Lean files,
+drafted the manuscript and conducted the internal AI reviews and literature searches.
+The Lean file \texttt{Line.lean} checks selected finite-field line sums and phase identities under their stated hypotheses.
+The construction and the probabilistic estimates require mathematical review.
+These checks do not establish priority or substitute for independent review.

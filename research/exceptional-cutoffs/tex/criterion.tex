@@ -1,0 +1,90 @@
+\section{Reduction to positive densities}\label{sec:criterion}
+
+Here are the two ingredients. In both, $P(t)=\int_0^t p(u)\dd u$ and $p$ is a nonnegative integrable density on $[0,T]$. The notation $O_L(1)$ permits dependence on all the parameters chosen before $T$.
+
+\begin{proposition}[Continuous construction]\label{prop:real}
+Fix $0<\ep<1/100$. There exist positive constants $a,K,C$, arbitrarily large integers $L$ and, for all sufficiently large integers $T$ depending on $L$, densities $p$ with the following properties.
+\begin{enumerate}
+\item $p\ge \ep/100$, every interval of length $200$ in $[0,T]$ has mass at least one, and
+\[
+ \sup_{0\le t\le T}|P(t)-B(t)|=O_L(1).
+\]
+For some $\delta_L>0$ independent of $T$, $P=B$ on $[0,\delta_L T]$ and on $[(1-\delta_L)T,T]$.
+\item With an absolute implied constant,
+\[
+ \frac1T\int_0^T\dist(P(t),\Z)\dd t\ll \ep .
+\]
+\item There is a union $\Gamma$ of at most $L^C$ intervals in $[-K,K]$ of total length at most $L^{-a}$ such that
+\begin{equation}\label{eq:sparse}
+ |\widehat p(\xi)|\le 10\sqrt T
+       \left(\min\{\sqrt T,|\xi|^{-1/2}\}+L^C\ind_\Gamma(\xi)\right).
+\end{equation}
+\item The cumulative convolution error satisfies
+\begin{equation}\label{eq:real}
+ \frac1{T^2}\int_0^T\left|\int_0^t(p*p)(u)\dd u-Tt\right|^2\dd t
+                   =o_L(1)+o_T(1).
+\end{equation}
+\end{enumerate}
+\end{proposition}
+
+The proof occupies Sections~\ref{sec:carriers}--\ref{sec:assembly}. We state the rounding step separately to emphasize that the constants in its main term are independent of the frequency parameters.
+
+\begin{lemma}[Rounding]\label{lem:round}
+Fix $0<c\le1/10$, $0<\eta<1/10$, and $a,K,C>0$. Suppose that $p\ge c$, $\int p\le2T$, and \eqref{eq:sparse} holds for bands as in Proposition~\ref{prop:real}. In order from the left, split $p$ into consecutive bins of mass one. Let $Y_i$ have density $p$ on the $i$th full bin, omitting any incomplete last bin. Suppose
+\[
+                 \frac1T\sum_i\Var Y_i\le\eta.
+\]
+There is a sum $\nu$ of unit point masses on $[0,T]$ with
+\[
+    |\nu([0,t])-P(t)|\le 8\quad(0\le t\le T)
+\]
+and
+\begin{equation}\label{eq:rounded}
+  \frac1{T^2}\int_0^T|(\nu*\nu-p*p)([0,t])|^2\dd t
+       \ll \sqrt\eta+\eta(1+|\log(c\eta)|)+o_L(1)+o_T(1).
+\end{equation}
+The main implied constant is absolute. In the convolution notation $p$ also denotes the measure of density $p$.
+\end{lemma}
+
+The hypotheses of the proposition imply the variance bound with $\eta=C_0\ep$ for an absolute $C_0$. For two independent copies from a bin of width $w$, half their mean absolute difference is the integral of $\{P\}(1-\{P\})$ on the bin, by integrating the probability of separation at a threshold. Half their mean squared difference is at most $w$ times this integral. Use $w\le200$. Here $\{z\}$ denotes fractional part. We take $\ep$ sufficiently small.
+
+\subsection{From the lemmas to a set of distinct integers}
+We prove Theorem~\ref{thm:main} assuming the two ingredients. Set $N=T^2$. Multiply each atom position by $T$ and write the resulting ordered list as $y_1\le\cdots\le y_n$. With $R_Y$ denoting its ordered pair count, \eqref{eq:real} and \eqref{eq:rounded} give
+\begin{equation}\label{eq:onecut}
+ \frac1{N^{3/2}}\int_0^N|R_Y(s)-s|^2\dd s
+ \ll\sqrt\ep+\ep|\log\ep|+o_L(1)+o_T(1).
+\end{equation}
+This follows by $s=Tt$. For $0\le s\le N$ let $Y(s)=\#\{i:y_i\le s\}$ and $F(s)=2\sqrt{s/\pi}$. Then
+\begin{equation}\label{eq:count}
+ |Y(s)-F(s)|\le C_L,
+ \quad\text{with bound }8\text{ for }s\le\delta_L N\text{ or }s\ge(1-\delta_L)N .
+\end{equation}
+
+Prescribe a set through an integer $M$, containing $r$ elements, with $|r-F(M)|\le10$. We may start with the empty set through zero. Take $T$ so large that $n>r$. Replace the first $r$ entries of the list by the prescribed integers, in order. At every later index take
+\[
+             a_i=\max\{\lfloor y_i\rfloor,M+1,a_{i-1}+1\},
+\]
+omitting the last term for $i=1$. This gives strictly increasing integers. The maximum displacement is bounded by some integer $D_*$ fixed before taking $T$ sufficiently large. Indeed \eqref{eq:count} implies that any closed interval of length $h$ contains at most $2\sqrt{h/\pi}+2C_L$ entries, allowing one-sided limits. In the unrolled recursion an earlier floor thus costs at most
+\[
+       i-j-(y_i-y_j)\le 2\sqrt{(y_i-y_j)/\pi}+2C_L-(y_i-y_j).
+\]
+The propagated prefix constraint costs at most $M+i-y_i$, bounded above in terms of $L,M$ by \eqref{eq:count}. Displacement downwards is at most one for $i>r$, and the original first $r$ positions are bounded by \eqref{eq:count}.
+
+Set $X=N-2D_*-2$. Denote the new set by $A$ and discard all entries beyond $X$. For $0\le s\le X$ we have
+\[
+            R_Y(s-2D_*)\le R_A(s)\le R_Y(s+2D_*),
+\]
+with counts extended by zero to negative arguments. The squared error integral up to $X$ is bounded by an absolute multiple of that in \eqref{eq:onecut} before normalization, plus $O_{L,M}(N)$, by translating the two bounds and allowing an additive $2D_*$ in each error. Since $X/N\to1$, the normalized estimate persists.
+
+
+\subsection{Preserving the counting bound between cutoffs}
+Take $M+1<\delta_L N$. For integers $M<m\le X$, the construction gives
+\[
+ A(m)=\min\{A(m-1)+1,\ \max(r,Y((m+1)^-))\}.
+\]
+The next index after the prefix can be used precisely when its floor is at most $m$. The terms in the unrolled minimum are $r+m-M$ and $\max(r,Y((s+1)^-))+m-s$ for $M<s\le m$. If the errors in \eqref{eq:count} through $m+1$ and the prefix endpoint error are at most $D$, each term is at least $F(m)-D-2$, since $F(m)-F(s)-(m-s)\le1/\pi$. The last term gives the upper bound $F(m)+D+2$. Passing to real arguments costs at most two further units. Thus $|A-F|$ is absolutely bounded on $[M,\delta_L N-1]$ and bounded in terms of $L$ on the rest of the extension. At $X$ the bound returns to 10 by comparison with $Y(X\pm D_*)$, since both arguments are in the terminal interval and $F(X+D_*)-F(X-D_*)\to0$.
+
+On a tail replace $G(x)$ by the nondecreasing divergent minorant $\min(x^{1/4},\inf_{y\ge x}G(y))$. At each stage take $T$ large enough also that the stage-specific error bound is below this minorant whenever $x\ge\delta_L N-1$. Repeat with $\ep$ tending to zero, fixing $L$ and then $T$ to make the two residual errors smaller than $\ep$, and at least doubling the endpoint. Freeze everything through $X$ before extending again. The count at $X$ tends to infinity and future additions cannot affect earlier pair counts. This produces one infinite set with the desired liminf and counting bound.
+
+Finally in $R_A(x)=\int_{[0,x]} A(x-y)\dd A(y)$ replace the inner function by $F(x-y)$, interchange the two measures and do the same again. Each cost is bounded by $\sup_{[0,x]}|A-F|$ times the total mass of the other measure on $[0,x]$. This is $O(x^{3/4})$. The beta integral gives $\int_{[0,x]} F(x-y)\dd F(y)=x$. This proves the last assertion of the theorem.
+

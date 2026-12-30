@@ -1,0 +1,148 @@
+\section{Rounding while suppressing a sparse set of frequencies}\label{sec:rounding}
+
+We prove Lemma~\ref{lem:round}. For this section alone use the angular variable $\omega=2\pi\xi$, writing the transform with kernel $\exp(-i\omega t)$. Enlarge $K$ and, if necessary, decrease $a$ to cover the scaled bands. Denote the exponent $C$ of \eqref{eq:sparse} by $B\ge1$, increasing it if necessary. The large-block length $\mathcal L$ below is a separate power of the parameter $L$. An error tending to zero may depend on $c,K,a,B,\eta$ throughout.
+
+A useful distinction is between two sorts of reserve atoms. The first let us cancel the first moment of the rounding error on intervals whose typical size is independent of $L$. The second are much more widely spaced. They guarantee that even a small set of Fourier tests has enough independent directions in which to move the atoms.
+\subsection{Bins and reserves}
+
+It suffices to take $0<a\le1$. Fix a large exponent $D$ depending just on $a,B$, to be specified, and put $\mathcal L=L^D$. Cut at successive integer quantiles of $p$ immediately following $j\mathcal L$ for positive integers $j$ until within $2\mathcal L$ of the right endpoint. Extend by density $c$ beyond $T$ to the next integer quantile. This produces blocks of lengths $l\in[\mathcal L/2,4\mathcal L]$. Write $p_+$ for the extension and $S$ for the endpoint. It adds mass at most one. Later we compare on $[0,T]$, where the extension has no effect on positive convolutions. For Fourier estimates $|\widehat p_+|\le|\widehat p|+1$.
+
+In each block extract two families of full mass-one densities.
+
+\begin{itemize}
+\item \textbf{Ordinary reserves} are uniforms of length $8/c$ centered at regularly spaced points of pitch $H=(c\eta)^{-10}$, omitting partial cells at the endpoints.
+\item \textbf{Fourier reserves} have pitch $J=L^{a/10}$, taken larger than $H$. Divide the block into equal cells of lengths $J'\in[J,2J]$, omitting the first and last cells. Index the Fourier reserves by these deterministic interior cells before choosing any centers. In each such cell choose a center independently and uniformly. Take the translate about this center of a Gaussian of standard deviation $10/c$ conditioned to lie within a fixed distance $R=R(c,K)$ of its mean.
+
+\end{itemize}
+Take $R$ so large that this last density is bounded by $c/8$ and its Fourier transform has absolute value bounded below on $[-K-2,K+2]$. This follows by uniform approximation to the untruncated transform, whose minimum there is strictly positive. We take $J>4R$. At most two Fourier supports and one ordinary reserve support overlap. The remaining density is at least $c/2$ and has integer mass on each block. Break it into mass-one bins as above. The ordinary indices consist of all these bins and the ordinary reserves. Number the remaining bins in increasing order within each block. The number is deterministic, since each reserve removes exactly one unit. Use support midpoints to order the indices for grouping, leaving the coordinate labels fixed.
+
+Conditional on the chosen centers, let $Y_i$ denote the random position with density assigned to index $i$. Write $w_i$ for its support length, $n=\int p_+$. Then
+\begin{equation}\label{eq:br3}
+ \sum w_i\ll T,\quad n\ll T,\qquad
+ \frac1T\sum\operatorname{Var}Y_i
+ \le C\eta+O_{c,K}(J^{-1})+o_T(1).
+\end{equation}
+Indeed except within the supports removed or within $3/c$ of them, the full bins and their densities remain unchanged, since all removed masses are integers. The sum of squared widths of changed remaining bins is at most $2/c$ times the length of the affected region enlarged by $2/c$. Thus the cost per ordinary reserve is $O(c^{-2})$ and per Fourier reserve is bounded in terms of $c,K$. The possible final bin contributes $O(c^{-2})$. Constants in \eqref{eq:br3} on the first term can be absolute. This argument also permits disjoint unions of exceptional regions whose total enlarged length is small.
+
+Set $q_i$ equal to the quantile map from the standard Gaussian law to the assigned law. Ordinary maps have Lipschitz constant $\le 8/c$. Fourier maps have the form $q_i(z)=x_i+q(z)$ with $q$ fixed smooth bounded, all derivatives of positive order bounded, and $q'>0$. For instance this follows by composing the Gaussian distribution function with a smooth inverse on a compact probability interval strictly inside $(0,1)$. Denote a common bound for first derivatives by $M=M(c,K)$. The first derivative bound for ordinary indices uses only $c$.
+
+\subsection{Coupling principle}
+
+Use an $n$-dimensional vector $Z(s)$ of continuous martingales starting at zero, $0\le s\le1$, with quadratic covariation matrix $C(s)\,ds$, where
+\[
+                C_{ii}=1,\qquad 0\le C\le 2I.
+\]
+For rigor we choose $C$ at the start of each step of a deterministic mesh and hold it until the next step, using a fresh independent vector Brownian increment multiplied by its positive square root. This ensures existence without any regularity assumption on our selection rule. Conditional on the initial reserve centers each coordinate is standard Brownian, also for the common filtration.
+
+For any Lipschitz test $f$ set
+\[
+ V_i(s,f)=(P_{1-s}(f\circ q_i))'(Z_i(s)),\qquad
+ P_u h(x)=\mathbb E h(x+\sqrt u\,G),\quad G\sim N(0,1).
+\]
+The centered sum of tests on the positions $q_i(Z_i(1))$ is a martingale terminal value with differential $\sum V_i\,dZ_i$. This follows by the heat equation and Itô's formula, first up to time $1-\epsilon$ then in $L^2$. In particular its variance is at most twice that for independent samples. The same variance comparison holds at any time $s$ for bounded measurable functions of the individual $Z_i(s)$, by approximation. These comparisons hold conditionally on all reserve centers. For a common test $f$ of the terminal positions, the conditional means sum exactly to $\int f p_+$. For separate functions of individual coordinates we use their respective conditional means.
+
+We choose $C$ to kill rows of a real matrix $J_0$, which may include real and imaginary parts of complex rows. Let $P$ be the orthogonal projection onto the row space, $Q=I-P$. If $P_{ii}\le1/10$, set
+\[
+         C=Q\operatorname{diag}(d)Q,\qquad d=(Q\circ Q)^{-1}{\bf1}
+\]
+where $\circ$ means entrywise product. Indeed the row-sum norm of $I-Q\circ Q$ is at most $3\max P_{ii}$ by idempotence. Hence $\|d-{\bf1}\|_\infty<1/2$, so the covariance is admissible and $J_0 C=0$. These choices are measurable, for instance by a regularized inverse limit for the projection. The rows below are built from the real and imaginary parts of $V(s,f_\omega)$, restricted to groups of indices and extended by zero, where
+\[
+ f_\omega(x)=\frac{e^{-i\omega x}-1}{-i\omega},\quad f_0(x)=x .
+\]
+More explicitly, writing $Y=Z_i(s)+\sqrt{1-s}\,G$ with a fresh standard normal $G$, we have
+\[
+        V_i(s,f_\omega)=\mathbb E_G\big[q_i'(Y)e^{-i\omega q_i(Y)}\big].
+\]
+This follows for $s<1$ by Lipschitz continuity and almost everywhere differentiability. In particular $|V_i(s,f_\omega)|\le v_i:=V_i(s,f_0)$, by monotonicity. The ordinary $v_i$ are bounded by $8/c$.
+
+\subsection{A frame from the Fourier reserves}
+
+In a block of length $l$ take the symmetric set of grid frequencies $\lambda=2\pi k/l$ within $r=L^{-a-B-2}$ of $\Gamma\cup(-\Gamma)\cup\{0\}$. We use $D>2(a+B+2)$, and take $L$ large. There are $d\ll l L^{-a}$ grid frequencies, all in $[-K-2,K+2]$, including zero. Put
+\[
+  w_i(s)=l^{-1/2}(V_i(s,f_\lambda))_\lambda,\qquad
+  G_s=\sum_{i\ {\rm Fourier\ reserve}}w_i(s)w_i(s)^* .
+\]
+For each fixed mesh time $s<1$, uniformly over all choices of earlier admissible covariances and with respect to the joint randomness of the centers and Brownian motions, we claim
+\begin{equation}\label{eq:br4}
+             \Pr\{G_s\not\ge \gamma J^{-1} I\}\ll_A L^{-A}
+                      \qquad\text{for every fixed }A>0 .
+\end{equation}
+Here $\gamma>0$ is fixed depending on $c,K$. We need this joint bound per block and time, with no union over time. We do not require it conditionally for every placement of the centers. The Brownian marginal laws, the mean identities for the tests and the later estimates for group diameters will all hold conditionally on those centers.
+
+For the expectation average the center over its cell, and use that $Z_i(s)$ has the standard Brownian marginal for each fixed set of centers. Including the omitted edge cells would give a diagonal matrix by orthogonality. Its entries are at least a constant times $1/J$ uniformly in $s$. Indeed by Jensen the single contribution after removing the center phase, before squaring and dividing by $l$, is bounded below in squared mean by
+\[
+ \left|\mathbb E\big[q'(G)e^{-i\lambda q(G)}\big]\right|^2 .
+\]
+For an untruncated Gaussian map of standard deviation $\sigma=10/c$ this is $\sigma^2e^{-\sigma^2\lambda^2}$. For the symmetric truncated Gaussian map its first derivative is at most $\sigma$ since the truncated quantile has smaller absolute Gaussian coordinate than the input and its derivative includes the retained probability factor. Thus the displayed expressions converge uniformly on bounded frequencies as $R\to\infty$ by dominated convergence and the uniform bound on the phase difference. Choose $R$ also to keep this lower bound positive. Omitting the two cells costs $O_{c,K}(d/l)$ in operator norm. Therefore $\mathbb E G_s\ge 2\gamma J^{-1} I$.
+
+
+Here are details of the concentration estimate to account for dependence. Reveal the independent uniform center variables in a preliminary Brownian time interval of length one, using the standard Gaussian distribution function on each terminal Brownian coordinate. Then reveal the coupled Brownian coordinates up to time $s$. The Doob martingale for $G_s$ is a sum of matrix-valued single-coordinate heat extensions in each phase. In the first phase average also over the independent marginal $Z_i(s)$, and in the second phase use $P_{s-u}$ on the functions $w_i(s)w_i(s)^*$ of the coordinate at time $s$. This representation holds because each single future increment has its own Gaussian law conditionally on the past.
+
+Write $A_i$ for the Hermitian derivative matrices of these heat extensions with respect to the driving scalar coordinates at a given time. In both phases,
+\begin{equation}\label{eq:br5}
+                    \sum_i A_i^2 \ \ll_{c,K}\ (1+J)^2(d/l) I .
+\end{equation}
+To verify it, before heat averaging differentiate $ww^*$. Both $w$ and its derivative in the Brownian or center variable have norm $O_{c,K}(\sqrt{d/l})$ except for an additional factor $O(J)$ on differentiating the center quantile. For a vector $u$, the inner products with $w$ and its derivative are bounded by a constant times
+\[
+       \sup_{|y-x_i|\le R}(|g(y)|+|g'(y)|),\qquad
+       g(y)=l^{-1/2}\sum_\lambda\overline{u_\lambda}e^{-i\lambda y},
+\]
+again with the $O(J)$ factor for a center derivative. This follows by differentiating the definition using bounded $q',q''$. The sum of these suprema squared is $O_{c,K}(\|u\|^2)$ before the extra factor, since unit enlargements of the support windows have bounded overlap, and the one-dimensional Sobolev estimate uses only the integrals of $|g|^2,|g'|^2,|g''|^2$ on a period. This holds for every choice of a center in each cell. Apply the product rule to estimate $\sum\|A_i u\|^2$, then use Jensen to pass to heat averages. By $C\le 2I$, the matrix quadratic variation density has the same bound up to a factor two.
+
+For clarity, if a centered Hermitian martingale $Z$ starts at zero and has the form $dZ=\sum A_j\,dB_j$ for independent standard Brownian drivers with $\sum A_j^2\le bI$, then for time bounded by two,
+\[
+                 \mathbb E\operatorname{tr} Z^{2m}\ll_m d b^m .
+\]
+Apply Itô's formula to the trace. Each drift trace is a constant times $\sum_j\operatorname{tr} A_j Z^k A_j Z^{2m-2-k}$. Diagonalize $Z$ and bound the absolute products of powers of eigenvalues by weighted arithmetic means of the $(2m-2)$th absolute powers, treating $m=1$ directly. The result is at most $b\operatorname{tr} Z^{2m-2}$, giving the assertion by integration and induction. Apply it with \eqref{eq:br5} to $G_s-\mathbb E G_s$ after absorbing the covariance square root into the drivers. Markov's inequality at threshold $\gamma/J$ proves \eqref{eq:br4}, since $J^4 d/l\ll L^{-3a/5}$ and $d$ is polynomial in $L$.
+
+
+\subsection{Choosing the constraints}
+
+All selections are at the current mesh time $s$. An ordinary reserve is called active if $|Z_i(s)|\le 2$. Then $v_i\ge b_0/c$ for some numerical $b_0>0$ by the heat extension of the derivative of the uniform quantile $8\Phi/c$ up to translation. For any specified $m$ ordinary reserves, conditional on all centers the probability of fewer than $m/4$ active ones is at most $C e^{-\delta m}$ for numerical constants. Indeed sum a fixed Lipschitz cutoff bounded by $1_{[-2,2]}$ and equal to one on $[-1,1]$. Its expectation exceeds $m/2$. Its Doob martingale to time $s$ has quadratic variation bounded by $C m$ from the Lipschitz bound and $C(s)\le 2I$. The exponential martingale inequality gives the claim.
+
+Choose a large numerical integer $m_0$ so that $100/(b_0^2m_0)\le 1/40$. A block qualifies if it contains at least $m_0$ active ordinary reserves. Group successive blocks ending at each qualifying one, merging any trailing blocks into the last group. In the exceptional event there is no qualifying block at all take $C=I$. This costs $O(e^{-\delta' T/H})$ in probability as $\mathcal L/H\to\infty$ and then $T\to\infty$. Indeed otherwise fewer than $m_0$ per block are active, a vanishing fraction of all reserves. Each block belongs to a group of more than one block with probability $O(e^{-\delta' \mathcal L/H})$ by the same estimate for it or its neighbors (a qualifying block with neither neighbor failing stays alone).
+
+A singleton block satisfying the lower frame bound in \eqref{eq:br4} is treated as regular. All other groups of blocks are treated as exceptional. Within each group of blocks partition the ordinary indices in location order after every $m_0$ active ordinary reserves and merge any remainder into the last part. In exceptional groups include the Fourier indices in this ordering too. Write $G$ for the resulting small groups. For any fixed location in a block the distance to the furthest point in its small group has second moment $\ll H^2$ uniformly, conditioning only on the centers and setting the diameter to zero if there is no group. Indeed the interval between two such points contains at most $2m_0+2$ active reserves, whereas every subinterval of length $h\gg H$ contains $\gg h/H$ ordinary reserves, since $\mathcal L\gg H$. Apply the exponential estimate on the two possible sides for each distance $h$. This tail argument applies also to a location excluded from the ordering if assigned to its neighboring part.
+
+In every small group impose the row $(v_i)_{i\in G}$, extended by zero elsewhere. The projection $P_0$ onto these rows has diagonal at most $1/40$, using $v_i\le10/c$ even for Fourier reserves. In each regular block also impose all grid rows $(V_i(s,f_\lambda))$ on the entire block. After projecting off $P_0$, their normalized column vectors still have norms at most $2(10/c)\sqrt{d/l}$. Indeed $\sum_{j\in G}|(P_0)_{ji}|v_j=v_i$ exactly. The Fourier reserve columns were untouched, so their lower Gram bound gives leverage $\ll_{c,K} Jd/l$ for these new rows. The complex row space is invariant under conjugation, so the same projection works for real and imaginary parts. The sum of the two leverage bounds is below $1/10$. This proves the admissibility of the construction. In every regular block we annihilate the complete zero-frequency row, including the Fourier indices. In exceptional groups the zero-frequency rows vanish on each small group separately.
+
+
+\subsection{Fourier estimates for the cumulative error}
+
+Let $\mu$ be the counting measure of the final positions minus $p_+\,dt$. Since the total masses match, $D_0(t)=\mu([0,t])$ on $[0,S]$ extends by zero with derivative $\mu$. Then $\widehat D_0(\omega)$ equals the negative of the centered sum for $f_\omega$ (the sign will not matter). Write $V(\omega)=T^{-1}\mathbb E|\widehat D_0(\omega)|^2$. We use bounds in the limit as mesh tends to zero. More precisely, in computing the Itô isometry on each step one may replace $V_i(s,f_\omega)$ by its value at the left mesh endpoint with $o(1)$ error in total variance for each fixed $L,T,\omega$. Every coordinate, conditionally on the centers, has the same Brownian path law for all meshes. Its heat derivative is bounded, continuous along the path for $s<1$, and converges in integrated mean square under step sampling by dominated convergence. The covariance has norm at most two. All estimates below thus hold for the limsup, and all frequency integrals can be passed through this limsup using the uniform integrable majorants below for fixed $L,T$.
+
+The unconditional variance comparison and \eqref{eq:br3} give
+\begin{equation}\label{eq:br6}
+ V(\omega)\ll \min\{\eta+O_{c,K}(J^{-1})+O_c(T^{-1}),|\omega|^{-2}\}.
+\end{equation}
+At every left mesh endpoint on regular blocks, subtract $e^{-i\omega b}$ times each small group row from its ordinary part of the test vector, with $b$ any index position in that group. For an index with support length $w_i$ and group of diameter $d_i$ in locations, the residual is bounded by
+$|\omega|v_i(w_i+d_i)$ by the Lipschitz estimate for $f'_\omega$. For Fourier indices on a regular block subtract $e^{-i\omega b}$ times the zero-frequency row restricted to these indices, with $b$ the left end of the block. This restricted row is available by taking the whole row minus the ordinary group rows. The bound is $v_i\min(2,4\mathcal L|\omega|)$. On exceptional groups the small group estimate applies to all indices. Use the second moment bounds on $d_i$, $w_i\le 8/c$ on ordinary indices, $w_i\le 2R$ on Fourier indices, and the bound for no qualifying block. This yields for $|\omega|\le1$
+\begin{equation}\label{eq:br7}
+ V(\omega)\ll c^{-2}H^2 \omega^2
+  + O_{c,K,\eta}\left(J^{-1}\min(1,\mathcal L^2\omega^2)+e^{-\delta' T/H}\right).
+\end{equation}
+In particular there is no growing logarithmic penalty on the ordinary variance. Only the sparse additional reserves pay for the large block size.
+
+We can ensure, by choosing $D$ sufficiently large,
+\begin{equation}\label{eq:br8}
+                \sup_{\omega\in\Gamma}\limsup_{\rm mesh\to0}
+                V(\omega)\ll_{c,K,a,B,\eta} L^{-4B-5}.
+\end{equation}
+We approximate the derivative of the test. On a regular block multiply $f'_\omega(x)=e^{-i\omega x}$ by a smooth cutoff equal to one outside two endpoint layers of length $h=L^{a+B+3}$ and zero near each endpoint, using a fixed scaled shape. Its periodic Fourier series on the block has total absolute coefficient tail outside $|\lambda-\omega|\le r$ bounded by $O_m((hr)^{1-m})$ for any fixed integer $m\ge2$. Indeed after $m$ integrations by parts on the cutoff, each coefficient there has size at most $C_m h^{1-m}l^{-1}|\lambda-\omega|^{-m}$ and $lr\gg1$. Using the retained linear combination of grid rows therefore leaves at most $O_m(L^{1-m})v_i$ outside the layers and $O(1)v_i$ within. Include any index meeting a layer in this last class. Discard the indicator of regularity before averaging. For any such index the integrated expected $v_i^2$ conditional on the centers equals $\operatorname{Var}(Y_i)$ by the scalar Itô isometry in the mesh limit. Summing the squared widths over such indices costs $O_{c,K}(h)$ per block by the disjoint-bin structure and bounded reserve overlap. For exceptional blocks use the trivial bound $10/c$ at each index. Their probability at each step is $O_A(L^{-A})$ by \eqref{eq:br4} and the block grouping tails. The number of indices in a block is deterministic since the total mass is integral. Thus the cost divided by $T$ is $O_{c,K,a,B,\eta,A,m}(h/\mathcal L+L^{2-2m}+L^{-A})$. Take, for example, $D=20(B+a+3)$ and then choose $m,A$ large.
+
+\subsection{The quadratic term}
+
+Conditional on the centers, put
+$Q=\int_0^1\sum_i |V_i(s,f_\omega)|^2\,ds$. Its conditional mean is the sum of the individual test variances, bounded by $C_{\rm abs} T\min(\eta+O_{c,K}(J^{-1})+O_c(T^{-1}),|\omega|^{-2})$. Its conditional variance is $O_c(T)$. Indeed at fixed time the variance of the sum is at most twice its independent version by the scalar variance comparison, hence at most $2 n(10/c)^4$. Integrate by Cauchy–Schwarz. The fourth moment martingale inequality and $C\le 2I$ give $\mathbb E|\widehat D_0|^4\ll\mathbb E Q^2$. For a bound integrable at infinity use the reverse fourth moment martingale inequality on each coordinate, giving $\mathbb E(\int_0^1 |V_i|^2\,ds)^2\ll |\omega|^{-4}$. Cauchy–Schwarz over indices now gives
+\begin{equation}\label{eq:br9}
+ \frac{\mathbb E|\widehat D_0(\omega)|^4}{T^2}
+ \ll \min\{(\eta+O_{c,K}(J^{-1})+O_c(T^{-1/2}))^2,|\omega|^{-4}\}.
+\end{equation}
+The martingale inequalities here are the usual real Burkholder–Davis–Gundy and Doob inequalities applied to real and imaginary parts. In particular their constants do not depend on the dimension.
+
+On $[0,T]$ the cumulative difference in \eqref{eq:rounded}, before discarding any atoms beyond $T$, is $2p_+*D_0+\mu*D_0$. By Plancherel its mean integrated square divided by $T^2$ is bounded by a numerical constant times
+\[
+ \int_{\mathbb R}\frac{|\widehat p_+|^2}T V(\omega)\,d\omega
+   +\int_{\mathbb R}\omega^2\frac{\mathbb E|\widehat D_0(\omega)|^4}{T^2}\,d\omega .
+\]
+By \eqref{eq:br9} the second integral is $O(\sqrt{\eta})$ up to vanishing errors. In the first integral the extension contributes $o_T(1)$ by \eqref{eq:br6}, and the exceptional bands contribute $o_L(1)$ by \eqref{eq:br8}. For $|\omega|\le c\sqrt\eta/H$ use \eqref{eq:br7} against $\min(T,1/|\omega|)$, obtaining $O(\eta)$ plus $O_{c,K,\eta}(J^{-1}(1+\log \mathcal L)+e^{-\delta' T/H}(1+\log T))$. Elsewhere use \eqref{eq:br6} against $1/|\omega|$, splitting also at $\eta^{-1/2}$. The cost is $O(\eta(1+|\log(c\eta)|))$ up to vanishing errors. These bounds hold in the mesh limsup. Indeed along deterministic meshes of size tending to zero, \eqref{eq:br6} and \eqref{eq:br9} give integrable majorants for the respective integrands for fixed $L,T$, so we may apply reverse Fatou. A sufficiently fine mesh and some realization give \eqref{eq:rounded}, after discarding the atoms beyond $T$. At any given time only the bin and the reserve supports straddling that point can affect the cumulative discrepancy. At most one remaining bin up to endpoints, one ordinary reserve and two Fourier reserves do so. The laws have no atoms at the bin endpoints. This proves the stated bound of 8 and completes Lemma~\ref{lem:round}.\hfill$\square$

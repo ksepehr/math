@@ -1,0 +1,38 @@
+\section{Positivity and approximation by staircases}\label{sec:assembly}
+
+\begin{proof}[Proof of Proposition~\ref{prop:real}]
+At a point inside a primary cell let $n_0$ be the number of main angles in \eqref{eq:angles}. This even number is fixed once the Taylor expansion is chosen. Use a common bound for it across the finitely many primary intervals. Take $S_0$ in \eqref{eq:prescribed} to be a Fej\'er mean of the one-periodic function $S(y)=1/2-\{y\}$, defined by its average at the jumps. Then
+\[
+              \int_0^1 S_0=0,\qquad |S_0|\le1/2,\qquad S_0'\ge-1.
+\]
+Indeed $S_0'+1$ is the nonnegative Fej\'er kernel. Off any fixed neighborhood of the integers $S_0$ approximates $S$ uniformly to any desired accuracy by choosing its degree $K_0$ large. For the designated member only, multiply all its coefficients by $1-\ep$.
+
+Construct $G$ as above, and put $P=B+G$ and $p=b+G'$ on $[0,T]$. At fixed $L$ the number and amplitudes of all packets are bounded independently of $T$, and all are supported strictly inside the interval with a fixed relative margin. This proves the asserted bound on $|P-B|$ and equality near the two ends. Sections~\ref{sec:estimates} and~\ref{sec:packing} have proved \eqref{eq:sparse} and \eqref{eq:real}. We check the sign, bin widths and average distance to the integers.
+
+\named{Sign and mass on short intervals}
+For each main angle with speed $\lambda$, its contribution to the derivative in \eqref{eq:prescribed} is at least $-\lambda-O(\zeta)-O_L(T^{-1})$. Indeed at fixed modulation we have a nonnegative combination of translates of $S_0$ with total weight at most one, and $S_0'\ge-1$. Differentiating the spatial interpolation costs $O(\zeta)$ by Section~\ref{sec:coding}. The slow time cutoff costs $O_L(T^{-1})$. The same bound for the designated member holds with $-(1-\ep)\lambda$ in place of $-\lambda$. All speeds sum to $b$ and the designated one is at least $1/20$ for $L$ large. At a given point only one family per pair has a main term. For the additional derivatives, use the uniform sum of lower bounds from Section~\ref{sec:gather}. Thus $p\ge\ep/100$ in the cells for $L$ and then $T$ sufficiently large. Outside them $p\ge1/2$ since $b\ge1/\sqrt\pi$ there.
+
+For a lower bound independent of $\ep$ on mass in a long enough interval, keep the \emph{entire} designated primitive $G_{\rm des}$, summing its copies over disjoint primary cells. We have $|G_{\rm des}|\le1/2$ everywhere. The preceding lower bounds for the other components give
+\[
+              p-G_{\rm des}'\ge 1/20-o_L(1)-o_T(1)
+\]
+both in and out of the cells. Integration over length 200 gives mass at least $10-1-o_L(1)-o_T(1)>1$.
+
+\named{Choosing one grid angle}
+The part outside primary intervals has relative length at most $2\ep$. In the cells, first discard points where a main taper differs from one. The time cutoff $\Lambda$ may have arbitrarily small transition and omitted strips. For a repeated pair, the free digits occupy their full rectangular grid. By Section~\ref{sec:taper} the proportion of its cells where the grid envelope differs from one is at most $2d\epsilon'+O_d(1/H)$. The omitted temporal origin modulo $p_0$ costs $p_0^{-d}$ since $H$ is divisible by $p_0$. Sum these fractions by cell volume, separately for each monomial, then use the fixed number of monomials. This loses at most $\ep+o_L(1)$ by choosing narrow enough strips.
+
+For each spatial digit choose the nearest integer, but omit a small fixed strip about half-integers in that digit. In the remaining region the product interpolation gives the chosen grid vector weight as close to one as desired. Indeed the smoothing of the unit interval defining $I$ may be concentrated arbitrarily tightly, and there are a fixed number of digits. Choose it so the error in each interpolated component, compared with that grid vector, is at most $\ep/(10n_0)$. Omit also any chosen vector having a zero residue pair. To bound the losses use the fact that each digit $\nu_i T\tau_\kappa(u)$ moves monotonically with speed between $\nu_i/2$ and $2\nu_i$. At fixed $L$ every relevant period is traversed arbitrarily many times as $T$ grows. The strip loss is thus bounded by a constant times its width plus $o_T(1)$, and even a single digit choosing zero modulo $P_i$ costs $O(1/P_i)+o_T(1)$. Summing by cell volume as above gives loss at most $\ep+o_L(1)+o_T(1)$. No joint distribution of the digits is needed.
+
+The members of a pair now use the same grid point and opposite line labels. Thus their shifts in the main angles cancel modulo one, including the temporal shift. Write $z_i$ for the main angles with these shifts. By \eqref{eq:angles}, $\sum_i z_i=B(t)$ modulo one.
+
+
+\named{Avoiding the discontinuities}
+The shifts need not be small. To control their effect, subdivide each cell at changes of the nearest spatial integers. There are $O(1+\zeta T\ell)$ such changes per pair since the number of digits is fixed. Between changes the chosen shift is constant. Assign an arbitrary constant shift on any interval with a puncture, which was already discarded. Each main angle has speed between two positive bounds fixed in the preliminary choice of speeds. On any interval of length $h'$ in physical time with constant shift, the time when that shifted angle is within $\xi_0$ of an integer is $O(\xi_0(h'+1))$, by counting the complete turns and the end pieces. The bounds are independent of the value of the shift. The sum of the numbers of pieces divided by $T$ is $O(L/T+\max\zeta)$ per component, with the maximum over the two types of family. Thus we can lose at most another $\ep+o_L(1)+o_T(1)$ by choosing $\xi_0$ sufficiently small. The preliminary speed bounds were fixed before choosing $K_0$. Choose $K_0$ so the error of $S_0$ is at most $\ep/(10n_0)$ at distance at least $\xi_0$ from an integer. These choices fix the required interpolation and harmonic cutoffs without changing any powers.
+
+Finally, discard the exceptional sets of Section~\ref{sec:gather}, of total relative length $o_L(1)+o_T(1)$. At every retained time,
+\[
+       B(t)+\sum_i (1/2-\{z_i\})\in\Z
+\]
+because $n_0$ is even. The two approximation errors total at most $\ep/5$ and the designated attenuation costs at most $\ep/2$. All additional primitives sum in absolute value to $o_L(1)+o_T(1)$ there. Elsewhere use $\dist(P(t),\Z)\le1/2$. This proves the mean distance estimate with an absolute constant, completing Proposition~\ref{prop:real}.
+\end{proof}
+

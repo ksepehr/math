@@ -1,0 +1,94 @@
+\section{The convolution error and the order of the choices}\label{sec:estimates}
+
+\subsection{Returning to the Fourier square}
+We have prescribed $G$ by \eqref{eq:primitive} and the retained coefficients of \eqref{eq:series}, using \eqref{eq:inversefactor} at each occurrence of a translation polynomial. Put $f=G'$. Write $\Gamma$ for the union of the frequency bands with small fixed-factor enlargements on which stationary phase is valid. In the following verification they are disjoint as stipulated in Section~\ref{sec:carriers}. They have positive distance from zero for fixed $L$. We justify these geometric conditions in Section~\ref{sec:packing}.
+
+First take $L$ fixed. On the complement of $\Gamma$, both $\widehat G$ and $\widehat f$ are $O_{L,N}(T^{-N}(1+|\xi|)^{-N})$ for arbitrarily large fixed $N$. Near zero we use $D(\xi)/(2\pi i\xi)=\widehat G(\xi)/\sqrt T$ in \eqref{eq:fouriererror}. The integrable singularity $|\xi|^{-1/2}$ costs a finite factor on this fixed neighborhood. The resulting $L^1$ bound gives a negligible inverse transform even in $L^2[0,T]$. Elsewhere off the bands we may use Plancherel. On any band the transforms belonging to the other bands are negligible by the same nonstationary phase estimate. The retained principal terms of \eqref{eq:station} are bounded independently of $T$ for fixed $L$. Hence the error $O_L(T^{-1})$ there remains negligible in $L^2$ after forming the square.
+
+On one positive band the principal part of $D/M_\xi$ is precisely our retained series, with the translation factors of each monomial already combined by the main term of \eqref{eq:gridmult}. Apply that formula again to products in $2D/M_\xi+(D/M_\xi)^2$. By \eqref{eq:rowphase}--\eqref{eq:alias} all the required temporal labels are nonzero modulo $q+1$, including those of combined rows through degree $2J$. The total $L^2$ cost in \eqref{eq:fouriererror} of every approximation from \eqref{eq:gridmult} is $O_N(L^{C'} B_1^{-N})$ for some fixed $C'$ independent of $N$. Indeed the number of bands, inverse frequencies, and amplitudes have polynomial bounds in $L$ by the choices below. The temporal cutoffs are smooth to every order. Since $B_1$ grows as a fixed positive power of $L$, we can make this error smaller than any prescribed negative power of $L$. For single cells there is no such error.
+
+What remains through nominal time one is exactly $Z$, multiplied by $M_\xi^2/(2\pi i\xi)$. This follows from $2Y+Y^2=Z$ and the arrival order in Section~\ref{sec:delays}, since the factors in the main term of \eqref{eq:gridmult} multiply associatively. For any other row expand its temporal polynomial into individual translations. After inverse transformation each phase has derivative, divided by $T$,
+\[
+        t/T-\rho c-\ell\pi_0(j)-\rho u,\qquad
+                         \xi=\phi_m'(u).
+\]
+For $0\le t\le T$ this is bounded away from zero on the support, by the choice of the primary intervals. Amplitudes are smooth in frequency at fixed $L$ and supported inside the enlarged bands. Integration by parts gives negligible $L^2[0,T]$ norm. The argument on the negative bands follows by conjugation.
+
+For a node at depth $r$, let $\Omega_r$ be one plus the largest reciprocal frequency on its bands, and $N_r$ the number of possible leading tuples, with $N_0=1$. There are $O(N_rD_r^2)$ bands. At the root this includes the fixed number of harmonics and both orientations. Each has length $O(\kappa\ell)$, or smaller by a factor $O(|\beta_m|)$ in \eqref{eq:lowphase}. The input satisfies $|Z|^2\ll 1+R_*^{1.1}$ by $a_i,b_i<0.55$ and the uniform bounds on the temporal polynomials. Plancherel therefore gives the following bound for the squared contribution of these bands to \eqref{eq:real}.
+\begin{equation}\label{eq:linear}
+            C\Omega_r^4 N_r\,\kappa\ell D_r^2(1+R_*^{1.1}).
+\end{equation}
+The contribution is already in the normalization of that formula, by \eqref{eq:fouriererror}.
+
+The same bounds on the retained series give $|\widehat f|\le \sqrt T L^C$ inside $\Gamma$ for some fixed $C$ and $T$ sufficiently large. Here $M_\xi$ itself costs at most a fixed power of $L$. Outside $\Gamma$ use the rapid decay stated above, including at infinity. To bound $\widehat{b\ind_{[0,T]}}$ use its mass $2T/\sqrt\pi$ and the substitution $s=t|\xi|$ followed by one integration by parts for $s>1$. This gives a bound of $4\sqrt T|\xi|^{-1/2}$ for $\xi\ne0$. Together these estimates give \eqref{eq:sparse}, once the claims about $\Gamma$ are proved. The decay at infinity is useful here because the rounding argument involves all real frequencies.
+
+\subsection{Simultaneous choices of powers}\label{sec:powers}
+We give details since several parameters will have to be chosen very late. The number of fields and the delays, including the depth and degree limits, are fixed using only $\alpha$ and the free delays. Choose the window orders for Section~\ref{sec:smallprim}, then increase them towards the root as required by \eqref{eq:window}. We allow arbitrary fixed dimensions, interpolation accuracy, component counts and harmonics. Their effect on the following power bounds will be confined to multiplicative constants. The powers specify growth rates only. In particular we can use them to choose the grid dimension and interpolation accuracy before evaluating the constants. We realize the primes only after these data, the degrees of the harmonic approximations and all fixed support enlargements are known. We then let $L$ grow along the resulting sequence and, for each such $L$, take $T$ sufficiently large.
+
+Smoothness in the continuous frequency in the preceding inversions holds at fixed integer digits. The finite differentiability in \eqref{eq:window} concerns the separate interpolation in normalized digits. There we need only the indicated finite number of mixed derivatives.
+
+In both cases we arrange, with $n_r=|\cW_r|$ and $p_{E_r}\asymp U^{e_r'}$,
+\begin{align}
+    E_r'&=\sum_{s<r}(n_s b_s'+e_s'), \qquad \mathcal A_r=A_*/D_r, \notag\\
+    U^{E_r'+0.49}&\ll\mathcal A_r\ll U^{E_r'+0.51},\qquad
+         \kappa\ell A_*^2\ll U^{0.01},\qquad U^{-1}\ll\zeta\ll1 .
+       \label{eq:corridor}
+\end{align}
+The symbol $E_r'$ denotes an exponent, distinct from the extra field $E_r$. When realizing the sizes, use the prime number theorem in fixed arithmetic progressions to choose the assigned primes of sizes $U^{b_r'}$ satisfying \eqref{eq:assigned}, and ordinary primes of the required sizes elsewhere. All comparabilities may use a factor of two for each prime. No field is required to have a distinct prime from another.
+
+Define $q_0'=w_0'=0$ and for $r\ge1$ put
+\[
+ q_r'=2n_{r-1}b_{r-1}',\qquad
+ w_r'=1+2(E_{r-1}'+n_{r-1}b_{r-1}').
+\]
+Then $N_r\ll U^{q_r'}$ and $\Omega_r\ll U^{w_r'}$. For the latter use the first nonzero leading digit, which precedes the extra field $E_{r-1}$, and \eqref{eq:vel}. Velocities of all remaining digits are $O(|\beta_m|)$ uniformly on the surrounding normalized boxes. Derivatives of $1/\xi$ in these digits thus cost at most $O(\Omega_r)$ at each fixed order, by $\xi=\beta_m(1+hu)$ at fixed $u$. Also $J^\natural$ does not depend on the magnitude of $\beta_m$ on those bands. Derivatives of \eqref{eq:filtered} are bounded using the gap after the leading fields, as above. Hence $C_r=q_r'+w_r'$ suffices in \eqref{eq:majorant}, for both the intensity and the primitive.
+
+Write $\Delta$ for the minimum positive $1-\rho$ among earlier rows and $\Delta_+$ for the largest positive $\rho-1$ among retained later rows, using zero for $\Delta_+$ if there are none. These constants can be taken from the entire finite tree. By \eqref{eq:corridor} the earlier rows cost at most a constant times
+\[
+             U^{C_r-\Delta(E_r'+0.49)} .
+\]
+Also $R_*=\lambda_r\mathcal A_r$. As soon as $R_*\ge1$, \eqref{eq:linear} costs at most a constant times
+\begin{equation}\label{eq:linpower}
+       U^{q_r'+4w_r'+0.01-0.9(E_r'+0.49)}.
+\end{equation}
+Indeed $\kappa\ell D_r^2=\kappa\ell A_*^2/\mathcal A_r^2$. Both exponents are negative at the root, the second at most $-0.431$.
+
+
+Proceed through the depths in order.
+\begin{enumerate}
+\item When $E_r'$ is known, choose $b_r'$ at a depth with assigned fields so that
+\[
+ \frac{b_r'}2>C_r+\Delta_+(E_r'+0.51)+2,\qquad
+                   b_r'>2+2E_r'.
+\]
+Increase it as necessary to dominate the inherited coefficients in \eqref{eq:assigned} and the other current nonzero labels. Those bounds depend only on previous choices by \eqref{eq:alias}. This gives \eqref{eq:pay} with room to spare. It also gives $\mathcal T_w\ll p_w^{M_0+2}$ for all assigned fields at this depth. Indeed $1/\zeta$ and all previous depths cost at most $O(U^{1+2E_r'})$, and the digit product at the current depth costs at most a constant times $p_w^{2n_r}$.
+\item Next choose $e_r'>2+n_r b_r'$ sufficiently large. The explicit lower bound will be useful for separating families. Since the nonzero leading tuple at the next depth precedes this extra field, $q_{r+1}',w_{r+1}',C_{r+1}$ are already fixed. We may therefore ensure all of the following with strict power margins. The gain $\lambda_{r+1}\mathcal A_{r+1}$ tends to infinity, the earlier-row bound and \eqref{eq:linpower} at depth $r+1$ tend to zero, and $\mathcal T_w$ times the sum of the deeper velocities tends to zero for every $w\in\cW_r$. For the last condition the two digits of $E_r$ introduce the factor $p_{E_r}^{-2}$ in all those velocities. No extra field is needed after the terminal depth.
+\end{enumerate}
+The terminal field is still to be chosen. So is the temporal field order in the repeated case. The size bounds for their labels are fixed powers of $U$ at this point, since neither is ever assigned or used as a leading field. The choices of weights in \eqref{eq:alias} have polynomial bounds of degrees independent of the fixed support enlargements. Thus we may complete the power choices as follows.
+
+\named{Repeated families}
+Take $U=L^\gamma$ for a sufficiently small fixed $\gamma>0$, and $Q=D_0^2\asymp L/U$ by supplying the remaining factor with the final prime. Choose $\delta,\tau>0$ with $\delta+\tau<\gamma/100$. Take $H=p_0 B_1$ with $p_0$ running through odd primes and $B_1$ an odd integer comparable to $p_0^\tau$ with $B_1^D\le L^\tau$. Use $L=H^D$ and $(1-\delta)D\le d\le D$, $d$ even. Then
+\[
+  L^{(1-\delta-\tau)/2}\le q=p_0^{d/2}\le L^{1/2},
+  \qquad L^{(1-\delta)/2}\le A_g=H^d/q=H^{d/2}B_1^{d/2}\le L^{(1+\tau)/2}.
+\]
+These bounds show that the final and temporal field orders can dominate all their required label bounds, by taking $\gamma$ sufficiently small. They also give \eqref{eq:corridor}, using $\kappa=1$ and $\zeta=L^{-3\delta}$. The implied constants may depend on $D$ but the exponents do not.
+
+\named{Single families}
+Take $U=L^R$ for a large fixed $R>3$, $\kappa=\theta=L^{-C_1}$ and $Q=D_0^2\asymp1/(\theta U)$. Increase $C_1$ after fixing $R$ so that the final prime supplies the remaining factor and dominates the required labels. Now $A_*=\theta^{-1/2}$, $\mathcal A_0\asymp U^{1/2}$ and $\kappa\ell A_*^2=\ell$. We use $\zeta=L^{-3}$. This proves \eqref{eq:corridor} also for these families.
+
+\subsection{Consequences for a collection of families}\label{sec:gather}
+For each family write $G_{\rm main}$ for the sum of its two prescribed primitives \eqref{eq:prescribed} and $G_{\rm extra}$ for the remainder. There is a fixed $a_0>0$, independent of the fixed dimension and component counts, such that the following estimates hold per family up to $o_T(1)$:
+\begin{itemize}
+\item $G_{\rm extra}'\ge -O(U^{-a_0})$ everywhere.
+\item $|G_{\rm extra}|\ll U^{-a_0}$ outside a set of relative measure $O(U^{-a_0})$.
+\item The $L^2[0,T]$ norm of the cumulative error divided by $T$ is $O(U^{-a_0})$.
+\end{itemize}
+The first two estimates follow by grouping each late row with its \emph{children's balanced terms} as in \eqref{eq:hp}. Every nonroot balanced term occurs in exactly one such group. Earlier rows are uniformly small by the preceding choices. The last estimate follows from \eqref{eq:linpower}, decreasing $a_0$ to take square roots. For example take $a_0=\min(0.01,0.1\Delta)$. In choosing $e_r'$ require that the next earlier-row exponent be at most $-2a_0$ and the next squared exponent \eqref{eq:linpower} at most $-4a_0$. The root meets both bounds already. The localization and filtering losses fit these margins since $b_r'>4$ and $1/16-M_0\omega>0.05$. The temporal product errors can be absorbed by increasing the order in \eqref{eq:gridmult}.
+
+We will use $O(L^\delta)$ repeated families and $O(L)$ single families. Take $\delta$ still smaller if necessary so $\delta<\gamma a_0/4$, and take $R$ so large that $R a_0>4$. We may require further fixed lower bounds on $R$ in the next section, always before fixing $C_1$. Thus even adding the errors in absolute value gives $o_L(1)+o_T(1)$. Mixed products of distinct bands are negligible at fixed $L$, as already shown. The total length of the enlarged bands is
+\begin{equation}\label{eq:bandwidth}
+       O(L^{\delta-\gamma})+O(L^{-R}).
+\end{equation}
+Indeed the number of bands per family is $O(Q)$ since all leading and remaining tuples are taken from the full grid, and each length is $O(\kappa\ell)$. Their number is polynomial in $L$. This completes all the required estimates subject to constructing the main phases and separating the bands.
+

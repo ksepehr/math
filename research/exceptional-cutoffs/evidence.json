@@ -1,0 +1,71 @@
+{
+  "title": "Small mean squares at exceptional cutoffs in the binary Erdős–Fuchs problem",
+  "version": "v1",
+  "release_date_utc": "2026-12-30",
+  "scope": "Local checks of parts of a proposed proof. No claim of human review or a fully verified manuscript.",
+  "pdf": {
+    "file": "manuscript.pdf",
+    "sha256": "d1f4f46f6dd1f95dea7258be9d2fc8d7e5eb828fbef8d5e43c2a64541bd1bb41",
+    "pages": 41,
+    "engine": "pdfTeX 3.141592653-2.6-1.40.29 (TeX Live 2026)",
+    "two_local_builds_identical": true
+  },
+  "finite": {
+    "script": "checks/verify.py",
+    "sha256": "8dc0c09a9d0c59488838b636bf198392983b15136a57f52ae34f5701ea1486e5",
+    "python": "3.12.16",
+    "outcome": "pass",
+    "checks": [
+      "PASS  Both signs and both line identities over F_p for p = 2,3,5,7,11,13.",
+      "All grid points including zero. The interpolation and rounding are outside this check."
+    ]
+  },
+  "lean": [
+    {
+      "directory": "lean/line",
+      "checked_utc": "2026-12-30",
+      "toolchain": "leanprover/lean4:v4.33.1 819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+      "packages": {
+        "Cli": "6130a47896ce867c6a4a55373441e59e565bad0f",
+        "batteries": "4488d40d070b9700d4d5a6aa342f0d40c31b2a2d",
+        "Qq": "92c15be17b7caf78c2ad767ec40f89052d908d81",
+        "aesop": "3448c0bcc5ce01b2d1546e483ec3620e32df3d0e",
+        "proofwidgets": "4be2e3d5087eeb272cf5a8853b8f9dd025ef5957",
+        "importGraph": "16f02aa7642864af59f1ff0e384a015994db9118",
+        "LeanSearchClient": "5f4d51b81cbd3f6b32b156bfad9056621a040404",
+        "plausible": "b7eb3304aeae834b12dda98993a37f6a41f6f0bb",
+        "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474"
+      },
+      "source_index_sha256": "17843e6c1b16ac0c060c57ae98dee0612869884f3226a96234477676dab28e49",
+      "script_sha256": "2f02c6639f05d725230968a9f998c97e78863f294c497fcc4464d230c2f3390d",
+      "fresh_kernel_replay": "pass",
+      "groups": [
+        {
+          "subject": "Finite Fourier identities",
+          "terminal_module": "Line",
+          "sources": 1,
+          "theorem_declarations": 63,
+          "local_constants": 129,
+          "transitive_closure": 37126,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "checked_endpoints": [
+            "CTLine.line",
+            "CTLine.collapsed",
+            "CTLine.inverse",
+            "CTLine.row_phase",
+            "CTLine.transform_product",
+            "CTLine.root_coeff",
+            "CTLine.coordinate_response",
+            "CTLine.even_dimension",
+            "CTLine.centered_transform",
+            "CTLine.child_coeff"
+          ]
+        }
+      ]
+    }
+  ]
+}

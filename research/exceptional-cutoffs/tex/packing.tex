@@ -1,0 +1,72 @@
+\section{Fitting the phases to the model}\label{sec:packing}
+
+The remaining task is geometric. We need two requirements at once. First, the sum of all the main angles must equal the model primitive at each time in the cells. Second, each main phase with ordinary curvature has to repeat on many cells, and all the bands in Section~\ref{sec:estimates} must be separated. A finite Taylor expansion with the cell index written in digits meets these requirements. One additional pair per cell absorbs the remainder exactly.
+
+\subsection{Choice of the primary intervals}
+Take $\alpha=\ep$. In $[\alpha,1]$ remove open neighborhoods of all primary centers at which a nominal arrival used by the maximal tree equals one. Include nominal arrivals of products of two retained terms and the center itself. These are finitely many equations of the form $c_* x=1$ with fixed positive $c_*$. Remove a total length at most $\ep$. The retained compact set has a positive minimum separation from the excluded centers. Partition it, up to endpoints, into finitely many closed intervals with disjoint interiors. We call them the primary intervals. In each one, of length $\sigma$, all the branches and retained rows can be selected using any point of the interval.
+
+Take $\sigma$ sufficiently small for all support requirements of Section~\ref{sec:taper}. Indeed each nominal center of a packet or product is a fixed positive multiple of a point in that primary interval. The offset from the translated grid is $O(\sigma)$ by the bound after \eqref{eq:gridmult}, and the time tapers cost $O(\ell)$. More precisely, take $\eta_*>0$ to be the minimum of $c_*x$ and $|1-c_*x|$ over all these nominal multipliers and retained points $x$. With $C_*$ allowing for all products and $C'$ bounding the local displacements in units of $\ell$, require $2C_*\sigma+C'\ell<\eta_*/2$. Neither constant depends on the later dimension. We may thus keep all positive-time supports away from zero and on the required side of one. This includes also the expanded translations in an omitted row. The estimates are unchanged if a finite collection of intervals of different fixed lengths is used.
+
+\subsection{Taylor expansion on digits}
+Fix the powers as in Section~\ref{sec:powers}. Choose an integer $m$ with $m\delta/5>C_1+2$, then a fixed dimension $D$ so large that
+\[
+     s=\lceil \delta D/5\rceil,\qquad s+m+1<\delta D/2.
+\]
+In one primary interval take the $L=H^D$ consecutive equal cells of length $\ell=\sigma/L$. The center $x_j$ of a cell is the interval midpoint plus $\ell\sum_{i=0}^{D-1}H^i j_i$, where the $j_i$ are integers with $|j_i|<H/2$. Let $x_*$ be this expression retaining only the top $s$ digits. Then, throughout a fixed enlargement of the cell,
+\[
+      x_j+u-x_*=u+\ell\sum_{i<D-s}H^i j_i=O(L^{-s/D}).
+\]
+Write $b_0(x)=1/\sqrt{\pi x}$, so $b(t)=b_0(t/T)$. Expand $b_0'(x_j+u)$ at $x_*$ through degree $m$ in the displayed sum, distributing every power. The error is $O(L^{-(m+1)s/D})=o(\theta)$ uniformly, since we are away from zero. Each resulting monomial $g_{a,j}(u)$ depends only on the top $s$ digits and at most $m$ others. Its fixed-order derivatives in $u$ are uniformly bounded as $L$ grows. There are a fixed number of monomials. Include one extra monomial identically zero.
+
+For each monomial fix the digits on which it depends, and fix one more if needed to leave an even number $d$ of free digits. Varying the fixed values gives at most $L^{\delta/2}$ families for that monomial. Each family is exactly of the form \eqref{eq:cells}, with the fixed part included in $x_0$ and $d\ge(1-\delta)D$.
+
+Choose a fixed $M$ larger than twice the maximum absolute value of any monomial plus ten. Give each monomial two main phases with value zero at $u=0$ and second derivatives
+\[
+                  f_{a,+,j}''=M+g_{a,j},\qquad f_{a,-,j}''=-M .
+\]
+For the extra zero monomial use $-M-\theta$ instead of $-M$ in the second member. Choose their positive first derivatives at zero separately for each family as described below. Both phases now repeat exactly throughout the family. The residual speed
+\[
+     b_{{\rm rem},j}(u)=b_0(x_j+u)-\sum_{a,\pm}f_{a,\pm,j}'(u)
+\]
+has derivative $\theta+o(\theta)$. Use a final pair $f_{*,\pm,j}$ in this single cell with values zero at zero, derivatives summing to $b_{{\rm rem},j}$ and equal second derivatives $b_{{\rm rem},j}'/2$. Thus both residual curvatures have the required size.
+
+Use main angles $T f_{a,\pm,j}(u)$, including the residual pair, and add the constant $B(Tx_j)$ to one member of that pair. With $u=t/T-x_j$ we have, exactly,
+\begin{equation}\label{eq:angles}
+             \sum_i \Theta_i(t)= B(t),
+\end{equation}
+where $\Theta_i$ denotes the resulting list of angles in the cell. This follows by differentiation and evaluation at $u=0$. Only the residue modulo one of the added constant is used in the Fourier coefficients. Its possible dependence on $T$ has no effect on our estimates.
+
+\subsection{Choosing the initial speeds}
+At zero require all the repeated speeds on any cell to have sum less than $1/4$. Designate one member of the zero-monomial pair in each primary interval and give it a speed between $1/16$ and $1/10$. Choose small fixed open intervals with positive lower bounds for all the other repeated components so the sum condition holds. This leaves $b_{{\rm rem},j}(0)>0.3$. We shall split that speed in its middle third, so each member of the residual pair also has a fixed positive lower bound. These preliminary bounds apply with room to spare throughout enlarged cells for large $L$ because every change of speed is $O(\ell)$.
+
+Fix any desired finite harmonic limit $K_0$. For the repeated components and primary intervals, avoid the finitely many linear equalities between different component harmonics of orders $1,\ldots,K_0$. Shrink the preliminary intervals so all the resulting harmonic intervals are disjoint, including different harmonics of the same component. Give different families of one component evenly spaced initial speeds in its interval. Their separation is $\gg L^{-\delta}$. This is much larger than the full modulation $O(L^{-3\delta})$ or the change $O(\ell)$ within a cell.
+
+For the residual pair in each cell vary the first speed in the middle third of the available sum. The other speed is its complement. Avoid neighborhoods of radius $L^{-2\delta}$ around every repeated center harmonic. The forbidden length for the split variable is $O(L^{-\delta})$, since there are $O(L^\delta)$ such harmonics. Also avoid a distance $L^{-2}$ from each earlier residual center harmonic and between different harmonics in the pair being selected. Each exclusion costs $O(L^{-2})$, because each difference as a function of the split has nonzero integer slope. There are $O(L)$ exclusions of this type. We can therefore choose the splits successively. The residual modulation is $O(L^{-3})$ and the speed variation $O(\theta\ell)$.
+
+Within any one root harmonic the frequencies at zero have the form $k f_\pm'(0)+\beta_m$. The spacing from \eqref{eq:vel} is at least a fixed multiple of
+\begin{equation}\label{eq:spacing}
+     \zeta/Q\asymp
+     \begin{cases}
+       L^{-1+\gamma-3\delta} &\text{for repeated families},\\
+       \theta L^{R-3}       &\text{for single families}.
+     \end{cases}
+\end{equation}
+This exceeds the enlarged bandwidth $O(\kappa\ell)$ by a power of $L$. These estimates hold under all velocity adjustments $1\le c_i'\le1.1$ in that formula.
+
+
+\subsection{Separating the correction bands}
+The low bands of \eqref{eq:lowphase} need a different precaution. Their center frequencies $\beta_m$ have no main speed distinguishing different families. Within each type, repeated or single, use the same primes and digit orders in all the families. For each depth $r$ with assigned fields, consider all partial frequency sums on just $\cW_r$ with $c_i'=1$. Let $M_r$ bound their absolute values above and $m_r>0$ bound their nonzero magnitudes and distinct spacings below. We may use a constant times the velocity of the first digit for $M_r$, and a small constant times the spacing of the last digit for $m_r$, with $m_r\le M_r$. Thus
+\[
+                      m_r/M_r\gg U^{-2n_r b_r'} .
+\]
+Number the $F$ families of this type by $j=1,\ldots,F$. In family $j$ take for all digits of $\cW_r$
+\[
+                  c_i'=1+\frac{j m_r}{100 F M_r}.
+\]
+Use these same choices for every stage, component and harmonic of this family. After the change, distinct partial sums stay at least $m_r/2$ apart. Equal nonzero sums in different families separate by at least $m_r^2/(100 F M_r)$.
+
+
+For a child with leading positions at depth $r$, the extra field $E_r$ is absent. Its finer digit tail is $O(m_r p_{E_r}^{-2})$ by \eqref{eq:vel}. Since $F\ll U$ in either case and $e_r'>2+n_r b_r'$, this is $o(m_r^2/(F M_r))$. Also the latter separation is much larger than the last spacing $\asymp\zeta/Q$ by the same gap. Different leading depths cannot coincide, by dominance of the earliest nonzero place. Within a family at the same depth, the nonzero leading set specifies the parent, ray and child uniquely. If the leading tuple is the same, the finer digits still have the spacing in \eqref{eq:spacing}. This proves the separation within each type. Multiple rows on one band are of course meant to share it.
+
+Every repeated low frequency has magnitude $\gg L^{-1+\gamma-3\delta}$, whereas every single low frequency is $O(L^{-3})$. Both are eventually below the fixed positive lower bound of the main bands. Enlarged widths are $O(\kappa\ell)$ throughout and reflection gives the negative bands. Thus all the required bands are disjoint, in a fixed bounded interval, and avoid the origin. The construction proves the outstanding geometric assertions used in \eqref{eq:bandwidth} and \eqref{eq:sparse}.
+
