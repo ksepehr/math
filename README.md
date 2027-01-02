@@ -1,30 +1,45 @@
-# Mathematical proofs
+# Mathematical proofs and research
 
-A collection of mathematical proofs and verification notes maintained by [@ksepehr](https://github.com/ksepehr). Each entry identifies the exact statement, the public source and the checks a reader can reproduce.
+**Two complete Lean 4 proofs, both verified and registered by Palomar.** [Sepehr Karimi](https://github.com/ksepehr) directed the research. OpenAI Codex (GPT-6.3 Astra) developed the mathematical arguments and formalized the proofs.
 
-## Complex analysis
+<a name="complex-analysis"></a>
 
-| Problem | Result | Proof and checks |
-| --- | --- | --- |
-| [Erdős 509](erdos/509/) | The closed unit sublevel set of every nonconstant monic complex polynomial admits a finite disk cover with total radius at most two. | [Original Lean proof](erdos/509/original/proofs/Erdos509.erdos_509.lean) · [December 15 submission](https://github.com/lefttosolve2/open-math-agents/pull/298833) · [Verification record](erdos/509/#verification) |
-| [Erdős 1044, Tang’s fixed-degree variant](https://github.com/ksepehr/open-math-agents/tree/faac1126d69d07ae6342d493a09f70e4404939dc/research/tang-fixed-degree) | Among monic degree-$n$ polynomials with all roots in the closed unit disk, $z^n-1$ minimizes the largest component boundary length of the open unit sublevel set. | [Standalone Lean proof](https://github.com/ksepehr/open-math-agents/blob/faac1126d69d07ae6342d493a09f70e4404939dc/research/tang-fixed-degree/Root.lean) · [Local verification](https://github.com/ksepehr/open-math-agents/blob/faac1126d69d07ae6342d493a09f70e4404939dc/research/tang-fixed-degree/Evidence.json) |
+## Fully formalized results
+
+### [Erdős #509 · A disk cover of total radius at most two](erdos/509/)
+
+For every nonconstant monic complex polynomial $p$, finitely many closed disks of positive radii cover the entire set $\{z \in \mathbb C : |p(z)| \le 1\}$, with **sum of radii at most two**. The same bound holds even when the set splits into many disconnected pieces.
+
+The [original Lean proof](erdos/509/original/proofs/Erdos509.erdos_509.lean) was [submitted publicly on 15 December 2026](https://github.com/lefttosolve2/open-math-agents/pull/298833). It answers the full catalogue question. The registered version also makes the finiteness of the cover explicit.
+
+[Palomar registration · 20 Dec 2026](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-20-000028) · [Verified Lean proof](https://github.com/ksepehr/math/blob/ae3e72d458abd7a70c5b14254c64e2abf5e80218/Solution.lean) · [Verification run](https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/50521102368) · [Proof guide](erdos/509/original/Guide.md)
+
+### [Tang’s fixed-degree conjecture · Erdős #1044](erdos/1044/)
+
+**For every positive degree $n$, the polynomial $z^n-1$ minimizes the largest component boundary length.** The comparison covers all monic degree-$n$ polynomials $p$ with roots in the closed unit disk. The components are those of $\{z \in \mathbb C : |p(z)| < 1\}$.
+
+Tang proved the fixed-degree result for degrees one and two. The Lean proof covers every degree, with a single argument for all $n \ge 100$.
+
+[Palomar registration · 2 Jan 2027](https://palomar-registry.org/entry.html?id=PALOMAR-2027-01-02-000028) · [Verified Lean proof](https://github.com/ksepehr/math/blob/e86c5913479d8ebf77f7db55f314a3f650404448/Solution.lean) · [Verification run](https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/52035527588) · [Proof guide](erdos/1044/#how-the-proof-works)
 
 ## Research preprints
 
-**Version 1 · 30 December 2026** · Proposed proofs for independent review. The Lean files check selected parts of each argument. No human peer review, complete formalization or priority determination is claimed.
+**Partial Lean formalizations · Version 1 · 30 December 2026**
 
-[@ksepehr](https://github.com/ksepehr) directed the research. OpenAI Codex (GPT-6.3 Astra) developed the mathematics, wrote the preprints and partial formalizations, and carried out the internal AI reviews.
+These five papers present proposed proofs for independent review. Lean verifies selected steps. Each main result still depends on arguments given only in the manuscript.
 
-| Subject | Question and scope | Read and verify |
+| Preprint | What Lean proves | What remains on paper |
 | --- | --- | --- |
-| [Positive linear forms](research/positive-linear-forms/) | Positive-coefficient Sárközy–Sós 7.1. A proposed criterion for eventual constancy, with classifications of counts and sets. | [PDF](research/positive-linear-forms/manuscript.pdf) · [Overview](research/positive-linear-forms/OVERVIEW.md) · [Checks](research/positive-linear-forms/VERIFICATION.md) |
-| [Sharp binary inverse Erdős–Fuchs](research/binary-inverse/) | A proposed fourth-root error bound at all large cutoffs for a single set of distinct integers. | [PDF](research/binary-inverse/manuscript.pdf) · [Overview](research/binary-inverse/OVERVIEW.md) · [Checks](research/binary-inverse/VERIFICATION.md) |
-| [Cyclic Fuglede](research/cyclic-spectral-sets/) | Spectral pairs and common tiling complements for cyclic groups of order $4p^a q^b$ with distinct odd primes. | [PDF](research/cyclic-spectral-sets/manuscript.pdf) · [Overview](research/cyclic-spectral-sets/OVERVIEW.md) · [Checks](research/cyclic-spectral-sets/VERIFICATION.md) |
-| [Exceptional cutoffs](research/exceptional-cutoffs/) | Small mean-square errors along a sequence of cutoffs in the binary Chen–Tang question. | [PDF](research/exceptional-cutoffs/manuscript.pdf) · [Overview](research/exceptional-cutoffs/OVERVIEW.md) · [Checks](research/exceptional-cutoffs/VERIFICATION.md) |
-| [Prefix maxima](research/prefix-maxima/) | A proposed answer to the Montgomery–Vaughan prefix question at exceptional cutoffs. | [PDF](research/prefix-maxima/manuscript.pdf) · [Overview](research/prefix-maxima/OVERVIEW.md) · [Checks](research/prefix-maxima/VERIFICATION.md) |
+| [Sárközy–Sós 7.1 · Positive linear forms](research/positive-linear-forms/) · [PDF](research/positive-linear-forms/manuscript.pdf) · [Overview](research/positive-linear-forms/OVERVIEW.md) · [Checks](research/positive-linear-forms/VERIFICATION.md) | Sufficiency of the proposed criterion, digit counts and Proposition 5.1 | The application in §6, full necessity and the classifications |
+| [Sharp binary inverse Erdős–Fuchs](research/binary-inverse/) · [PDF](research/binary-inverse/manuscript.pdf) · [Overview](research/binary-inverse/OVERVIEW.md) · [Checks](research/binary-inverse/VERIFICATION.md) | A finite covariance bound and a conditional transfer theorem | The probability estimates and construction of an infinite set attaining the fourth-root error bound |
+| [Cyclic Fuglede · Orders $4p^a q^b$](research/cyclic-spectral-sets/) · [PDF](research/cyclic-spectral-sets/manuscript.pdf) · [Overview](research/cyclic-spectral-sets/OVERVIEW.md) · [Checks](research/cyclic-spectral-sets/VERIFICATION.md) | A partial Gram matrix calculation and two conditional exclusions | Deriving the hypotheses from spectral pairs, the main theorem and the all-sizes corollary |
+| [Chen–Tang · Exceptional cutoffs](research/exceptional-cutoffs/) · [PDF](research/exceptional-cutoffs/manuscript.pdf) · [Overview](research/exceptional-cutoffs/OVERVIEW.md) · [Checks](research/exceptional-cutoffs/VERIFICATION.md) | Finite line sums and Fourier phase identities | The continuous construction, rounding, limiting argument and converse |
+| [Montgomery–Vaughan · Prefix maxima](research/prefix-maxima/) · [PDF](research/prefix-maxima/manuscript.pdf) · [Overview](research/prefix-maxima/OVERVIEW.md) · [Checks](research/prefix-maxima/VERIFICATION.md) | The finite reduction, results on slopes and consequences for common cutoffs | The construction of the lists required by Proposition 1.2 |
 
-## Reading the record
+<a name="reading-the-record"></a>
 
-The original submission dates refer to the linked artifacts. Later ports may use different Lean versions or make the mathematical statement more explicit. Verification establishes what follows from the formal hypotheses. It does not determine publication priority or replace expert review.
+## Verification and credits
 
-OpenAI Codex developed the arguments and formalizations under @ksepehr’s direction. See the individual proof files for source credits and [NOTICE](NOTICE) for acknowledgements.
+Both registered proofs use Lean 4.37.1. Each Palomar record identifies the exact statement, source revision and mechanical checks. The original submissions and later ports have separate dates. Machine verification establishes the formal claims under their stated hypotheses. It does not establish publication priority or constitute human peer review.
+
+Under Karimi’s direction, OpenAI Codex wrote the preprints and partial formalizations and conducted the internal AI reviews. For earlier contributions, see the source credits, the [Erdős #509 acknowledgements](NOTICE) and the [Tang acknowledgements](https://github.com/ksepehr/math/blob/e86c5913479d8ebf77f7db55f314a3f650404448/NOTICE).
